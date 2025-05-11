@@ -10,8 +10,14 @@ import 'swiper/css/navigation';
 
 import './styles.css';
 
+import Img1 from '@/public/sliderImage/image1.jpg'
+import Img2 from '@/public/sliderImage/image2.jpg'
+import Img3 from '@/public/sliderImage/image3.png'
+import Img4 from '@/public/sliderImage/image4.png'
+
 // import required modules
-import { Pagination, Navigation ,Autoplay} from 'swiper/modules';
+import { Pagination,Autoplay} from 'swiper/modules';
+import Image from 'next/image';
 
 export default function Slider() {
   return (
@@ -27,19 +33,15 @@ export default function Slider() {
           delay: 2500,
           disableOnInteraction: false,
         }}
-        navigation={true}
-        modules={[Autoplay,Pagination, Navigation]}
+       
+        modules={[Autoplay,Pagination]}
         className="mySwiper"
       >
-        <SwiperSlide>Slide 1</SwiperSlide>
-        <SwiperSlide>Slide 2</SwiperSlide>
-        <SwiperSlide>Slide 3</SwiperSlide>
-        <SwiperSlide>Slide 4</SwiperSlide>
-        <SwiperSlide>Slide 5</SwiperSlide>
-        <SwiperSlide>Slide 6</SwiperSlide>
-        <SwiperSlide>Slide 7</SwiperSlide>
-        <SwiperSlide>Slide 8</SwiperSlide>
-        <SwiperSlide>Slide 9</SwiperSlide>
+        <SwiperSlide><Image src={Img1} width={200}/></SwiperSlide>
+        <SwiperSlide><Image src={Img2} width={200}/></SwiperSlide>
+        <SwiperSlide><Image src={Img3} width={200}/></SwiperSlide>
+        <SwiperSlide><Image src={Img4} width={200}/></SwiperSlide>
+        
       </Swiper>
     </>
   );

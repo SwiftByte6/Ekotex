@@ -13,7 +13,7 @@ const Headear = () => {
 
   return (
     <div>
-      <nav className='bg-gradient-to-r from-[#024769] to-[#0073A6]  flex justify-between items-center px-7 py-2 shadow-md relative z-50'>
+      <nav className='bg-transparent fixed w-full  flex justify-between items-center px-7 py-2 shadow-md z-50'>
         <div className=''>
           <Image src={logo} height={80} width={80} alt='logo' className='cursor-pointer' onClick={() => router.push('/')} />
         </div>
