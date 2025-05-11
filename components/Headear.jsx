@@ -13,9 +13,9 @@ const Headear = () => {
 
   return (
     <div>
-      <nav className='bg-white fixed w-full  flex justify-between items-center px-7 py-2 shadow-md z-50'>
+      <nav className='bg-[#fafafaad] fixed w-full  flex justify-between items-center px-7 py-2 shadow-md z-50'>
         <div className=''>
-          <Image src={logo} height={80} width={80} alt='logo' className='cursor-pointer' onClick={() => router.push('/')} />
+          <Image src={logo} height={100} width={100} alt='logo' className='cursor-pointer' onClick={() => router.push('/')} />
         </div>
 
         {/* Desktop Navigation */}

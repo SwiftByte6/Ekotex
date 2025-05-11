@@ -154,7 +154,7 @@ const Main = () => {
               {application.map((item, index) => (
                 <div
                   key={index}
-                  className="w-full shadow-xl hover:shadow-2xl transition-shadow duration-300 rounded-lg p-6 flex flex-col items-center space-y-4 bg-white "
+                  className="w-full shadow-xl hover:shadow-2xl transition-shadow duration-300 rounded-lg p-6 flex flex-col items-center space-y-4 bg-[#ffffffde] "
                 >
                   {/* Icon Section */}
                   <div className="flex items-center justify-center w-12 h-12 bg-gradient-to-r from-blue-100 to-purple-100 rounded-full">
