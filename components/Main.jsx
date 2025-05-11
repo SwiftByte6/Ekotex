@@ -47,14 +47,14 @@ const Main = () => {
 
   return (
     <main className="px-6 py-16 min-h-screen bg-[radial-gradient(circle,_white_0%,_#5EC4E6_100%)]">
-      <div className="flex flex-col md:flex-row items-stretch justify-between gap-6 mt-15">
+      <div className="flex flex-col xl:flex-row items-stretch justify-between gap-6 mt-15">
 
         {/* Left Section */}
-        <motion.div 
-        initial={{opacity:0,x:-50}}
-        animate={{opacity:1,x:0}}
-        transition={{duration:1,ease:easeInOut}}
-        className="flex-1 max-w-2xl h-[80vh] flex justify-start relative">
+        <motion.div
+          initial={{ opacity: 0, x: -50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 1, ease: easeInOut }}
+          className="flex-1 max-w-48xl h-[80vh] flex justify-start relative">
           {/* Scrollable content */}
           <div className="w-full h-full backdrop-blur-md bg-[#ffffff70] rounded-2xl shadow-lg border border-white/40 p-6 overflow-y-auto pb-32">
             <h2 className="text-4xl font-semibold text-[#333333] leading-relaxed max-w-2xl mt-4">
@@ -65,14 +65,26 @@ const Main = () => {
             </p>
             <ul className="p-4 space-y-6 mt-12 shadow-2xl">
               {features.map((feature, index) => (
-                <li key={index} className="w-full flex gap-4 items-center">
+                <motion.li
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    delay:1.2,
+                    duration: 0.6,
+                    delay: index * 0.15, // stagger effect
+                    ease: [0.42, 0, 0.58, 1] // easeInOut
+                  }}
+                  className="w-full flex gap-4 items-center"
+                >
                   <div className="w-10 h-10 rounded-full bg-white/60 flex items-center justify-center shadow">
                     {feature.icon}
                   </div>
                   <h2 className="text-[#333] font-medium">{feature.text}</h2>
-                </li>
+                </motion.li>
               ))}
             </ul>
+
           </div>
 
           {/* SVG Wave at Bottom */}
@@ -94,71 +106,71 @@ const Main = () => {
         </motion.div>
 
         {/* Center Section */}
-       <motion.div 
-        initial={{ opacity: 0, scale: 0.95 }}
-animate={{ opacity: 1, scale: 1 }}
-transition={{ duration: 0.8, ease: 'easeInOut' }}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, ease: 'easeInOut' }}
 
 
-       className="flex-1 h-full md:h-[80vh] md:max-w-xl flex justify-center items-center">
-  <div className="w-full h-full backdrop-blur-md bg-white/30 shadow-lg border border-white/40 p-6 rounded-t-2xl flex items-center justify-center">
-    
-    <div className="flex flex-col w-full h-full md:justify-between md:gap-0 gap-8">
+          className="flex-1 h-full md:h-[80vh] md:max-w-xl flex justify-center items-center">
+          <div className="w-full h-full backdrop-blur-md bg-white/30 shadow-lg border border-white/40 p-6 rounded-t-2xl flex items-center justify-center">
 
-      {/* Top Section - 40% Height on md+, auto on small */}
-      <div className="md:h-[40%] flex items-center">
-        <div className="self-start rounded-2xl shadow-2xl w-full p-4 flex justify-center">
-          <Image src={Product} width={300} height={200} alt="Product" />
-        </div>
-      </div>
+            <div className="flex flex-col w-full h-full md:justify-between md:gap-0 gap-8">
 
-      {/* Middle Section - 5% Height on md+, auto on small */}
-      <div className="md:h-[5%] flex items-center justify-center">
-        <button className='border px-5 py-3 rounded-2xl hover:bg-blue-100'>View more</button>
-      </div>
+              {/* Top Section - 40% Height on md+, auto on small */}
+              <div className="md:h-[40%] flex items-center">
+                <div className="self-start rounded-2xl shadow-2xl w-full p-4 flex justify-center">
+                  <Image src={Product} width={300} height={200} alt="Product" />
+                </div>
+              </div>
 
-      {/* Bottom Section - 40% Height on md+, auto on small */}
-      <div className="md:h-[40%] flex items-center justify-end">
-        <div className="w-full h-full">
-          <Slider />
-        </div>
-      </div>
+              {/* Middle Section - 5% Height on md+, auto on small */}
+              <div className="md:h-[5%] flex items-center justify-center">
+                <button className='border px-5 py-3 rounded-2xl hover:bg-blue-100'>View more</button>
+              </div>
 
-    </div>
-  </div>
-</motion.div>
+              {/* Bottom Section - 40% Height on md+, auto on small */}
+              <div className="md:h-[40%] flex items-center justify-end">
+                <div className="w-full h-full">
+                  <Slider />
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </motion.div>
 
 
 
         {/* Right Section */}
         <motion.div
-         initial={{opacity:0,x:50}}
-        animate={{opacity:1,x:0}}
-        transition={{duration:1,ease:easeInOut}}
-        
-        className="flex-1 max-w-2xl h-[80vh] flex justify-end relative">
-          <div className="w-full h-full backdrop-blur-md bg-[#d1f4e870] rounded-2xl shadow-lg border border-white/40 p-6 flex-col items-center justify-center relative z-10">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6 md:gap-8 p-4 md:p-8 shadow rounded-xl bg-white">
-  {application.map((item, index) => (
-    <div
-      key={index}
-      className="w-full shadow-xl hover:shadow-2xl transition-shadow duration-300 rounded-lg p-6 flex flex-col items-center space-y-4 bg-white"
-    >
-      {/* Icon Section */}
-      <div className="flex items-center justify-center w-12 h-12 bg-gradient-to-r from-blue-100 to-purple-100 rounded-full">
-        {item.icon}
-      </div>
+          initial={{ opacity: 0, x: 50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 1, ease: easeInOut }}
 
-      {/* Heading and Text Section */}
-      <h3 className="text-lg md:text-xl font-semibold text-gray-800 text-center">
-        {item.heading}
-      </h3>
-      <p className="text-gray-600 text-center text-sm md:text-base">
-        {item.text}
-      </p>
-    </div>
-  ))}
-</div>
+          className="flex-1 max-w-2xl h-[80vh] flex justify-end relative">
+          <div className="w-full h-full backdrop-blur-md bg-[#d1f4e870] rounded-2xl shadow-lg border border-white/40 p-6 flex-col items-center justify-center relative z-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6 md:gap-8 p-4 md:p-8 shadow rounded-xl ">
+              {application.map((item, index) => (
+                <div
+                  key={index}
+                  className="w-full shadow-xl hover:shadow-2xl transition-shadow duration-300 rounded-lg p-6 flex flex-col items-center space-y-4 bg-white "
+                >
+                  {/* Icon Section */}
+                  <div className="flex items-center justify-center w-12 h-12 bg-gradient-to-r from-blue-100 to-purple-100 rounded-full">
+                    {item.icon}
+                  </div>
+
+                  {/* Heading and Text Section */}
+                  <h3 className="text-lg md:text-xl font-semibold text-gray-800 text-center">
+                    {item.heading}
+                  </h3>
+                  <p className="text-gray-600 text-center text-sm md:text-base">
+                    {item.text}
+                  </p>
+                </div>
+              ))}
+            </div>
 
 
             <button className='border hover:bg-[#5EC4E6] hover:scale-[1.05] px-4 py-2 text-2xl rounded-2xl ml-2 mt-9'>Explore more</button>

@@ -13,13 +13,13 @@ const Headear = () => {
 
   return (
     <div>
-      <nav className='bg-transparent fixed w-full  flex justify-between items-center px-7 py-2 shadow-md z-50'>
+      <nav className='bg-white fixed w-full  flex justify-between items-center px-7 py-2 shadow-md z-50'>
         <div className=''>
           <Image src={logo} height={80} width={80} alt='logo' className='cursor-pointer' onClick={() => router.push('/')} />
         </div>
 
         {/* Desktop Navigation */}
-        <div className='hidden xl:flex gap-8 text-white font-medium text-lg'>
+        <div className='hidden xl:flex gap-8 text-black font-medium text-lg'>
           {headings.map((item, index) => (
             <h1
               key={index}
