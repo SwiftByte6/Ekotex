@@ -2,8 +2,7 @@
 import React from 'react'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
-import NewTap from '@/public/Application/NewTap.jpg'
-import OldTap from '@/public/Application/OldTap.jpg'
+
 import WaterQualityChart from './WaterQualityChart'
 
 const Residential = () => {
@@ -49,16 +48,29 @@ const Residential = () => {
     transition={{ duration: 0.6, delay: 0.3 }}
 >
     {/* Images */}
-    <div className="flex justify-around items-center gap-6">
-        <div className="text-center">
-            <Image src={OldTap} height={200} width={300} alt="Old Tap" className="rounded-lg shadow-lg" />
-            <h2 className="mt-2 text-red-500 font-semibold">Before Treatment</h2>
-        </div>
-        <div className="text-center">
-            <Image src={NewTap} height={200} width={300} alt="New Tap" className="rounded-lg shadow-lg" />
-            <h2 className="mt-2 text-green-600 font-semibold">After Treatment</h2>
-        </div>
-    </div>
+   <div className="flex justify-around items-center gap-6">
+  <div className="text-center">
+    <Image
+      src="/Application/OldTap.jpg"
+      height={200}
+      width={300}
+      alt="Old tap water before softening treatment"
+      className="rounded-lg shadow-lg"
+    />
+    <h2 className="mt-2 text-red-500 font-semibold">Before Treatment</h2>
+  </div>
+  <div className="text-center">
+    <Image
+      src="/Application/NewTap.jpg"
+      height={200}
+      width={300}
+      alt="New tap water after softening treatment"
+      className="rounded-lg shadow-lg"
+    />
+    <h2 className="mt-2 text-green-600 font-semibold">After Treatment</h2>
+  </div>
+</div>
+
 
     {/* Chart */}
     <div className="mt-6 w-full bg-white rounded-lg shadow-md p-4">
