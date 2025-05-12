@@ -1,8 +1,28 @@
-import React from 'react'
+'use client'
+import supabase from '@/lib/supabase'
+import React, { useState } from 'react'
+import toast from 'react-hot-toast'
 
 const Contact = () => {
+
+  const [newQuery, setNewQuery] = useState({ name: "", email: "", number: "", type: "", message: "" })
+
+const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  const { data, error } = await supabase.from("query").insert([newQuery]);
+
+  if (error) {
+    console.error("Insert failed:", error.message);
+  } else {
+      toast.success("Submitted")
+    // Optionally reset form
+    setNewQuery({ name: "", email: "", message: "" });
+  }
+};
+
   return (
-    <div className='min-h-screen bg-gradient-to-b from-sky-50 to-white w-full py-12 px-4 sm:px-6 lg:px-8'>
+    <div id='contact' className='min-h-screen bg-gradient-to-b from-sky-50 to-white w-full py-12 px-4 sm:px-6 lg:px-8'>
       <div className="text-center mb-12 mt-10">
         <h1 className="text-3xl md:text-5xl font-bold text-gray-800">Contact Us</h1>
         <p className='mt-4 text-lg text-gray-600 max-w-2xl mx-auto'>
@@ -14,30 +34,46 @@ const Contact = () => {
       <div className='max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12'>
         {/* Contact Form */}
         <div className='bg-white p-6 sm:p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300'>
-          <form className='space-y-6'>
+          <form className='space-y-6' onSubmit={handleSubmit}>
             <div>
-              <input 
-                type="text" 
-                placeholder='Full Name' 
+              <input
+                type="text"
+                placeholder='Full Name'
+                onChange={(e) => setNewQuery((prev) => ({
+                  ...prev,
+                  name: e.target.value
+                }))}
                 className='w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#5EC4E6] focus:border-transparent outline-none transition-all duration-300'
               />
             </div>
             <div>
-              <input 
-                type="email" 
-                placeholder='Email Address' 
+              <input
+                type="email"
+                placeholder='Email Address'
+                onChange={(e) => setNewQuery((prev) => ({
+                  ...prev,
+                  email: e.target.value
+                }))}
                 className='w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#5EC4E6] focus:border-transparent outline-none transition-all duration-300'
               />
             </div>
             <div>
-              <input 
-                type="tel" 
-                placeholder='Phone Number' 
+              <input
+                type="tel"
+                placeholder='Phone Number'
+                onChange={(e) => setNewQuery((prev) => ({
+                  ...prev,
+                  number: e.target.value
+                }))}
                 className='w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#5EC4E6] focus:border-transparent outline-none transition-all duration-300'
               />
             </div>
             <div>
-              <select 
+              <select
+                onChange={(e) => setNewQuery((prev) => ({
+                  ...prev,
+                  type: e.target.value
+                }))}
                 className='w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#5EC4E6] focus:border-transparent outline-none transition-all duration-300'
               >
                 <option value="">I'm interested in...</option>
@@ -48,13 +84,18 @@ const Contact = () => {
               </select>
             </div>
             <div>
-              <textarea 
-                placeholder='Your Message' 
+              <textarea
+                placeholder='Your Message'
                 rows="4"
+                onChange={(e) => setNewQuery((prev) => ({
+                  ...prev,
+                  message: e.target.value
+                }))}
                 className='w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#5EC4E6] focus:border-transparent outline-none transition-all duration-300'
               ></textarea>
             </div>
-            <button 
+            <button
+
               type="submit"
               className='w-full bg-[#5EC4E6] text-white py-3 px-6 rounded-lg hover:bg-[#4db3d3] transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98]'
             >
@@ -69,7 +110,7 @@ const Contact = () => {
           <div className='bg-white p-4 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300'>
             <h2 className='text-2xl font-bold text-gray-800 mb-4'>Our Location</h2>
             <div className="w-full h-[400px] rounded-xl overflow-hidden shadow-lg border border-gray-200">
-              <iframe 
+              <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3750.2262991156135!2d73.7537672!3d19.956983100000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bddebc597fe986b%3A0x4f2203e54094e185!2sEkotex%20Electrificient!5e0!3m2!1sen!2sin!4v1747030410401!5m2!1sen!2sin"
                 width="100%"
                 height="100%"

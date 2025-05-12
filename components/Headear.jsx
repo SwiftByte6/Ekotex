@@ -21,7 +21,16 @@ const Headear = () => {
     }
   })
 
-  const headings = ["Home", "About us", "Specialized in", "Our Product", "Application", "Gallary", "Enquiry", "Review", "Contact us"]
+  const headings = ["Home", "About us", "Specialized in", "Our Product", "Application", "Gallery", "Review", "Contact us"]
+
+  const navigateTo = (item) => {
+    if (item.toLowerCase() === 'contact us') {
+      router.push('/#contact')
+    } else {
+      const path = item === 'Home' ? '/' : `/${item.toLowerCase().replace(/\s+/g, '-')}`
+      router.push(path)
+    }
+  }
 
   return (
     <div>
@@ -32,12 +41,14 @@ const Headear = () => {
           backdropFilter: isScrolled ? 'none' : 'blur(8px)'
         }}
       >
-        <div className=''>
-          <h1 className="text-5xl font-extrabold cursor-pointer tracking-wide mt-2 mb-2 ml-2" onClick={() => router.push('/')} >
+        <div>
+          <h1
+            className="text-5xl font-extrabold cursor-pointer tracking-wide mt-2 mb-2 ml-2"
+            onClick={() => router.push('/')}
+          >
             <span className="text-[#187B9D]">EKO</span>
             <span className="text-[#2C9E4B]">TEX</span>
           </h1>
-          {/* <Image src={logo} height={100} width={100} alt='logo' className='cursor-pointer' onClick={() => router.push('/')} /> */}
         </div>
 
         {/* Desktop Navigation */}
@@ -46,7 +57,7 @@ const Headear = () => {
             <h1
               key={index}
               className='hover:text-[#3D9A50] transition-all duration-200 cursor-pointer'
-              onClick={() => router.push(`${item === 'Home' ? '/' : `/${item.toLowerCase().replace(/\s+/g, '-')}`}`)}
+              onClick={() => navigateTo(item)}
             >
               {item}
             </h1>
@@ -60,7 +71,7 @@ const Headear = () => {
       </motion.nav>
 
       {/* Mobile Side Menu */}
-      <div className={`fixed top-0 right-0 h-full w-3/4 bg-white shadow-2xl transform ${menuOpen ? 'translate-x-0' : 'translate-x-full'} transition-transform duration-300 ease-in-out z-120`}>
+      <div className={`fixed top-0 right-0 h-full w-3/4 bg-white shadow-2xl transform ${menuOpen ? 'translate-x-0' : 'translate-x-full'} transition-transform duration-300 ease-in-out z-50`}>
         <div className='flex justify-between items-center px-5 py-4 border-b'>
           <Image src={logo} height={60} width={60} alt='logo' />
           <IoMdClose size={30} onClick={() => setMenuOpen(false)} className='cursor-pointer text-gray-700' />
@@ -72,7 +83,7 @@ const Headear = () => {
               key={index}
               className='hover:text-[#3D9A50] transition-all duration-150 cursor-pointer'
               onClick={() => {
-                router.push(`${item === 'Home' ? '/' : `/${item.toLowerCase().replace(/\s+/g, '-')}`}`)
+                navigateTo(item)
                 setMenuOpen(false)
               }}
             >
@@ -82,7 +93,7 @@ const Headear = () => {
         </div>
       </div>
 
-      {/* Backdrop for mobile menu */}
+      {/* Backdrop */}
       {menuOpen && (
         <div
           className="fixed top-0 left-0 w-full h-full bg-black opacity-40 z-30"
