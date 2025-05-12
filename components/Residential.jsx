@@ -61,7 +61,7 @@ const Residential = () => {
   </div>
   <div className="text-center">
     <Image
-      src="/Application/NewTap.jpg"
+      src="/Application/Newtap.jpg"
       height={200}
       width={300}
       alt="New tap water after softening treatment"
