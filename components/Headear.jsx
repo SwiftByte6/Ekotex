@@ -1,6 +1,6 @@
 'use client'
 import Image from 'next/image'
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import logo from '@/public/Logo.png'
 import { useRouter } from 'next/navigation'
 import { IoReorderThreeOutline } from 'react-icons/io5'
@@ -13,12 +13,8 @@ const Headear = () => {
   const [isScrolled, setIsScrolled] = useState(false)
   const { scrollY } = useScroll()
 
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    if (latest > window.innerHeight * 0.1) {
-      setIsScrolled(true)
-    } else {
-      setIsScrolled(false)
-    }
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    setIsScrolled(latest > window.innerHeight * 0.1)
   })
 
   const headings = ["Home", "About us", "Specialized in", "Our Product", "Application", "Gallery", "Review", "Contact us"]
@@ -34,29 +30,27 @@ const Headear = () => {
 
   return (
     <div>
-      <motion.nav 
-        className={`fixed w-full flex justify-between items-center px-7 py-2 shadow-md z-50 transition-colors duration-300`}
+      <motion.nav
+        className="fixed w-full h-20 flex justify-between items-center px-7 shadow-md z-50 transition-colors duration-300"
         style={{
           backgroundColor: isScrolled ? 'white' : 'rgba(250, 250, 250, 0.68)',
           backdropFilter: isScrolled ? 'none' : 'blur(8px)'
         }}
       >
-        <div>
-          <h1
-            className="text-5xl font-extrabold cursor-pointer tracking-wide mt-2 mb-2 ml-2"
-            onClick={() => router.push('/')}
-          >
-            <span className="text-[#187B9D]">EKO</span>
-            <span className="text-[#2C9E4B]">TEX</span>
-          </h1>
+        <div className="flex items-center h-full cursor-pointer" onClick={() => router.push('/')}>
+          <Image
+            src={logo}
+            alt="logo"
+            className="h-full w-auto object-contain"
+            priority
+          />
         </div>
 
-        {/* Desktop Navigation */}
-        <div className='hidden xl:flex gap-8 text-black font-medium text-lg'>
+        <div className="hidden xl:flex gap-8 text-black font-medium text-lg">
           {headings.map((item, index) => (
             <h1
               key={index}
-              className='hover:text-[#3D9A50] transition-all duration-200 cursor-pointer'
+              className="hover:text-[#3D9A50] transition-all duration-200 cursor-pointer"
               onClick={() => navigateTo(item)}
             >
               {item}
@@ -64,24 +58,23 @@ const Headear = () => {
           ))}
         </div>
 
-        {/* Hamburger Icon */}
-        <div className='xl:hidden text-black'>
+        <div className="xl:hidden text-black">
           <IoReorderThreeOutline size={40} onClick={() => setMenuOpen(true)} />
         </div>
       </motion.nav>
 
       {/* Mobile Side Menu */}
       <div className={`fixed top-0 right-0 h-full w-3/4 bg-white shadow-2xl transform ${menuOpen ? 'translate-x-0' : 'translate-x-full'} transition-transform duration-300 ease-in-out z-50`}>
-        <div className='flex justify-between items-center px-5 py-4 border-b'>
-          <Image src={logo} height={60} width={60} alt='logo' />
-          <IoMdClose size={30} onClick={() => setMenuOpen(false)} className='cursor-pointer text-gray-700' />
+        <div className="flex justify-between items-center px-5 py-4 border-b">
+          <Image src={logo} height={60} width={60} alt="logo" />
+          <IoMdClose size={30} onClick={() => setMenuOpen(false)} className="cursor-pointer text-gray-700" />
         </div>
 
-        <div className='flex flex-col px-6 py-4 gap-5 text-gray-800 text-base font-semibold'>
+        <div className="flex flex-col px-6 py-4 gap-5 text-gray-800 text-base font-semibold">
           {headings.map((item, index) => (
             <span
               key={index}
-              className='hover:text-[#3D9A50] transition-all duration-150 cursor-pointer'
+              className="hover:text-[#3D9A50] transition-all duration-150 cursor-pointer"
               onClick={() => {
                 navigateTo(item)
                 setMenuOpen(false)
@@ -98,7 +91,7 @@ const Headear = () => {
         <div
           className="fixed top-0 left-0 w-full h-full bg-black opacity-40 z-30"
           onClick={() => setMenuOpen(false)}
-        ></div>
+        />
       )}
     </div>
   )
