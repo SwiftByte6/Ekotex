@@ -70,7 +70,7 @@ const Main = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
-                    delay:1.2,
+                    delay: 1.2,
                     duration: 0.6,
                     delay: index * 0.15, // stagger effect
                     ease: [0.42, 0, 0.58, 1] // easeInOut
@@ -126,7 +126,10 @@ const Main = () => {
 
               {/* Middle Section - 5% Height on md+, auto on small */}
               <div className="md:h-[5%] flex items-center justify-center">
-                <button className='border px-5 py-3 rounded-2xl hover:bg-blue-100'>View more</button>
+                <button className="bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-8 py-3 rounded-xl text-lg font-semibold 
+                  transform hover:scale-105 hover:from-blue-700 hover:to-cyan-600 transition-all duration-300 shadow-lg hover:shadow-xl">
+                  View Products
+                </button>
               </div>
 
               {/* Bottom Section - 40% Height on md+, auto on small */}
@@ -173,8 +176,14 @@ const Main = () => {
             </div>
 
 
-            <button className='border hover:bg-[#5EC4E6] hover:scale-[1.05] px-4 py-2 text-2xl rounded-2xl ml-2 mt-9'>Explore more</button>
-            <button className='border hover:bg-[#5EC4E6] hover:scale-[1.05] px-4 py-2 text-2xl rounded-2xl ml-10 mt-9'>Contact us</button>
+            <button className="bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-8 py-3 rounded-xl text-lg font-semibold 
+              transform hover:scale-105 hover:from-blue-700 hover:to-cyan-600 transition-all duration-300 shadow-lg hover:shadow-xl">
+              Explore More
+            </button>
+            <button className="bg-white text-blue-600 border-2 border-blue-600 px-8 py-3 rounded-xl text-lg font-semibold 
+              transform hover:scale-105 hover:bg-blue-600 hover:text-white transition-all duration-300 shadow-lg hover:shadow-xl md:ml-9">
+              Contact Us
+            </button>
           </div>
 
           {/* Decorative SVG */}

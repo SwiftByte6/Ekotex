@@ -37,10 +37,10 @@ export default function Slider() {
         modules={[Autoplay,Pagination]}
         className="mySwiper"
       >
-        <SwiperSlide><Image src={Img1} width={200}/></SwiperSlide>
-        <SwiperSlide><Image src={Img2} width={200}/></SwiperSlide>
-        <SwiperSlide><Image src={Img3} width={200}/></SwiperSlide>
-        <SwiperSlide><Image src={Img4} width={200}/></SwiperSlide>
+        <SwiperSlide><Image src={Img1} width={500} height={400} alt='Slider1'/></SwiperSlide>
+        <SwiperSlide><Image src={Img2} width={500} height={400} alt='Slider2'/></SwiperSlide>
+        <SwiperSlide><Image src={Img3} width={500} height={400} alt='Slider3'/></SwiperSlide>
+        <SwiperSlide><Image src={Img4} width={500} height={400} alt='Slider4'/></SwiperSlide>
         
       </Swiper>
     </>

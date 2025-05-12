@@ -1,21 +1,43 @@
 'use client'
 import Image from 'next/image'
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import logo from '@/public/Logo.png'
 import { useRouter } from 'next/navigation'
 import { IoReorderThreeOutline } from 'react-icons/io5'
 import { IoMdClose } from 'react-icons/io'
+import { motion, useScroll, useMotionValueEvent } from 'framer-motion'
 
 const Headear = () => {
   const router = useRouter()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
+  const { scrollY } = useScroll()
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    if (latest > window.innerHeight * 0.1) {
+      setIsScrolled(true)
+    } else {
+      setIsScrolled(false)
+    }
+  })
+
   const headings = ["Home", "About us", "Specialized in", "Our Product", "Application", "Clients", "Gallary", "Enquiry", "Review", "Contact us"]
 
   return (
     <div>
-      <nav className='bg-[#fafafaad] fixed w-full  flex justify-between items-center px-7 py-2 shadow-md z-50'>
+      <motion.nav 
+        className={`fixed w-full flex justify-between items-center px-7 py-2 shadow-md z-50 transition-colors duration-300`}
+        style={{
+          backgroundColor: isScrolled ? 'white' : 'rgba(250, 250, 250, 0.68)',
+          backdropFilter: isScrolled ? 'none' : 'blur(8px)'
+        }}
+      >
         <div className=''>
-          <Image src={logo} height={100} width={100} alt='logo' className='cursor-pointer' onClick={() => router.push('/')} />
+          <h1 className="text-5xl font-extrabold cursor-pointer tracking-wide mt-2 mb-2 ml-2" onClick={() => router.push('/')} >
+            <span className="text-[#187B9D]">EKO</span>
+            <span className="text-[#2C9E4B]">TEX</span>
+          </h1>
+          {/* <Image src={logo} height={100} width={100} alt='logo' className='cursor-pointer' onClick={() => router.push('/')} /> */}
         </div>
 
         {/* Desktop Navigation */}
@@ -32,10 +54,10 @@ const Headear = () => {
         </div>
 
         {/* Hamburger Icon */}
-        <div className='xl:hidden text-white'>
+        <div className='xl:hidden text-black'>
           <IoReorderThreeOutline size={40} onClick={() => setMenuOpen(true)} />
         </div>
-      </nav>
+      </motion.nav>
 
       {/* Mobile Side Menu */}
       <div className={`fixed top-0 right-0 h-full w-3/4 bg-white shadow-2xl transform ${menuOpen ? 'translate-x-0' : 'translate-x-full'} transition-transform duration-300 ease-in-out z-40`}>
