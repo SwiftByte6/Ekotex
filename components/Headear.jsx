@@ -21,7 +21,7 @@ const Headear = () => {
     }
   })
 
-  const headings = ["Home", "About us", "Specialized in", "Our Product", "Application", "Clients", "Gallary", "Enquiry", "Review", "Contact us"]
+  const headings = ["Home", "About us", "Specialized in", "Our Product", "Application", "Gallary", "Enquiry", "Review", "Contact us"]
 
   return (
     <div>
@@ -46,7 +46,7 @@ const Headear = () => {
             <h1
               key={index}
               className='hover:text-[#3D9A50] transition-all duration-200 cursor-pointer'
-              onClick={() => router.push(`/${item.toLowerCase().replace(/\s+/g, '-')}`)}
+              onClick={() => router.push(`${item === 'Home' ? '/' : `/${item.toLowerCase().replace(/\s+/g, '-')}`}`)}
             >
               {item}
             </h1>
@@ -60,7 +60,7 @@ const Headear = () => {
       </motion.nav>
 
       {/* Mobile Side Menu */}
-      <div className={`fixed top-0 right-0 h-full w-3/4 bg-white shadow-2xl transform ${menuOpen ? 'translate-x-0' : 'translate-x-full'} transition-transform duration-300 ease-in-out z-40`}>
+      <div className={`fixed top-0 right-0 h-full w-3/4 bg-white shadow-2xl transform ${menuOpen ? 'translate-x-0' : 'translate-x-full'} transition-transform duration-300 ease-in-out z-120`}>
         <div className='flex justify-between items-center px-5 py-4 border-b'>
           <Image src={logo} height={60} width={60} alt='logo' />
           <IoMdClose size={30} onClick={() => setMenuOpen(false)} className='cursor-pointer text-gray-700' />
@@ -72,7 +72,7 @@ const Headear = () => {
               key={index}
               className='hover:text-[#3D9A50] transition-all duration-150 cursor-pointer'
               onClick={() => {
-                router.push(`/${item.toLowerCase().replace(/\s+/g, '-')}`)
+                router.push(`${item === 'Home' ? '/' : `/${item.toLowerCase().replace(/\s+/g, '-')}`}`)
                 setMenuOpen(false)
               }}
             >
