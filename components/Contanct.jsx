@@ -1,9 +1,17 @@
 'use client'
 import supabase from '@/lib/supabase'
+import { FaGithub, FaLinkedin, FaTwitter, FaInstagram } from 'react-icons/fa';
 import React, { useState } from 'react'
 import toast from 'react-hot-toast'
+import { motion } from 'framer-motion';
 
 const Contact = () => {
+  const socialLinks = [
+  { icon: <FaGithub />, url: 'https://github.com', color: 'text-black' },
+  { icon: <FaLinkedin />, url: 'https://linkedin.com', color: 'text-blue-600' },
+  { icon: <FaTwitter />, url: 'https://twitter.com', color: 'text-blue-400' },
+  { icon: <FaInstagram />, url: 'https://instagram.com', color: 'text-pink-500' },
+];
 
   const [newQuery, setNewQuery] = useState({ name: "", email: "", number: "", type: "", message: "" })
 
@@ -102,6 +110,28 @@ const handleSubmit = async (e) => {
               Submit
             </button>
           </form>
+          <div className='h-[40%] w-full  py-6 flex justify-center items-center'>
+      <motion.div
+        className='flex space-x-12 bg-white  px-8 py-4 rounded-2xl shadow-md'
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+      >
+        {socialLinks.map((link, index) => (
+          <motion.a
+            key={index}
+            href={link.url}
+            target='_blank'
+            rel='noopener noreferrer'
+            whileHover={{ scale: 1.2, rotate: 5 }}
+            whileTap={{ scale: 0.9 }}
+            className={`text-2xl ${link.color} transition duration-200`}
+          >
+            {link.icon}
+          </motion.a>
+        ))}
+      </motion.div>
+    </div>
         </div>
 
         {/* Contact Information */}

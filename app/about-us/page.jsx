@@ -33,7 +33,7 @@ const Page = () => {
           <h1 className="text-4xl md:text-5xl font-bold mb-6">About EKOTEX</h1>
           <p className="text-lg md:text-2xl leading-relaxed mb-8">
             Pioneering eco-friendly water softening solutions since 2010. <br />
-            We're on a mission to transform how households experience water while protecting our planet.
+            We're on a mission to transform  households experience water while protecting our planet.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button className=" bg-green-400 font-semibold px-8 py-2 rounded hover:bg-green-500 transition">

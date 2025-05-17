@@ -11,6 +11,8 @@ import Main from "@/components/Main";
 import Products from "@/components/Products";
 import Review from "@/components/Review";
 import Specialized from "@/components/Specialized";
+import Why from '@/components/Why';
+
 
 export default function Home() {
   return (
@@ -36,12 +38,10 @@ export default function Home() {
         }}
       />
 
-      {/* Components */}
-      <Main />
-      <About />
-      <Specialized />
-      <Products />
+      
+      <Hero/>
       <Application />
+      <Why/>
       <Review />
       <Contanct />
     </>
