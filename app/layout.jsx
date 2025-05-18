@@ -2,6 +2,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Headear from "@/components/Headear";
 import Footer from "@/components/Footer";
+import Whatsapp from "@/components/Whatsapp";
+
 
 
 const geistSans = Geist({
@@ -20,16 +22,20 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+
+
   return (
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <Headear/>
-          <main className="pt-20"> 
-             {children}
-          </main>
-        <Footer/>
+        <Headear />
+        <Whatsapp/>
+        <main className="pt-20 relative">
+         
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );
