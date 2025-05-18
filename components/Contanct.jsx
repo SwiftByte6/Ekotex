@@ -4,30 +4,31 @@ import { FaGithub, FaLinkedin, FaTwitter, FaInstagram } from 'react-icons/fa';
 import React, { useState } from 'react'
 import toast from 'react-hot-toast'
 import { motion } from 'framer-motion';
+import FeedbackForm from './FeedbackForm';
 
 const Contact = () => {
   const socialLinks = [
-  { icon: <FaGithub />, url: 'https://github.com', color: 'text-black' },
-  { icon: <FaLinkedin />, url: 'https://linkedin.com', color: 'text-blue-600' },
-  { icon: <FaTwitter />, url: 'https://twitter.com', color: 'text-blue-400' },
-  { icon: <FaInstagram />, url: 'https://instagram.com', color: 'text-pink-500' },
-];
+    { icon: <FaGithub />, url: 'https://github.com', color: 'text-black' },
+    { icon: <FaLinkedin />, url: 'https://linkedin.com', color: 'text-blue-600' },
+    { icon: <FaTwitter />, url: 'https://twitter.com', color: 'text-blue-400' },
+    { icon: <FaInstagram />, url: 'https://instagram.com', color: 'text-pink-500' },
+  ];
 
   const [newQuery, setNewQuery] = useState({ name: "", email: "", number: "", type: "", message: "" })
 
-const handleSubmit = async (e) => {
-  e.preventDefault();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-  const { data, error } = await supabase.from("query").insert([newQuery]);
+    const { data, error } = await supabase.from("query").insert([newQuery]);
 
-  if (error) {
-    console.error("Insert failed:", error.message);
-  } else {
+    if (error) {
+      console.error("Insert failed:", error.message);
+    } else {
       toast.success("Submitted")
-    // Optionally reset form
-    setNewQuery({ name: "", email: "", message: "" });
-  }
-};
+      // Optionally reset form
+      setNewQuery({ name: "", email: "", message: "" });
+    }
+  };
 
   return (
     <div id='contact' className='min-h-screen bg-gradient-to-b from-sky-50 to-white w-full py-12 px-4 sm:px-6 lg:px-8'>
@@ -110,28 +111,21 @@ const handleSubmit = async (e) => {
               Submit
             </button>
           </form>
-          <div className='h-[40%] w-full  py-6 flex justify-center items-center'>
-      <motion.div
-        className='flex space-x-12 bg-white  px-8 py-4 rounded-2xl shadow-md'
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-      >
-        {socialLinks.map((link, index) => (
-          <motion.a
-            key={index}
-            href={link.url}
-            target='_blank'
-            rel='noopener noreferrer'
-            whileHover={{ scale: 1.2, rotate: 5 }}
-            whileTap={{ scale: 0.9 }}
-            className={`text-2xl ${link.color} transition duration-200`}
-          >
-            {link.icon}
-          </motion.a>
-        ))}
-      </motion.div>
-    </div>
+          <div className=' w-full  py-6 flex  flex-col justify-center items-cente '>
+            <FeedbackForm />
+            <motion.h1
+              className="text-xl text-center font-semibold text-blue-600 mt-10 "
+              animate={{ opacity: [1, 0, 1] }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+                repeatType: "loop",
+                ease: "easeInOut",
+              }}
+            >
+              Click Above☝ 
+            </motion.h1>
+          </div>
         </div>
 
         {/* Contact Information */}
@@ -166,7 +160,13 @@ const handleSubmit = async (e) => {
                 </div>
                 <div>
                   <h3 className='text-lg font-semibold text-gray-800'>Address</h3>
-                  <p className='text-gray-600'>123 Main St, Anytown, USA</p>
+                  <p className='text-gray-600 '>
+                    Plot no. B19/18 ,
+                    Coca cola Compound,
+                    Behind Kimpals Piping Systems ,<br />
+                    MIDC Ambad Nashik,
+                    Maharshtra-422010
+                  </p>
                 </div>
               </div>
 
@@ -178,7 +178,7 @@ const handleSubmit = async (e) => {
                 </div>
                 <div>
                   <h3 className='text-lg font-semibold text-gray-800'>Email</h3>
-                  <p className='text-gray-600'>info@example.com</p>
+                  <p className='text-gray-600'>ekotexelectrficient@gmail.com</p>
                 </div>
               </div>
 
@@ -190,7 +190,7 @@ const handleSubmit = async (e) => {
                 </div>
                 <div>
                   <h3 className='text-lg font-semibold text-gray-800'>Phone</h3>
-                  <p className='text-gray-600'>+1 (555) 123-4567</p>
+                  <p className='text-gray-600'>+91 9011189549</p>
                 </div>
               </div>
 

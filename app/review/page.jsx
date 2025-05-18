@@ -33,14 +33,17 @@ const Review = () => {
             transition={{ duration: 0.5 }}
             className="space-y-6"
           >
-            <div className="relative aspect-video rounded-2xl overflow-hidden shadow-xl">
-              <iframe
-                className="absolute inset-0 w-full h-full"
-                src="https://www.youtube.com/embed/your-video-id"
-                title="Featured Testimonial"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              ></iframe>
+            <div className="relative md:h-[60vh] rounded-2xl overflow-hidden ">
+             <video
+                        autoPlay
+                        controls
+                        muted
+                        loop
+                        className="w-full h-full object-fit"
+                    >
+                        <source src="/videos/feedback.mp4" type="video/mp4" />
+                        Your browser does not support the video tag.
+                    </video>
             </div>
             
             <div className="bg-white rounded-2xl p-6 shadow-lg">

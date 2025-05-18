@@ -17,43 +17,30 @@ const Application = () => {
       icon: <FaTshirt className="text-4xl text-[#187B9D]" />,
       title: "Softer, Brighter Laundry",
       description: "Experience noticeably softer clothes and brighter colors with every wash. Our water softener removes hard minerals that can make fabrics stiff and dull, leaving your laundry feeling fresh and looking vibrant.",
-      image: '/gallery/office1.jpeg'
+      image: '/NewImage/fabric.jpg'
     },
     {
       id: 2,
       icon: <FaUser className="text-4xl text-[#2C9E4B]" />,
       title: "Healthier Skin & Hair",
       description: "Say goodbye to dry, itchy skin and dull hair. Soft water helps your skin retain its natural moisture and makes your hair more manageable. You'll notice the difference after just one shower.",
-      image: '/gallery/office2.jpeg'
+      image: '/NewImage/beuty.jpg'
     },
     {
       id: 3,
       icon: <FaWrench className="text-4xl text-[#187B9D]" />,
       title: "Extended Appliance Life",
       description: "Protect your investment in home appliances. Soft water prevents scale buildup in washing machines, dishwashers, and water heaters, helping them run more efficiently and last longer.",
-      image: '/gallery/office3.jpeg'
+      image: '/NewImage/pipe.jpg'
     },
     {
       id: 4,
       icon: <FaUtensils className="text-4xl text-[#2C9E4B]" />,
       title: "Cleaner, Spotless Dishes",
       description: "Enjoy sparkling clean dishes without water spots. Soft water eliminates mineral deposits that can leave unsightly spots and streaks on your glassware and dishes.",
-      image: '/gallery/office4.jpeg'
+      image: '/NewImage/dish.png'
     },
-    {
-      id: 5,
-      icon: <FaWater className="text-4xl text-[#187B9D]" />,
-      title: "Reduced Plumbing Issues",
-      description: "Prevent costly plumbing repairs by eliminating scale buildup in pipes and fixtures. Soft water helps maintain clear water flow and extends the life of your plumbing system.",
-      image: '/gallery/office5.jpeg'
-    },
-    {
-      id: 6,
-      icon: <FaSoap className="text-4xl text-[#2C9E4B]" />,
-      title: "Better Soap Efficiency",
-      description: "Get more value from your cleaning products. Soft water allows soaps and detergents to work more effectively, meaning you can use less while achieving better results.",
-      image: '/gallery/office6.png'
-    }
+  
   ];
 
   return (

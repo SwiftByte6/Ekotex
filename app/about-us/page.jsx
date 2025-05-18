@@ -1,11 +1,14 @@
+'use client'
 import React from "react";
 import { RiPlantLine } from "react-icons/ri";
 
 import { FaDroplet } from "react-icons/fa6";
 import Image from "next/image";
-import Forest from '@/public/Forest.webp'
+import Forest from '@/public/NewImage/NewForest.jpg'
+import { useRouter } from "next/navigation";
 
 const Page = () => {
+  const router=useRouter();
   const features = [
     {
       title: "Eco-Friendly Technology",
@@ -26,25 +29,33 @@ const Page = () => {
 
   return (
     <div className="min-h-screen bg-white">
-      <> .</>
+
       {/* Hero/About Block */}
-      <div className="shadow-2xl mt-20 px-6 py-16 flex flex-col items-center text-center md:px-20 bg-gradient-to-r from-white to-green-300">
-        <div className="max-w-4xl">
+      <div
+        className="shadow-2xl px-6 py-16 flex flex-col items-center text-center md:px-20 bg-gradient-to-r from-white to-green-300 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url('/NewImage/About.png')` }}
+      >
+        <div className="max-w-4xl  bg-opacity-80 p-8 rounded-lg">
           <h1 className="text-4xl md:text-5xl font-bold mb-6">About EKOTEX</h1>
           <p className="text-lg md:text-2xl leading-relaxed mb-8">
             Pioneering eco-friendly water softening solutions since 2010. <br />
-            We're on a mission to transform  households experience water while protecting our planet.
+            We're on a mission to transform households' experience with water while protecting our planet.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className=" bg-green-400 font-semibold px-8 py-2 rounded hover:bg-green-500 transition">
+            <button 
+            onClick={()=>router.push('our-product')}
+            className="bg-green-400 font-semibold px-8 py-2 rounded hover:bg-green-500 transition">
               Our Product
             </button>
-            <button className="bg-white border-3 border-green-400 font-semibold px-8 py-2 rounded hover:bg-green-500 transition">
+            <button 
+               onClick={()=>router.push('/#contact')}
+            className="bg-white border-3 border-green-400 font-semibold px-8 py-2 rounded hover:bg-green-500 transition">
               Contact Us
             </button>
           </div>
         </div>
       </div>
+
 
       {/* Info Section */}
       <div className="grid md:grid-cols-2 grid-cols-1 gap-8 px-6 md:px-20 py-12">
@@ -80,7 +91,8 @@ const Page = () => {
           </ul>
         </div>
       </div>
-      <div className="min-h-screen relative flex items-center justify-center">
+      <div className="min-h-screen relative flex items-center justify-center bg-gray-100">
+
         {/* Background Image */}
         <div className="absolute top-0 left-0 w-full h-full z-0">
           <Image
@@ -89,23 +101,25 @@ const Page = () => {
             fill
             className="object-cover"
             priority
+            quality={100}  // optional, for better clarity
           />
         </div>
 
         {/* Foreground Content */}
-        <div className="relative z-10 text-center px-6 md:px-10">
+        <div className="relative z-10 text-center px-6 md:px-10 max-w-4xl">
           <div className="text-white mb-8">
-            <h1 className="text-3xl md:text-5xl font-bold mb-4">Our Green Promise</h1>
-            <h2 className="text-xl text-[#168d07] font-bold md:text-2xl ">We Treat Water, And We Give Back</h2>
+            <h1 className="text-3xl md:text-5xl font-bold mb-4 drop-shadow-lg">Our Green Promise</h1>
+            <h2 className="text-xl text-[#168d07] font-bold md:text-2xl drop-shadow-md">
+              We Treat Water, And We Give Back
+            </h2>
           </div>
 
           {/* White Info Box */}
-          <div className="bg-white bg-opacity-90 rounded-xl shadow-lg p-6 md:p-10 max-w-3xl mx-auto">
+          <div className="bg-white bg-opacity-90 rounded-xl shadow-lg p-6 md:p-10 mx-auto">
             {/* Top Icon and Title Row */}
             <div className="flex items-center gap-4 mb-6">
               <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
-                {/* You can replace this with a real icon if desired */}
-                <span className="text-[#1ef701] font-bold text-xl">🌱</span>
+                <span className="text-[#1ef701] font-bold text-xl select-none">🌱</span>
               </div>
               <div>
                 <h2 className="text-xl md:text-2xl font-semibold text-gray-800">One Unit, One Tree</h2>
@@ -118,21 +132,14 @@ const Page = () => {
             {/* Description Paragraph */}
             <p className="text-gray-700 text-base md:text-lg leading-relaxed">
               At <span className="font-semibold">EKOTEX</span>, our commitment to sustainability extends beyond our products.
-              We believe in active environmental stewardship, which is why we've partnered with reforestation initiatives worldwide
+              We believe in active environmental stewardship, which is why we've partnered with reforestation initiatives worldwide.
               Our <span className="font-semibold">“One Unit, One Tree”</span> program ensures that for every descaling system installed, a new tree is planted — offsetting carbon emissions and contributing to global biodiversity.
             </p>
           </div>
-
         </div>
       </div>
 
-          <section>
-              <div className="bg-gray-300 h-[40vh] w-full p-10">
-                  <div className="w-[90%] h-[100%] m-auto bg-white shadow-2xl rounded-3xl p-4">
-                    <h1 className="text-4xl text-center">Our Team members</h1>
-                  </div>
-              </div>
-          </section>
+     
     </div>
 
 
