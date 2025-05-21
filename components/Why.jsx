@@ -1,19 +1,11 @@
 import React from 'react'
 import { FaWater, FaRecycle, FaTools, FaLeaf, FaShieldAlt, FaBolt } from 'react-icons/fa'
-import { motion } from 'framer-motion'
 import Image from 'next/image'
 import How from '@/public/How.png'
-
 import { useRouter } from 'next/navigation'
 
 const Why = () => {
-    const router=useRouter();
-
-    const sectionFadeIn = {
-        hidden: { opacity: 0, y: 40 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
-    }
-
+    const router = useRouter();
 
     const benefits = [
         {
@@ -41,28 +33,6 @@ const Why = () => {
             title: 'Energy Efficient',
         },
     ]
-    const fadeInUp = {
-        hidden: { opacity: 0, y: 40 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.6, ease: "easeOut" },
-        },
-    };
-
-    const container = {
-        hidden: {},
-        visible: {
-            transition: {
-                staggerChildren: 0.3,
-            },
-        },
-    };
-
-    const cardVariants = {
-        hidden: { opacity: 0, y: 40 },
-        visible: { opacity: 1, y: 0, transition: { duration: 1 } },
-    }
 
     return (
         <div className="min-h-screen px-5 md:px-8 py-20 bg-gray-50">
@@ -71,17 +41,10 @@ const Why = () => {
             </h1>
             <div className='md:w-[20%] w-[80%] h-2 mx-auto mb-4 rounded-4xl bg-gradient-to-r from-cyan-400 to-blue-600'>
             </div>
-            <motion.section
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.5 }}
-                variants={sectionFadeIn}
 
-                className="flex flex-col md:flex-row justify-center items-center gap-12 md:max-w-[80vw] mx-auto md:px-6 py-3">
+            <section className="flex flex-col md:flex-row justify-center items-center gap-12 md:max-w-[80vw] mx-auto md:px-6 py-3">
                 {/* Card 1 */}
-                <div
-                    className="w-full md:w-[45%] h-auto md:p-8 flex flex-col "
-                >
+                <div className="w-full md:w-[45%] h-auto md:p-8 flex flex-col ">
                     <h2 className="text-2xl font-semibold text-gray-700 mb-6">Eco-Friendly Technology</h2>
                     <p className="text-gray-700 leading-relaxed text-lg max-w-lg">
                         Ekotex delivers advanced water treatment solutions that are completely chemical-free and salt-free, making it an eco-friendly choice that protects both the environment and your plumbing system. By harnessing innovative technology, Ekotex effectively prevents limescale buildup without altering the natural mineral content of the water, ensuring it remains safe and healthy for consumption. This sustainable approach supports the longevity and efficiency of your home, commercial, or industrial water systems while minimizing environmental impact and reducing maintenance costs.
@@ -89,9 +52,7 @@ const Why = () => {
                 </div>
 
                 {/* Card 2 */}
-                <div
-                    className="w-full md:w-[55%] h-[440px] flex justify-center items-center"
-                >
+                <div className="w-full md:w-[55%] h-[440px] flex justify-center items-center">
                     <video
                         autoPlay
                         muted
@@ -102,24 +63,14 @@ const Why = () => {
                         Your browser does not support the video tag.
                     </video>
                 </div>
-            </motion.section>
+            </section>
 
-            <motion.section
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.3 }}
-                variants={sectionFadeIn}
-                className="flex flex-col md:flex-row justify-center items-stretch gap-12 mt-12 md:mt-8 max-w-[90vw] mx-auto px-6 mb-20">
+            <section className="flex flex-col md:flex-row justify-center items-stretch gap-12 mt-12 md:mt-8 max-w-[90vw] mx-auto px-6 mb-20">
                 {/* Benefits List */}
-                <div
-                    className="bg-white w-full md:w-[45%] p-8 flex flex-col justify-center items-start min-h-[440px]"
-                >
+                <div className="bg-white w-full md:w-[45%] p-8 flex flex-col justify-center items-start min-h-[440px]">
                     <ul className="flex flex-col gap-8 w-full max-w-xl mx-auto">
                         {benefits.map((benefit, index) => (
-                            <li
-                                key={index}
-                                className="flex items-center gap-6"
-                            >
+                            <li key={index} className="flex items-center gap-6">
                                 <div className="flex items-center justify-center text-4xl min-w-[50px]">
                                     {benefit.icon}
                                 </div>
@@ -132,9 +83,7 @@ const Why = () => {
                 </div>
 
                 {/* Maintenance-Free + CTA */}
-                <div
-                    className="bg-white w-full md:w-[45%] p-8 flex flex-col justify-between items-center text-center min-h-[440px]"
-                >
+                <div className="bg-white w-full md:w-[45%] p-8 flex flex-col justify-between items-center text-center min-h-[440px]">
                     <div>
                         <h2 className="text-3xl font-semibold text-gray-700 mb-8">Maintenance-Free Solution</h2>
                         <p className="text-gray-700 text-lg mb-12 max-w-lg mx-auto leading-relaxed">
@@ -151,49 +100,30 @@ const Why = () => {
                         Learn More →
                     </button>
                 </div>
-            </motion.section>
+            </section>
 
-
-            <motion.div
-                className="border-t-2 border-gray-200 bg-no-repeat bg-center bg-cover"
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.4 }}
-                variants={container}
-            >
+            <div className="border-t-2 border-gray-200 bg-no-repeat bg-center bg-cover">
                 {/* Heading */}
-                <motion.h1
-                    className="text-4xl font-bold text-center mt-10"
-                    variants={fadeInUp}
-                >
+                <h1 className="text-4xl font-bold text-center mt-10">
                     The Technology Powering Ekotex
-                </motion.h1>
+                </h1>
 
                 {/* Underline */}
-                <motion.div
-                    variants={fadeInUp}
-                    className="md:w-[20%] w-[80%] h-2 mx-auto mt-5 rounded-4xl bg-gradient-to-r from-cyan-400 to-blue-600"
-                />
+                <div className="md:w-[20%] w-[80%] h-2 mx-auto mt-5 rounded-4xl bg-gradient-to-r from-cyan-400 to-blue-600" />
 
                 {/* Content */}
                 <section className="flex flex-col md:flex-row justify-center items-stretch gap-12 mt-16 max-w-7xl mx-auto md:px-6">
                     {/* Image */}
-                    <motion.div
-                        className="rounded-3xl w-full md:w-[45%] md:p-6 flex justify-center items-center min-h-[440px] transition-all"
-                        variants={fadeInUp}
-                    >
+                    <div className="rounded-3xl w-full md:w-[45%] md:p-6 flex justify-center items-center min-h-[440px] transition-all">
                         <Image
                             src={How}
                             alt="How it works"
                             className="w-full h-auto max-h-[580px] object-contain"
                         />
-                    </motion.div>
+                    </div>
 
                     {/* Text */}
-                    <motion.div
-                        className="w-full md:w-[65%] p-8 flex flex-col min-h-[440px]"
-                        variants={fadeInUp}
-                    >
+                    <div className="w-full md:w-[65%] p-8 flex flex-col min-h-[440px]">
                         <p className="text-gray-700 md:text-lg text-justify">
                             An electronic descaler is a water treatment device that helps prevent limescale buildup in plumbing, appliances, and equipment. Unlike traditional softeners that remove calcium and magnesium through chemical or salt-based processes, an electronic descaler retains these beneficial minerals but alters their behavior to reduce scale formation.
 
@@ -203,9 +133,9 @@ const Why = () => {
 
                             It’s important to note that electronic descalers condition the water rather than soften it—the minerals remain present, but the risk of scaling is significantly reduced.
                         </p>
-                    </motion.div>
+                    </div>
                 </section>
-            </motion.div>
+            </div>
         </div>
     )
 }

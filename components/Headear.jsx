@@ -41,7 +41,7 @@ const Headear = () => {
           <Image
             src={logo}
             alt="logo"
-            className="h-10 sm:h-20 w-auto object-contain"
+            className="h-10 sm:h-20 w-auto object-cover"
             priority
           />
         </div>

@@ -2,35 +2,34 @@
 import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
-import "swiper/css/autoplay";
 import { Autoplay } from "swiper/modules";
 import Image from "next/image";
-import Img1 from "@/public/NewImage/header.png";
+import Img1 from "@/public/NewImage/header.png"; // ✅ Ensure path is correct
 
 export default function Slider() {
   return (
-    <div className="w-full overflow-hidden">
+    <div className="w-full h-full overflow-hidden">
       <Swiper
         slidesPerView={1}
-        loop={true}
-        autoplay={{
-          delay: 3000,
-          disableOnInteraction: false,
-        }}
+        loop
+        autoplay={{ delay: 3000, disableOnInteraction: false }}
         modules={[Autoplay]}
-        className="w-full"
+        className="w-full "
       >
         {[1, 2].map((_, idx) => (
-          <SwiperSlide key={idx}>
-            <div className="relative w-full h-[250px] sm:h-[400px] md:h-[500px] lg:h-[600px]">
-              <Image
-                src={Img1}
-                alt={`Slide ${idx + 1}`}
-                fill
-                className="object-contain "
-                priority
-              />
+          <SwiperSlide key={idx} className="relative h-full">
+            <div className=" w-full ">
+              <div className="w-full  flex justify-center items-center bg-gray-100">
+                <img
+                  src="/NewImage/header.png"
+                  alt="slider"
+                  className="max-w-full max-h-full object-contain"
+                />
+              </div>
+
+
             </div>
+
           </SwiperSlide>
         ))}
       </Swiper>
