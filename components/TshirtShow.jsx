@@ -11,7 +11,7 @@ export default function ModelPage() {
 
       <div className='flex flex-col md:flex-row justify-between w-full'>
         <div className=" bg-white p-6 rounded shadow w-full md:w-[500px] mt-3 ">
-          <h1 className="text-2xl font-semibold mb-2 md:mb-4">More Than a Product — It's a Promise to Nature</h1>
+          <h1 className="text-2xl font-semibold mb-2 md:mb-4">Welcome to Our nature</h1>
           <p className='text-lg text-[#666464] mb-2'>For every unit sold, we plant one tree. Join us in building a greener tomorrow, one system and one tree at a time.</p>
         </div>
          <div className=" bg-white p-6 rounded shadow w-full mt-5 md:w-[500px] md:mt-0">
