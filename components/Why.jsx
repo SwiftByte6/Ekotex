@@ -3,7 +3,7 @@ import { FaWater, FaRecycle, FaTools, FaLeaf, FaShieldAlt, FaBolt } from 'react-
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 import How from '@/public/How.png'
-import background from '@/public/background.png'
+
 import { useRouter } from 'next/navigation'
 
 const Why = () => {

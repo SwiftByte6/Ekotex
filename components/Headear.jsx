@@ -29,9 +29,9 @@ const Headear = () => {
   }
 
   return (
-    <div>
+    <>
       <motion.nav
-        className="fixed w-full h-20 flex justify-between items-center px-7 shadow-md z-50 transition-colors duration-300"
+        className="fixed top-0 left-0 w-full h-16 sm:h-20 flex justify-between items-center px-3 sm:px-7 shadow-md z-50 transition-colors duration-300"
         style={{
           backgroundColor: isScrolled ? 'white' : 'rgba(250, 250, 250, 0.68)',
           backdropFilter: isScrolled ? 'none' : 'blur(8px)'
@@ -41,7 +41,7 @@ const Headear = () => {
           <Image
             src={logo}
             alt="logo"
-            className="h-full w-auto object-contain"
+            className="h-10 sm:h-20 w-auto object-contain"
             priority
           />
         </div>
@@ -50,7 +50,7 @@ const Headear = () => {
           {headings.map((item, index) => (
             <h1
               key={index}
-              className="hover:text-[#3D9A50] transition-all duration-200 cursor-pointer"
+              className="hover:text-[#3D9A50] transition-all duration-200 cursor-pointer whitespace-nowrap"
               onClick={() => navigateTo(item)}
             >
               {item}
@@ -59,22 +59,22 @@ const Headear = () => {
         </div>
 
         <div className="xl:hidden text-black">
-          <IoReorderThreeOutline size={40} onClick={() => setMenuOpen(true)} />
+          <IoReorderThreeOutline size={28} onClick={() => setMenuOpen(true)} />
         </div>
       </motion.nav>
 
       {/* Mobile Side Menu */}
-      <div className={`fixed top-0 right-0 h-full w-3/4 bg-white shadow-2xl transform ${menuOpen ? 'translate-x-0' : 'translate-x-full'} transition-transform duration-300 ease-in-out z-50`}>
-        <div className="flex justify-between items-center px-5 py-4 border-b">
-          <Image src={logo} height={60} width={60} alt="logo" />
-          <IoMdClose size={30} onClick={() => setMenuOpen(false)} className="cursor-pointer text-gray-700" />
+      <div className={`fixed top-0 right-0 h-full w-[280px] sm:w-[320px] bg-white shadow-2xl transform ${menuOpen ? 'translate-x-0' : 'translate-x-full'} transition-transform duration-300 ease-in-out z-50 overflow-y-auto`}>
+        <div className="flex justify-between items-center px-3 py-3 sm:px-4 sm:py-4 border-b">
+          <Image src={logo} height={40} width={40} alt="logo" className="object-contain" />
+          <IoMdClose size={24} onClick={() => setMenuOpen(false)} className="cursor-pointer text-gray-700" />
         </div>
 
-        <div className="flex flex-col px-6 py-4 gap-5 text-gray-800 text-base font-semibold">
+        <div className="flex flex-col px-3 py-3 sm:px-4 sm:py-4 gap-3 sm:gap-4 text-gray-800 text-base font-semibold">
           {headings.map((item, index) => (
             <span
               key={index}
-              className="hover:text-[#3D9A50] transition-all duration-150 cursor-pointer"
+              className="hover:text-[#3D9A50] transition-all duration-150 cursor-pointer py-1.5 sm:py-2"
               onClick={() => {
                 navigateTo(item)
                 setMenuOpen(false)
@@ -93,7 +93,7 @@ const Headear = () => {
           onClick={() => setMenuOpen(false)}
         />
       )}
-    </div>
+    </>
   )
 }
 

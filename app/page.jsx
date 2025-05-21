@@ -2,16 +2,13 @@
 
 import Head from 'next/head';
 import { Toaster } from 'react-hot-toast';
-
-import About from "@/components/About";
 import Application from "@/components/Application";
 import Contanct from "@/components/Contanct";
 import Hero from "@/components/Hero";
-import Main from "@/components/Main";
-import Products from "@/components/Products";
 import Review from "@/components/Review";
-import Specialized from "@/components/Specialized";
 import Why from '@/components/Why';
+import TshirtShow from '@/components/TshirtShow';
+
 
 
 export default function Home() {
@@ -38,12 +35,15 @@ export default function Home() {
         }}
       />
 
-      
-      <Hero/>
+ 
+    <div className="overflow-hidden">
+    <Hero/>
       <Application />
       <Why/>
+      <TshirtShow/>
       <Review />
       <Contanct />
+    </div>
     </>
   );
 }

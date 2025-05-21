@@ -31,7 +31,7 @@ export default function RootLayout({ children }) {
       >
         <Headear />
         <Whatsapp/>
-        <main className="pt-20 relative">
+        <main className="relative">
          
           {children}
         </main>
