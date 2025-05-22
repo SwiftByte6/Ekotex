@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import React from 'react'
-import product from '@/public/product1.png'
+
 import Product from '@/data/ProductData'
 
 const Products = () => {
