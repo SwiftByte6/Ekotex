@@ -69,7 +69,7 @@ export default function RootLayout({ children }) {
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <Headear />
         <Whatsapp />
-        <main className="relative ">{children}</main>
+        <main className="relative mt-16 ">{children}</main>
         <Footer />
       </body>
     </html>

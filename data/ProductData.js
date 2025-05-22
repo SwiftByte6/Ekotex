@@ -2,7 +2,7 @@ const devices = [
   {
     "id": "G3",
     "name": "EKO-GREEN G3",
-    "category": "Residential and Agriculture",
+    "category": ["Residential" , "Agriculture"],
     "weight": "6 kg",
     "pipe_diameter": "½\" - 1½”",
     "max_capacity": "500 LPH",
@@ -16,7 +16,7 @@ const devices = [
   {
     "id": "G5",
     "name": "EKO-GREEN G5",
-    "category": "Residential and Agriculture",
+    "category": ["Residential" , "Agriculture"],
     "weight": "12 kg",
     "pipe_diameter": "½\" - 6”",
     "max_capacity": "500 - 1500 LPH",
@@ -30,7 +30,7 @@ const devices = [
   {
     "id": "G6",
     "name": "EKO-GREEN G6",
-    "category": "Residential and Agriculture",
+    "category": ["Residential" , "Agriculture"],
     "weight": "18 kg",
     "pipe_diameter": "½\" - 6”",
     "max_capacity": "2000 - 4000 LPH",
@@ -44,7 +44,7 @@ const devices = [
   {
   id: "G33",
   name: "EKO-GREEN G33",
-  category: "Residential, Agriculture and Commercial",
+  category: ["Residential" , "Agriculture","Commercial"],
   weight: "Customized",
   pipe_diameter: '½" - 6”',
   voltage: "24V",
@@ -109,7 +109,7 @@ const devices = [
     frequency_range: "1 - 33 kHz",
     required_space: "~3400 mm (~11' 2\")",
     programs: 9,
-    image: "/Product/f3.jpg",
+    image: "/Product/f5.jpg",
     description: "Powerful unit for large industrial setups with increased flow and pipe size support.",
   },
    {
