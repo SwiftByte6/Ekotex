@@ -66,7 +66,7 @@ const Page = () => {
             <h2 className="text-2xl font-bold text-gray-800">Who We Are</h2>
           </div>
           <p className="text-gray-700 text-base md:text-lg leading-relaxed">
-            At <strong>EcoTex</strong>, we believe in creating cleaner, healthier water for every home. Our mission is to provide advanced, eco-conscious water softening solutions that not only improve water quality but also protect appliances and reduce environmental impact.
+            At <strong>EKOTEX</strong>, we believe in creating cleaner, healthier water for every home. Our mission is to provide advanced, eco-conscious water softening solutions that not only improve water quality but also protect appliances and reduce environmental impact.
             <br /><br />
             Founded by a team of environmental engineers and water quality experts, we've spent over a decade perfecting our technology to deliver exceptional results while minimizing resource consumption.
           </p>

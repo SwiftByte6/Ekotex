@@ -39,7 +39,7 @@ const Products = () => {
           <li><strong>Capacity:</strong> {device.max_capacity}</li>
           <li><strong>Voltage:</strong> {device.voltage}</li>
           {device.wattage && <li><strong>Wattage:</strong> {device.wattage}</li>}
-          {device.band_width && <li><strong>Band Width:</strong> {device.band_width}</li>}
+        
           <li><strong>Band Width:</strong> {device.band_width}</li>
           {device.dimensions && <li><strong>Dimensions:</strong> {device.dimensions}</li>}
           <li><strong>Frequency Range:</strong> {device.frequency_range}</li>
