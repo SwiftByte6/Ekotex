@@ -2,8 +2,7 @@
 import React from 'react'
 import ReviewSlider from './ReviewSlider/ReviewSlider'
 import { motion } from 'framer-motion';
-import { FaStar, FaQuoteLeft } from 'react-icons/fa';
-import Marquee from './Marquee';
+
 
 const Review = () => {
   return (
@@ -35,17 +34,7 @@ const Review = () => {
         </div>
 
         {/* Trusted By Section */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="mt-20"
-        >
-          <div className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl p-8 md:p-12 overflow-x-hidden">
-           <h1 className='text-2xl font-bold text-center mb-4 text-blue-700'>Trusted by Thousands of Customers</h1>
-           <Marquee/>
-          </div>
-        </motion.div>
+
       </div>
     </div>
   )

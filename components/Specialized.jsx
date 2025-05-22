@@ -80,8 +80,8 @@ const Specialized = () => {
                     {services.map((service, index) => {
                         const Icon = service.icon;
                         return (
-                            <div 
-                                key={index} 
+                            <div
+                                key={index}
                                 className="group relative bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden"
                                 onMouseEnter={() => setHoveredIndex(index)}
                                 onMouseLeave={() => setHoveredIndex(null)}
@@ -91,8 +91,8 @@ const Specialized = () => {
                                     <Image
                                         src={service.image}
                                         alt={service.title}
-                                        layout="fill"
-                                        objectFit="cover"
+                                        fill
+                                        style={{ objectFit: 'cover' }}
                                         className="transform group-hover:scale-110 transition-transform duration-500"
                                     />
                                     <div className={`absolute inset-0 bg-gradient-to-b from-transparent to-black/60`} />
@@ -126,10 +126,10 @@ const Specialized = () => {
                                     {/* CTA Button */}
                                     <button className="mt-6 inline-flex items-center text-[#5EC4E6] font-semibold group-hover:text-[#4db3d3] transition-colors duration-300">
                                         {service.cta}
-                                        <svg 
-                                            className="w-4 h-4 ml-2 transform group-hover:translate-x-2 transition-transform duration-300" 
-                                            fill="none" 
-                                            stroke="currentColor" 
+                                        <svg
+                                            className="w-4 h-4 ml-2 transform group-hover:translate-x-2 transition-transform duration-300"
+                                            fill="none"
+                                            stroke="currentColor"
                                             viewBox="0 0 24 24"
                                         >
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />

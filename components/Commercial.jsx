@@ -3,7 +3,7 @@ import React from 'react'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import Industry from '@/public/Application/Hotel.jpg'
-import WaterQualityChart from './WaterQualityChart'
+
 
 const Commercial = () => {
     return (

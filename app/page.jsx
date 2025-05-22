@@ -40,7 +40,7 @@ export default function Home() {
     <Hero/>
       <Application />
       <Why/>
-      <TshirtShow/>
+  {/* <TshirtShow/> */}
       <Review />
       <Contanct />
     </div>
