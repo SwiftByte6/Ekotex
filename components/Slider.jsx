@@ -16,8 +16,8 @@ export default function Slider() {
         modules={[Autoplay]}
         className="w-full "
       >
-        {[1, 2].map((_, idx) => (
-          <SwiperSlide key={idx} className="relative h-full">
+       
+          <SwiperSlide  className="relative h-full">
             <div className=" w-full ">
               <div className="w-full  flex justify-center items-center bg-gray-100">
                 <img
@@ -26,12 +26,31 @@ export default function Slider() {
                   className="max-w-full max-h-full object-contain"
                 />
               </div>
-
-
             </div>
-
           </SwiperSlide>
-        ))}
+          <SwiperSlide className="relative h-full">
+            <div className=" w-full ">
+              <div className="w-full  flex justify-center items-center bg-gray-100">
+                <img
+                  src="/NewImage/FarmerFinal.png"
+                  alt="slider"
+                  className="max-w-full max-h-full object-contain md:object-center md:object-cover"
+                />
+              </div>
+            </div>
+          </SwiperSlide>
+          <SwiperSlide  className="relative h-full">
+            <div className=" w-full ">
+              <div className="w-full  flex justify-center items-center bg-gray-100">
+                <img
+                  src="/NewImage/EkoPUreBanner.png"
+                  alt="slider"
+                  className="max-w-full max-h-full object-contain"
+                />
+              </div>
+            </div>
+          </SwiperSlide>
+       
       </Swiper>
     </div>
   );

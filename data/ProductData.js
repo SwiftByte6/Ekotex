@@ -11,7 +11,7 @@ const devices = [
     "frequency_range": "1 - 33 kHz",
     "required_space": "120 mm",
     "image": "/Product/Singlecoil.jpg",
-    "description": "Compact 24V water treatment unit for small residential/agricultural pipes with a max flow of 500 LPH."
+    "description": "Compact Water Descaling unit with Eco Friendly Technologies for Small residential All pipes with a capacity Tank of 500 Ltr. "
   },
   {
     "id": "G5",
@@ -25,7 +25,7 @@ const devices = [
     "frequency_range": "1 - 33 kHz",
     "required_space": "208 mm",
     "image": "/Product/Doublecoil.jpg",
-    "description": "Mid-range water conditioner ideal for broader pipe sizes and medium flow capacities."
+    "description": " Compact Water Descaling unit with Eco Friendly Technologies All pipes with a CAPICITY Tank of 500 ltr To 1500 ltr."
   },
   {
     "id": "G6",
@@ -39,7 +39,7 @@ const devices = [
     "frequency_range": "1 - 33 kHz",
     "image": "/Product/TripleCoil.png",
     "required_space": "N/A",
-    "description": "High-performance 24V unit for larger agricultural setups with higher water demands."
+    "description": "Compact Water Descaling unit with Eco Friendly Technologies All pipes with a CAPICITY Tank of 1600 ltr To 5000 ltr"
   },
   {
     "id": "G33",
@@ -56,45 +56,10 @@ const devices = [
     "frequency_range": "1 - 33 kHz",
     "required_space": "~500 mm",
     "programs": 3,
-    "image": "/Product/Singlecoil.jpg",
-    "description": "Compact commercial model suitable for small-scale operations with adjustable programs."
+    "image": "/Product/commercial.jpg",
+    "description": "Compact Water Descaling unit with Eco Friendly Technologies All pipes with a CAPICITY Tank of 5000ltr and above."
   },
-  {
-    "id": "G55",
-    "name": "EKO-GREEN G55",
-    "category": "Commercial",
-    "weight": "4 kg",
-    "pipe_diameter": "2\" - 4” (50 - 100 mm)",
-    "max_capacity": "30 m³/h (130 gpm)",
-    "voltage": "24V",
-    "wattage": "2.25 W",
-    "impulse_bands": "4 x 3 m",
-    "band_width": "20 mm (0.8\")",
-    "dimensions": "200/130/40 mm",
-    "frequency_range": "1 - 33 kHz",
-    "required_space": "~800 mm",
-    "programs": 5,
-    "image": "/Product/Singlecoil.jpg",
-    "description": "Powerful water treatment device for mid-sized commercial pipelines with 5 programmable settings."
-  },
-  {
-    "id": "G66",
-    "name": "EKO-GREEN G66",
-    "category": "Commercial",
-    "weight": "4 kg",
-    "pipe_diameter": "3\" - 5” (76 - 125 mm)",
-    "max_capacity": "70 m³/h (300 gpm)",
-    "voltage": "24V",
-    "wattage": "2.25 W",
-    "impulse_bands": "4 x 4 m",
-    "band_width": "20 mm (0.8\")",
-    "dimensions": "200/130/40 mm",
-    "frequency_range": "1 - 33 kHz",
-    "required_space": "~900 mm",
-    "programs": 5,
-    "image": "/Product/Singlecoil.jpg",
-    "description": "Robust and efficient for high-flow commercial water systems."
-  },
+  
   {
     "id": "G130",
     "name": "EKO-GREEN G130",
@@ -110,8 +75,8 @@ const devices = [
     "frequency_range": "1 - 33 kHz",
     "required_space": "~1800 mm",
     "programs": 10,
-    "image": "/Product/Singlecoil.jpg",
-    "description": "Industrial-grade water descaler ideal for large pipelines and high-volume systems."
+    "image": "/Product/f1.jpg",
+    "description": "Powerful unit for large industrial setups with increased flow and pipe size support. "
   },
   {
     "id": "G230",
@@ -128,7 +93,7 @@ const devices = [
     "frequency_range": "1 - 33 kHz",
     "required_space": "~2500 mm",
     "programs": 10,
-    "image": "/Product/Singlecoil.jpg",
+    "image": "/Product/f2.jpg",
     "description": "Powerful unit for large industrial setups with increased flow and pipe size support."
   },
   {
@@ -146,8 +111,8 @@ const devices = [
     "frequency_range": "1 - 33 kHz",
     "required_space": "~3400 mm",
     "programs": 10,
-    "image": "/Product/Singlecoil.jpg",
-    "description": "Heavy-duty water conditioner for extensive industrial applications."
+    "image": "/Product/f3.jpg",
+    "description": "Powerful unit for large industrial setups with increased flow and pipe size support. "
   },
   {
     "id": "G530",
@@ -164,8 +129,8 @@ const devices = [
     "frequency_range": "1 - 33 kHz",
     "required_space": "~4500 mm",
     "programs": 10,
-    "image": "/Product/Singlecoil.jpg",
-    "description": "Designed for high-volume industrial water systems with superior performance."
+    "image": "/Product/f1.jpg",
+    "description": "Powerful unit for large industrial setups with increased flow and pipe size support. "
   },
   {
     "id": "G600",
@@ -181,8 +146,8 @@ const devices = [
     "frequency_range": "1 - 33 kHz",
     "required_space": "~5600 mm",
     "programs": 10,
-    "image": "/Product/Singlecoil.jpg",
-    "description": "Ultimate industrial solution for ultra-large scale water treatment systems."
+    "image": "/Product/f2.jpg",
+    "description": "Powerful unit for large industrial setups with increased flow and pipe size support."
   }
 ]
 ;

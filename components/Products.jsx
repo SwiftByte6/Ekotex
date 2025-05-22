@@ -21,13 +21,13 @@ const Products = () => {
         src={device.image}
         alt={device.name}
         fill
-        className="object-cover"
+        className="object-contain"
       />
     </div>
 
     <div className="p-4 sm:w-1/2 flex flex-col justify-between">
       <div>
-        <h2 className="text-2xl font-bold mb-2 text-blue-700">
+        <h2 className="text-2xl font-bold mb-2 text-[#5ca934]">
           {device.name} <span className="text-sm text-gray-500">({device.category})</span>
         </h2>
 
