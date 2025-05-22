@@ -50,7 +50,7 @@ body {
 
 .swiper-pagination-bullet-active {
   width: 30px;
-  background: linear-gradient(to right, #3B82F6, #06B6D4);
+  /* background: linear-gradient(to right, #3B82F6, #06B6D4); */
   border-radius: 5px;
 }
 

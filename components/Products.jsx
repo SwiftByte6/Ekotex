@@ -4,43 +4,61 @@ import React from 'react'
 import Product from '@/data/ProductData'
 
 const Products = () => {
-
+ const whatsappLink = "https://wa.me/919011189549"
 
   console.log(Product);
 
 
   return (
-    <div className='min-h-screen'>
+    <div className='min-h-screen mt-25'>
       {Product.map((device, id) => (
-        <div key={id} className="bg-white rounded-xl shadow-md overflow-hidden flex flex-col sm:flex-row w-full md:gap-10 max-w-5xl mx-auto my-4">
-          <div className="relative w-full sm:w-1/2 h-64 sm:h-auto">
-            <Image
-              src={device.image}
-              alt="Device Image"
-              fill
-              className="object-cover"
-            />
-          </div>
-          <div className="p-4 sm:w-1/2">
-            <h2 className="text-xl font-semibold mb-2">Device ID: {device.id}</h2>
-            <ul className="text-sm text-gray-700 space-y-1.5">
-              <li><strong>Pipe Diameter:</strong> {device.maxPipeDiameter}</li>
-              <li><strong>Capacity:</strong> {device.maxCapacity}</li>
-              <li><strong>Voltage:</strong> {device.voltage}</li>
-              <li><strong>Wattage:</strong> {device.wattage}</li>
-              <li><strong>Impulse Bands:</strong> {device.impulseBands}</li>
-              <li><strong>Band Width:</strong> {device.bandWidth}</li>
-              <li><strong>Dimensions:</strong> {device.dimensions}</li>
-              <li><strong>Frequency:</strong> {device.frequencyRange}</li>
-              <li><strong>Required Space:</strong> {device.requiredSpace}</li>
-              <li><strong>Programs:</strong> {device.programs}</li>
-            </ul>
-            <button className= 'bg-gradient-to-l from-cyan-400 to-blue-600 text-white px-4 py-2 mt-4 rounded-2xl text-xl  font-semibold transition-transform duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2 hover:scale-[1.05] cursor-pointer'>
-                Product Inquiry
-            </button>
-          </div>
-        </div>
-      ))}
+  <div
+    key={id}
+    className="bg-white rounded-xl shadow-md  overflow-hidden flex flex-col sm:flex-row w-full md:gap-10 max-w-5xl mx-auto my-4"
+  >
+    <div className="relative w-full sm:w-1/2 h-64 sm:h-auto">
+      <Image
+        src={device.image}
+        alt={device.name}
+        fill
+        className="object-cover"
+      />
+    </div>
+
+    <div className="p-4 sm:w-1/2 flex flex-col justify-between">
+      <div>
+        <h2 className="text-2xl font-bold mb-2 text-blue-700">
+          {device.name} <span className="text-sm text-gray-500">({device.category})</span>
+        </h2>
+
+        <p className="text-sm text-gray-600 mb-4">{device.description}</p>
+
+        <ul className="text-sm text-gray-700 space-y-1.5">
+          <li><strong>Device ID:</strong> {device.id}</li>
+          <li><strong>Pipe Diameter:</strong> {device.pipe_diameter}</li>
+          <li><strong>Capacity:</strong> {device.max_capacity}</li>
+          <li><strong>Voltage:</strong> {device.voltage}</li>
+          {device.wattage && <li><strong>Wattage:</strong> {device.wattage}</li>}
+          {device.band_width && <li><strong>Band Width:</strong> {device.band_width}</li>}
+          <li><strong>Band Width:</strong> {device.band_width}</li>
+          {device.dimensions && <li><strong>Dimensions:</strong> {device.dimensions}</li>}
+          <li><strong>Frequency Range:</strong> {device.frequency_range}</li>
+          <li><strong>Required Space:</strong> {device.required_space}</li>
+          {device.programs && <li><strong>Programs:</strong> {device.programs}</li>}
+        </ul>
+      </div>
+
+    <a href={whatsappLink}>
+        <button
+        className="bg-gradient-to-l from-cyan-400 to-blue-600 text-white px-4 py-2 mt-4 rounded-2xl text-lg font-semibold transition-transform duration-200 ease-in-out hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2"
+      >
+        Product Inquiry
+      </button>
+    </a>
+    </div>
+  </div>
+))}
+
 
     </div>
   )
