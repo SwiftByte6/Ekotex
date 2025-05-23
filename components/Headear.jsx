@@ -46,7 +46,7 @@ const Headear = () => {
           />
         </div>
 
-        <div className="hidden xl:flex gap-8 text-black font-medium text-lg">
+        <div className="hidden md:flex lg:gap-8 text-black lg:font-medium lg:text-lg gap-3 font-bold">
           {headings.map((item, index) => (
             <h1
               key={index}
@@ -58,7 +58,7 @@ const Headear = () => {
           ))}
         </div>
 
-        <div className="xl:hidden text-black">
+        <div className="md:hidden text-black">
           <IoReorderThreeOutline size={28} onClick={() => setMenuOpen(true)} />
         </div>
       </motion.nav>

@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import React from 'react'
+import {product2} from '@/data/ProductData'
 
 import Product from '@/data/ProductData'
 
@@ -17,10 +18,10 @@ const Products = () => {
 
 
 const filteredProducts = Product.filter((item) => {
-  if (activeIndex === 0) return true; // Show all products
+  if (activeIndex === 0) return true; 
 
-  const selectedCategory = title[activeIndex]; // Get the category name
-  return item.category.includes(selectedCategory); // Check if it's in the category array
+  const selectedCategory = title[activeIndex]; 
+  return item.category.includes(selectedCategory); 
 });
 
 
