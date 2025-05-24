@@ -32,7 +32,7 @@ export default function Slider() {
             <div className=" w-full ">
               <div className="w-full  flex justify-center items-center bg-gray-100">
                 <img
-                  src="/NewImage/FarmerFinal.png"
+                  src="/NewImage/FramerFinal1.png"
                   alt="slider"
                   className="max-w-full max-h-full object-contain md:object-center md:object-cover"
                 />
@@ -43,7 +43,7 @@ export default function Slider() {
             <div className=" w-full ">
               <div className="w-full  flex justify-center items-center bg-gray-100">
                 <img
-                  src="/NewImage/EkoPUreBanner.png"
+                  src="/NewImage/EkoBanner.png"
                   alt="slider"
                   className="max-w-full max-h-full object-contain"
                 />
