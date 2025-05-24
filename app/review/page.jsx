@@ -92,7 +92,7 @@ const Review = () => {
           className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6"
         >
           {[
-            { number: "500+", label: "Happy Customers" },
+            { number: "250+", label: "Happy Customers" },
             { number: "4.9", label: "Average Rating" },
             { number: "98%", label: "Would Recommend" }
           ].map((stat, index) => (

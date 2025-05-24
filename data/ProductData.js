@@ -2,7 +2,7 @@ const devices = [
   {
     "id": "G3",
     "name": "EKO-GREEN G3",
-    "category": ["Residential" , "Agriculture"],
+    "category": ["Residential"],
     "weight": "6 kg",
     "pipe_diameter": "½\" - 1½”",
     "max_capacity": "500 LPH",
@@ -30,7 +30,7 @@ const devices = [
   {
     "id": "G6",
     "name": "EKO-GREEN G6",
-    "category": ["Residential" , "Agriculture"],
+    "category": ["Residential" , "Agriculture", "Commercial"],
     "weight": "18 kg",
     "pipe_diameter": "½\" - 6”",
     "max_capacity": "2000 - 4000 LPH",

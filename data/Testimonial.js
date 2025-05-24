@@ -1,52 +1,62 @@
-// AquaPureTestimonials.js
-export const testimonials = [
+const reviews = [
   {
     rating: 5.0,
-    text: "We installed the AquaPure Premium system last year, and the difference is remarkable. No more spots on our dishes, our skin feels better, and we're using much less soap. The installation was professional and quick, and the system has been maintenance-free.",
-    name: "Robert Johnson",
-    role: "Homeowner, Chicago",
-  },
-  {
-    rating: 5.0,
-    text: "As a restaurant owner, water quality is critical for our operations. Since installing AquaPure's Commercial system, we've seen significant improvements in our equipment performance and reduced maintenance costs. Our ice is clearer, coffee tastes better, and our glassware sparkles.",
-    name: "Maria Rodriguez",
-    role: "Restaurant Owner, Miami",
-  },
-  {
-    rating: 4.5,
-    text: "Our manufacturing facility was plagued with scale buildup in our cooling systems, costing us thousands in maintenance. AquaPure designed a custom industrial solution that has eliminated these issues. Their ongoing service and support have been exceptional.",
-    name: "James Wilson",
-    role: "Facility Manager, Detroit",
+    text: "I stay in Aurangabad, I was facing a lot of issues from borewell or ground water. From frequent issue facing I got to know about the company EKOTEX. I recently installed the Ekotex Water Softener, and I must say, it has made a difference.",
+    name: "Vanita",
+    role: "Homeowner, Aurangabad"
   },
   {
     rating: 5.0,
-    text: "After years of dealing with hard water stains and constantly replacing faucets, we decided to invest in the AquaPure Compact system. It's been a game-changer! Our showers stay clean longer, and my hair and skin feel so much better. The smartphone app makes it easy to monitor salt levels.",
-    name: "Anonymous",
-    role: "Homeowner",
-  },
-  {
-    rating: 4.8,
-    text: "We recently built our dream home and wanted everything to be perfect — including the water. AquaPure’s whole-house system was a fantastic choice. Clothes are brighter, the water tastes cleaner, and even our pets seem to prefer it!",
-    name: "Samantha Lee",
-    role: "New Homeowner, Austin",
+    text: "We installed Ekotex water softener after facing continuous hard water issues in our apartment. The results were instant — no more scaling in taps or geysers, and visibly softer water. Their installation service was prompt and very professional. Highly recommended for homes in Mumbai facing water hardness!",
+    name: "Shivam Bhutte",
+    role: "Resident, Mumbai"
   },
   {
     rating: 5.0,
-    text: "AquaPure helped us transition our hotel to a more sustainable and guest-friendly water system. Not only have complaints about hard water disappeared, but guests actually compliment our showers. Our water heaters are running more efficiently too.",
-    name: "Raj Patel",
-    role: "Hotel Manager, San Diego",
+    text: "We live in a semi-urban area and our borewell water is extremely hard. Ekotex helped reduce mineral stains on all fixtures. Simple and effective system.",
+    name: "Divyank Jha",
+    role: "Resident, Semi-urban Area"
   },
   {
-    rating: 4.7,
-    text: "I live in an area with extremely hard water. After installing the AquaPure Essential system, I noticed an immediate difference. The limescale buildup is gone, and my appliances seem to last longer. Worth every penny.",
-    name: "Lily Thompson",
-    role: "Retiree, Phoenix",
+    rating: 5.0,
+    text: "Myself Jagannath from Panvel, Panvel water has moderate hardness, but over time it caused problems. With Ekotex, we noticed the difference in just a week. Worth installing if you want long-term protection.",
+    name: "Jagannath Masani",
+    role: "Resident, Panvel"
   },
   {
-    rating: 4.9,
-    text: "From the first consultation to the final install, AquaPure was professional and helpful. As a mom of three, I wanted to make sure our home had safe, soft water — especially for my youngest who has sensitive skin. Problem solved!",
-    name: "Erica Nguyen",
-    role: "Parent & Health-Conscious Buyer, Seattle",
+    rating: 5.0,
+    text: "There was so much hardness in the borewell water that the bathroom fittings got spoiled quickly. After installing Ekotex water softener, this problem has gone away. The water looks clean, soft and healthy. It is a very good product.",
+    name: "Chhotu Jha",
+    role: "Homeowner"
+  },
+  {
+    rating: 5.0,
+    text: "Since we had borewell water, skin and hair were suffering a lot. After applying Ekotex water softener, this all subsided. Water quality has improved a lot. Installation done in a very professional manner. This is the best option for hard water!",
+    name: "Manjula Sonkar",
+    role: "Resident, Aurangabad"
+  },
+  {
+    rating: 5.0,
+    text: "Ekotex's water softener has been a game changer for us. There are no more problems like dry skin and itching after bathing. Their service was also very professional. If you have a problem of hard water, then definitely get Ekotex installed!",
+    name: "Sakshi Chaudhari",
+    role: "Resident, Jejuri (Pune)"
+  },
+  {
+    rating: 5.0,
+    text: "As we have well water here our showers in our house, floor washing machine was completely broken, we all were very sick of hard water but ever since we installed Ekotex descaling system we breathed a sigh of relief. Literally there was a drastic change in the water.. thank you EKOTEX",
+    name: "Rupali Khairnar",
+    role: "Resident"
+  },
+   {
+    rating: 5.0,
+    text: "Living in Nagpur, our tap water was always harsh on skin and appliances. After switching to Ekotex, the difference was immediate — no more white patches or dry skin issues. Totally worth the investment!",
+    name: "Priya Kulkarni",
+    role: "Homeowner, Nagpur"
+  },
+  {
+    rating: 5.0,
+    text: "Being in a joint family in Indore, we were constantly battling with hard water. Clothes would fade, hair fall increased — until we installed the Ekotex system. It’s now an essential part of our household.",
+    name: "Rahul Mehta",
+    role: "Resident, Indore"
   }
-  
 ];

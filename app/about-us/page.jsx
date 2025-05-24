@@ -39,8 +39,7 @@ const Page = () => {
           <h1 className="text-4xl md:text-5xl font-bold mb-6">About EKOTEX</h1>
           <p className="text-lg md:text-2xl leading-relaxed mb-8">
             Pioneering eco-friendly water softening solutions since 2010. <br />
-            We're on a mission to transform households' experience with water while protecting our planet.
-          </p>
+We're on a mission to transform the way water is experienced across households, residential communities, commercial spaces, and agricultural landscapes — all while protecting our planet.          </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button 
             onClick={()=>router.push('our-product')}
