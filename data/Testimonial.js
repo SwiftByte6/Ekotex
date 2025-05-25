@@ -1,4 +1,4 @@
-const reviews = [
+ export const reviews = [
   {
     rating: 5.0,
     text: "I stay in Aurangabad, I was facing a lot of issues from borewell or ground water. From frequent issue facing I got to know about the company EKOTEX. I recently installed the Ekotex Water Softener, and I must say, it has made a difference.",

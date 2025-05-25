@@ -4,14 +4,14 @@ import React from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination, Autoplay, EffectFade } from 'swiper/modules';
 import { FaStar, FaQuoteLeft } from 'react-icons/fa';
-import Image from 'next/image';
+
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/effect-fade';
 import './styles.css';
 import { motion } from 'framer-motion';
 
-import { testimonials } from '@/data/Testimonial';
+import { reviews } from '@/data/Testimonial';
 
 export default function ReviewSlider() {
     return (
@@ -38,7 +38,7 @@ export default function ReviewSlider() {
             effect="fade"
             className="mySwiper"
         >
-            {testimonials.map((testimonial, index) => (
+            {reviews.map((testimonial, index) => (
                 <SwiperSlide key={index}>
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
