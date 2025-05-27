@@ -102,10 +102,10 @@ const Review = () => {
             <div className="bg-white rounded-2xl p-6 shadow-lg">
               <div className="flex items-center gap-4 mb-4">
                 <div className="w-16 h-16 rounded-full bg-gradient-to-r from-[#187B9D]/10 to-[#2C9E4B]/10 flex items-center justify-center">
-                  <span className="text-2xl font-bold text-[#187B9D]">JD</span>
+                  <span className="text-2xl font-bold text-[#187B9D]">DK</span>
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold text-gray-800">John Doe</h3>
+                  <h3 className="text-xl font-semibold text-gray-800">Deepak Kumar</h3>
                   <div className="flex items-center gap-1 text-yellow-400">
                     {[...Array(5)].map((_, i) => (
                       <FaStar key={i} />

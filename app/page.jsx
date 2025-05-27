@@ -37,7 +37,7 @@ export default function Home() {
 
  
     <div className="overflow-hidden">
-    <Hero/>
+      <Hero/>
       <Application />
       <Why/>
   {/* <TshirtShow/> */}

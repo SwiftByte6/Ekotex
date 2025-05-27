@@ -123,7 +123,7 @@ const Contact = () => {
                 ease: "easeInOut",
               }}
             >
-              Click Above☝ 
+              Click Above☝
             </motion.h1>
           </div>
         </div>
@@ -178,7 +178,11 @@ const Contact = () => {
                 </div>
                 <div>
                   <h3 className='text-lg font-semibold text-gray-800'>Email</h3>
-                  <p className='text-gray-600'>ekotexelectrficient@gmail.com</p>
+
+                  <a href="mailto:ekotexelectrficient@gmail.com" className="text-gray-800 hover:underline">
+                    ekotexelectrficient@gmail.com
+                  </a>
+
                 </div>
               </div>
 
@@ -190,7 +194,10 @@ const Contact = () => {
                 </div>
                 <div>
                   <h3 className='text-lg font-semibold text-gray-800'>Phone</h3>
-                  <p className='text-gray-600'>+91 9011189549</p>
+                  <a href="tel:+919011189549" className=" hover:underline">
+                    +91 9011189549
+                  </a>
+
                 </div>
               </div>
 
@@ -204,9 +211,10 @@ const Contact = () => {
                 <div>
                   <h3 className='text-lg font-semibold text-gray-800'>Business Hours</h3>
                   <div className='text-gray-600 space-y-1'>
-                    <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
-                    <p>Saturday: 10:00 AM - 4:00 PM</p>
-                    <p>Sunday: Closed</p>
+                    <p>Monday to Friday: Open all day</p>
+                    <p>Saturday: Closed</p>
+
+
                   </div>
                 </div>
               </div>

@@ -1,73 +1,72 @@
-'use client'
-import React from 'react'
-import Image from 'next/image'
-import { motion } from 'framer-motion'
-import Industry from '@/public/Application/Hotel.jpg'
+// 'use client';
+import React from 'react';
+import Image from 'next/image';
 
 
 const Commercial = () => {
-    return (
-        <div className="min-h-screen p-6 bg-gradient-to-br from-blue-50 to-white">
-            <div className="flex flex-col md:flex-row gap-10 items-start justify-between">
-                
-                {/* LEFT CONTENT */}
-                <motion.div 
-                    className="md:w-1/2 bg-white rounded-xl shadow-lg p-8"
-                    initial={{ x: -100, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ duration: 0.6 }}
-                >
-                    <h1 className="text-3xl md:text-4xl font-bold text-blue-700 mb-4">Commercial Water Treatment</h1>
-                    <p className="text-gray-600 mb-6">
-                        Businesses face unique water quality challenges that can impact operations, customer satisfaction, and equipment longevity. Our commercial solutions are designed for restaurants, hotels, office buildings, and retail spaces.
-                    </p>
+  return (
+    <>
+      {/* HEADER */}
+      <div className="text-center mt-24 px-4">
+        <h1 className="text-2xl md:text-4xl font-bold text-[#212121]">
+          Why Businesses Trust Our Descaling Technology
+        </h1>
+        <div className="h-2 w-24 md:w-1/5 mx-auto mt-6 bg-gradient-to-r from-indigo-800 to-purple-400 rounded-full" />
+      </div>
 
-                    <ul className="list-disc pl-5 space-y-2 text-gray-700 text-lg mb-6">
-                        <li>Reduces maintenance costs for water-using equipment</li>
-                        <li>Improves efficiency of water heaters and boilers</li>
-                        <li>Enhances food and beverage quality in restaurants</li>
-                        <li>Reduces cleaning time and chemical usage</li>
-                        <li>Extends the life of linens and towels in hospitality</li>
-                    </ul>
+      <section className="mt-12 space-y-16">
+        {/* SECTION 1 */}
+        <div className="flex flex-col md:flex-row gap-10 items-center md:items-start justify-between px-4 md:px-12">
+          {/* TEXT LEFT */}
+          <div className="flex-1 space-y-4">
+            <h2 className="text-2xl md:text-4xl font-bold text-gray-800">
+              Boost Productivity with Clean Systems
+            </h2>
+            <p className="text-gray-600 text-base md:text-lg leading-relaxed">
+              Industrial-scale water systems suffer from limescale that reduces flow efficiency and damages expensive equipment. Our descaling solution minimizes downtime, enhances system output, and extends machinery life. Ideal for factories, commercial buildings, and institutional facilities.
+            </p>
+          </div>
 
-                    <div className="flex gap-4">
-                        <button className="px-5 py-2 bg-green-500 hover:bg-green-600 text-white rounded-md shadow-md transition-all">
-                            Business Consultation
-                        </button>
-                        <button className="px-5 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-md shadow-md transition-all">
-                            ROI Calculator
-                        </button>
-                    </div>
-                </motion.div>
-
-                {/* RIGHT CONTENT */}
-                <motion.div 
-                    className="md:w-1/2 flex flex-col gap-6"
-                    initial={{ x: 100, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ duration: 0.6, delay: 0.3 }}
-                >
-                    {/* Image */}
-                    <div className="flex justify-center items-center mb-6">
-                        <Image src={Industry} width={600} height={300} alt="Hotel Image" className="rounded-lg shadow-lg" />
-                    </div>
-
-                    {/* Success Story */}
-                    <div className="mt-6 w-full bg-white rounded-lg shadow-md p-6">
-                        <h2 className="text-2xl font-semibold text-blue-700 mb-4">Success Story: Grand Hotel</h2>
-                        <p className="text-gray-600 mb-4">
-                            The Grand Hotel was spending over $45,000 annually on maintenance for their water systems, with frequent equipment failures and guest complaints about water quality.
-                        </p>
-                        <div className="text-gray-700">
-                            <p><strong>Annual Maintenance Cost</strong> Reduced by 78%</p>
-                            <p><strong>Equipment Lifespan</strong> Increased by 65%</p>
-                        </div>
-                    </div>
-                </motion.div>
-
-            </div>
+          {/* IMAGE RIGHT */}
+          <div className="flex-1">
+            <Image
+              src="/NewImage/factorypipes.jpg" // Change this to your actual image path
+              alt="Commercial Pipe Cleaning"
+              width={500}
+              height={300}
+              className="w-full h-auto object-cover rounded-lg shadow-lg"
+            />
+          </div>
         </div>
-    );
+
+        {/* SECTION 2 - BEFORE/AFTER */}
+        <div className="flex flex-col md:flex-row gap-10 items-center md:items-start justify-between px-4 md:px-12 bg-gray-100 p-6">
+        <div className="flex-1 flex justify-center items-center">
+            <Image
+                src="/Application/NewBoiler.jpg"
+                width={400}
+                height={250}
+                alt="Clean Boiler"
+                className="rounded-lg shadow-lg"
+            />
+        </div>
+          <div className="flex-1 space-y-4">
+            <h2 className="text-2xl md:text-4xl font-bold text-gray-800">
+              Lower Maintenance, Higher Efficiency
+            </h2>
+            <p className="text-gray-600 text-base md:text-lg leading-relaxed">
+              Descaling plays a crucial role in maintaining HVAC systems, boilers, and water processing units. By preventing scale buildup, businesses can reduce service calls, energy bills, and unexpected downtimes.
+              <br />
+              <br />
+              Trusted by manufacturing units and commercial property managers, our product ensures consistent water quality and seamless operation.
+            </p>
+          </div>
+        </div>
+
+       
+      </section>
+    </>
+  );
 };
 
 export default Commercial;

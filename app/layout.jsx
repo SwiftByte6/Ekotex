@@ -50,11 +50,7 @@ const metaKeywords = [
   "electronic scale control for factories"
 ].join(", ");
 
-export const metadata = {
-  title: metaTitle,
-  description: metaDescription,
-  keywords: metaKeywords,
-};
+
 
 export default function RootLayout({ children }) {
   return (

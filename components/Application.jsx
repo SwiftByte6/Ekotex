@@ -4,8 +4,12 @@ import Hotel from '@/public/Application/Hotel.jpg'
 import Happy from '@/public/NewImage/Resisdentail.jpg'
 import factory from '@/public/NewImage/Factory.jpg'
 import Agri from '@/public/NewImage/agriculture.png'
+import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 const Application = () => {
+
+    const Router = useRouter();
     return (
         <div className="min-h-screen bg-white">
             {/* Header Section */}
@@ -30,6 +34,12 @@ const Application = () => {
 
                             Ekotex offers a maintenance-free solution that keeps beneficial minerals like calcium and magnesium in the water. The Ekotex Residential Line is ideal for homes, small pools, and household equipment, ensuring long-lasting protection.                        
                         </p>
+                        <button
+                            className="mt-4 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+                            onClick={() => Router.push('/application/Residential')}
+                        >
+                            Learn More
+                        </button>
                     </div>
                     <div className="md:w-1/2 w-full">
                         <div className="relative rounded-lg h-[352px] w-full overflow-hidden">
@@ -51,6 +61,12 @@ const Application = () => {
 
                             With Ekotex, businesses benefit from a maintenance-free, eco-friendly water treatment solution that preserves infrastructure, reduces operational disruptions, and extends the lifespan of their equipment—helping to lower costs and support sustainable water use practices.
                         </p>
+                         <button
+                            className="mt-4 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+                            onClick={() => Router.push('/application/Commercial')}
+                        >
+                            Learn More
+                        </button>
                     </div>
                     <div className="md:w-1/2 w-full">
                         <div className="relative bg-blue-100 rounded-lg h-72 w-full overflow-hidden">
@@ -70,6 +86,12 @@ const Application = () => {
 
                             Ekotex Industrial Line units accommodate pipe diameters up to 40″ and are designed to meet the diverse needs of industries of all sizes. With 10 integrated, customizable programs, these systems adjust precisely to the specific pipe diameter and material, ensuring optimal protection and long-lasting performance.
                         </p>
+                        <button
+                            className="mt-4 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+                            onClick={() => Router.push('/application/Industrial')}
+                        >
+                            Learn More
+                        </button>
                     </div>
                     <div className="md:w-1/2 w-full">
                         <div className="relative bg-blue-100 rounded-lg h-72 w-full overflow-hidden">
@@ -90,6 +112,12 @@ const Application = () => {
                             Ekotex Agricultural Line water descalers are specially designed to protect irrigation systems and agricultural infrastructure by preventing scale deposits. These units can be adjusted to suit various pipe sizes and materials commonly found in farming setups, ensuring optimal performance and protection.
                             Using Ekotex water descalers helps farmers maintain consistent water delivery, improve crop irrigation efficiency, and avoid costly downtime caused by clogged or damaged equipment. The eco-friendly and maintenance-free technology supports sustainable agricultural practices by preserving water quality and infrastructure, ultimately contributing to healthier crops and more efficient resource use.
                         </p>
+                        <button
+                            className="mt-4 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+                            onClick={() => Router.push('/application/Agricultural')}
+                        >
+                            Learn More
+                        </button>
                     </div>
                     <div className="md:w-1/2 w-full">
                         <div className="relative bg-blue-100 rounded-lg h-72 w-full overflow-hidden">
