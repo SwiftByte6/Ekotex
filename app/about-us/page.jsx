@@ -9,23 +9,24 @@ import { useRouter } from "next/navigation";
 
 const Page = () => {
   const router=useRouter();
-  const features = [
-    {
-      title: "Eco-Friendly Technology",
-      description:
-        "Our systems use up to 75% less salt and 64% less water than conventional softeners, significantly reducing environmental impact.",
-    },
-    {
-      title: "Minimal Maintenance",
-      description:
-        "Self-cleaning technology and smart monitoring reduce the need for frequent service calls and maintenance.",
-    },
-    {
-      title: "Smart Control & Automation",
-      description:
-        "Monitor and control your water softener from anywhere with our intuitive mobile app and smart home integration.",
-    },
-  ];
+const features = [
+  {
+    title: "No Chemicals or Salt Required",
+    description:
+      "EKOTEX systems use innovative physical water treatment technology that works without adding any chemicals or salt, making it safe for you and the environment.",
+  },
+  {
+    title: "Zero Maintenance",
+    description:
+      "Designed for simplicity and durability, EKOTEX requires no maintenance, servicing, or replacement parts — install it and forget it.",
+  },
+  {
+    title: "Eco-Friendly and Cost-Effective",
+    description:
+      "By preventing scale buildup naturally, EKOTEX improves appliance efficiency and lifespan, helping you save on energy and repair costs.",
+  },
+];
+
 
   return (
     <div className="min-h-screen bg-white">
@@ -108,7 +109,7 @@ We're on a mission to transform the way water is experienced across households, 
         <div className="relative z-10 text-center px-6 md:px-10 max-w-4xl">
           <div className="text-white mb-8">
             <h1 className="text-3xl md:text-5xl font-bold mb-4 drop-shadow-lg">Our Green Promise</h1>
-            <h2 className="text-xl text-[#168d07] font-bold md:text-2xl drop-shadow-md">
+            <h2 className="text-xl text-[#1c201f] font-bold md:text-2xl drop-shadow-md">
               We Treat Water, And We Give Back
             </h2>
           </div>

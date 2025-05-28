@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import React from 'react'
-import {product2} from '@/data/ProductData'
+import { product2 } from '@/data/ProductData'
 
 import Product from '@/data/ProductData'
 
@@ -16,13 +16,46 @@ const Products = () => {
     setActiveIndex(index)
   }
 
+  const SmartKissan = [
+    {
+      id: 1,
+      name: "Smart Kisan 3 Phase Mini Auto Switch",
+      category: "Agriculture",
+      image: "/k2.webp", // replace with actual path
+      description: "Compact 3-phase switch for smart farming with pump automation features.",
+      price: "₹110",
+      phase: "Single Phase",
+      delay: "1 Min Auto / 5 Min Trip"
+    },
+    {
+      id: 2,
+      name: "Smart Kisan Two Phase DOL Auto Switch",
+      category: "Agriculture",
+      image: "/k2.webp", // replace with actual path
+      description: "Auto switch for 2-phase irrigation, supports unbalance trip & auto delay.",
+      price: "₹210",
+      phase: "Two Phase",
+      delay: "1 Min Auto ON / 5 Min Trip"
+    },
+    {
+      id: 3,
+      name: "Smart Kisan Three Phase Semi Auto Switch",
+      category: "Agriculture",
+      image: "/k3.webp", // replace with actual path
+      description: "Semi-auto switch with 3-min unbalanced trip setting, ideal for 3-phase loads.",
+      price: "₹270",
+      phase: "Three Phase",
+      delay: "5 Min Trip / 3 Min Unbalance"
+    },
+    
+  ]
 
-const filteredProducts = Product.filter((item) => {
-  if (activeIndex === 0) return true; 
+  const filteredProducts = Product.filter((item) => {
+    if (activeIndex === 0) return true;
 
-  const selectedCategory = title[activeIndex]; 
-  return item.category.includes(selectedCategory); 
-});
+    const selectedCategory = title[activeIndex];
+    return item.category.includes(selectedCategory);
+  });
 
 
 
@@ -30,16 +63,16 @@ const filteredProducts = Product.filter((item) => {
     <div className='min-h-screen mt-25 flex flex-col items-center justify-center'>
 
       <div className='flex flex-wrap gap-4 justify-center mb-8'>
-      {title.map((items, index) => (
-        <button
-          key={index}
-          onClick={() => handleClick(index)}
-          className={`text-lg font-semibold px-4 py-2 rounded-lg transition-colors duration-300 ${activeIndex === index ? 'bg-[#5ca934] text-white' : 'bg-gray-200 text-gray-700'
-            }`}
-        >
-          {items}
-        </button>
-      ))}
+        {title.map((items, index) => (
+          <button
+            key={index}
+            onClick={() => handleClick(index)}
+            className={`text-lg font-semibold px-4 py-2 rounded-lg transition-colors duration-300 ${activeIndex === index ? 'bg-[#5ca934] text-white' : 'bg-gray-200 text-gray-700'
+              }`}
+          >
+            {items}
+          </button>
+        ))}
       </div>
 
 
@@ -73,9 +106,9 @@ const filteredProducts = Product.filter((item) => {
                 {device.wattage && <li><strong>Wattage:</strong> {device.wattage}</li>}
 
                 <li><strong>Band Width:</strong> {device.band_width}</li>
-                {device.dimensions && <li><strong>Dimensions:</strong> {device.dimensions}</li>}
+              
                 <li><strong>Frequency Range:</strong> {device.frequency_range}</li>
-                <li><strong>Required Space:</strong> {device.required_space}</li>
+                
                 {device.programs && <li><strong>Programs:</strong> {device.programs}</li>}
               </ul>
             </div>
@@ -91,6 +124,54 @@ const filteredProducts = Product.filter((item) => {
         </div>
       ))}
 
+
+      {activeIndex === 0 || activeIndex === 4 ?
+        <>
+          {SmartKissan.map((item, index) => (
+            <div
+              key={index}
+              className="bg-white rounded-xl shadow-md overflow-hidden flex flex-col sm:flex-row w-full md:gap-10 max-w-5xl mx-auto my-4"
+            >
+              <div className="relative w-full sm:w-1/2 h-64 sm:h-auto">
+                <Image
+                  src={item.image}
+                  alt={item.name}
+                  fill
+                  className="object-contain"
+                />
+              </div>
+
+              <div className="p-4 sm:w-1/2 flex flex-col justify-between">
+                <div>
+                  <h2 className="text-2xl font-bold mb-2 text-[#5ca934]">
+                    {item.name}{" "}
+                    <span className="text-sm text-gray-500">(Agriculture)</span>
+                  </h2>
+
+                  <p className="text-sm text-gray-600 mb-4">
+                    {item.description}
+                  </p>
+
+                  <ul className="text-sm text-gray-700 space-y-1.5">
+                    <li><strong>Device ID:</strong> {item.id}</li>
+                    <li><strong>Price:</strong> {item.price}</li>
+                    <li><strong>Phase:</strong>{item.phase}</li>
+                    <li><strong>Delay Settings:</strong> {item.delay}</li>
+                  </ul>
+                </div>
+
+                <a href="https://wa.me/919999999999?text=I'm%20interested%20in%20the%20Smart%20Kisan%203%20Phase%20Mini%20Auto%20Switch">
+                  <button
+                    className="bg-gradient-to-l from-cyan-400 to-blue-600 text-white px-4 py-2 mt-4 rounded-2xl text-lg font-semibold transition-transform duration-200 ease-in-out hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2"
+                  >
+                    Product Inquiry
+                  </button>
+                </a>
+              </div>
+            </div>
+
+          ))}
+        </> : ""}
 
     </div>
   )

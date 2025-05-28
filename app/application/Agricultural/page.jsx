@@ -1,108 +1,98 @@
-'use client';
+// app/agriculture/page.jsx
+
 import React from 'react';
-import Image from 'next/image';
 
-const Agriculture = () => {
+const AgricultureBlogPage = () => {
   return (
-    <>
-      {/* HEADER */}
-      <div className="text-center mt-24 px-4">
-        <h1 className="text-3xl md:text-5xl font-bold text-[#212121]">
-          Hard Water in Agriculture: The Challenges and the Solution
-        </h1>
-        <div className="h-2 w-24 md:w-1/5 mx-auto mt-6 bg-gradient-to-r from-green-700 to-lime-400 rounded-full" />
-      </div>
+    <div className="px-4 md:px-20 py-12 max-w-screen-xl mx-auto text-gray-800">
+      <h1 className="text-4xl md:text-5xl font-bold text-center mb-8">
+        EKOTEX Water Descaling in Agriculture: A Natural Boost for Farming
+      </h1>
 
-      {/* INTRO */}
-      <section className="mt-12 px-4 md:px-12 max-w-6xl mx-auto space-y-6 text-gray-700 text-lg">
-        <p>
-          Hard water in agriculture is a major concern, directly impacting crop growth, soil health, and overall yield. It contains minerals like calcium and magnesium that clog irrigation lines, damage equipment, and alter soil pH, ultimately reducing productivity.
+      <section className="mb-10">
+        <h2 className="text-2xl font-semibold mb-4">Agricultural Water Challenges and Pesticide Use</h2>
+        <p className="text-lg leading-relaxed">
+          Agriculture is the backbone of many economies, but it faces serious water-related challenges. Farmers often rely heavily on pesticides and fertilizers to protect crops and improve yields. Unfortunately, these chemicals can alter the water’s pH and quality, leading to buildup in irrigation systems and harm to soil health.
         </p>
-        <p>
-          Understanding these effects is crucial for farmers aiming to improve soil health and achieve higher yields. Let’s explore the challenges—and how the Integro™ system solves them.
+        <p className="text-lg mt-4 leading-relaxed">
+          Hard water in agricultural fields causes mineral scaling inside pipes, drip lines, and sprinklers, reducing water flow and increasing maintenance. Meanwhile, the excessive use of pesticides contaminates water supplies, harming ecosystems and risking human health.
         </p>
       </section>
 
-      {/* CHALLENGES */}
-      <section className="mt-16 px-4 md:px-12 max-w-6xl mx-auto space-y-12">
-        <div>
-          <h2 className="text-2xl md:text-4xl font-bold text-gray-800">Challenges of Hard Water in Agriculture</h2>
-          <ul className="mt-6 space-y-4 text-gray-700 text-lg list-disc pl-6">
-            <li>
-              <strong>Limescale Build-Up:</strong> Minerals accumulate in pipes, reducing water flow and causing stunted crop growth.
-            </li>
-            <li>
-              <strong>Equipment Damage:</strong> Pumps, valves, and sprinkler heads corrode from mineral build-up—raising costs and downtime.
-            </li>
-            <li>
-              <strong>Soil Salinity:</strong> Hard water increases salinity, affecting soil fertility and nutrient absorption.
-            </li>
-            <li>
-              <strong>Drip Line Clogging:</strong> Deposits in drip systems block water flow and cause uneven crop irrigation.
-            </li>
-            <li>
-              <strong>pH & Alkalinity Issues:</strong> Hard water shifts pH levels, reducing nutrient uptake and plant health.
-            </li>
-          </ul>
-        </div>
+      <section className="mb-10">
+        <h2 className="text-2xl font-semibold mb-4">Why pH and Water Quality Matter in Farming</h2>
+        <p className="text-lg leading-relaxed">
+          The pH level of irrigation water affects nutrient availability and pesticide effectiveness. Water that is too alkaline or acidic can reduce crop absorption of nutrients and increase chemical residues. Mineral scaling further complicates this by clogging irrigation systems, leading to uneven watering and wasted resources.
+        </p>
+        <p className="text-lg mt-4 leading-relaxed">
+          Maintaining balanced water chemistry is essential for sustainable farming, but many farmers struggle due to lack of affordable and eco-friendly solutions.
+        </p>
       </section>
 
-      {/* IMAGE EXAMPLE */}
-      <section className="mt-16 px-4 md:px-12 max-w-6xl mx-auto">
-        <div className="flex flex-col md:flex-row gap-8 items-center">
-          <div className="flex-1">
-            <Image
-              src="/NewImage/agrieffect.webp" // 
-              alt="Hard water effects"
-              width={500}
-              height={300}
-              className="rounded-lg shadow-lg"
-            />
-          </div>
-          <div className="flex-1 text-gray-700 text-lg">
+      <section className="mb-10">
+        <h2 className="text-2xl font-semibold mb-4">How EKOTEX Supports Sustainable Agriculture</h2>
+        <p className="text-lg leading-relaxed">
+          EKOTEX offers a revolutionary chemical-free water descaling system that protects irrigation infrastructure and supports healthy soil and crops by:
+        </p>
+        <ul className="list-disc ml-6 mt-4 text-lg space-y-2">
+          <li>Preventing mineral scale buildup in pipes and drip lines</li>
+          <li>Improving water flow efficiency and reducing irrigation downtime</li>
+          <li>Minimizing the negative effects of pesticide residues by reducing scaling and pH imbalances</li>
+          <li>Eliminating the need for harsh chemical descalers and water softeners</li>
+          <li>Supporting soil health by preventing chemical accumulation in water runoff</li>
+        </ul>
+        <p className="text-lg mt-4 leading-relaxed">
+          With EKOTEX, farmers gain a low-maintenance, eco-friendly tool that improves crop irrigation and promotes sustainable water management practices.
+        </p>
+      </section>
+
+      <section className="mb-10">
+        <h2 className="text-2xl font-semibold mb-4">Benefits for Farmers and the Environment</h2>
+        <div className="grid md:grid-cols-2 gap-6 text-lg">
+          <div className="bg-gray-100 p-6 rounded-xl shadow-sm">
+            <h3 className="font-semibold text-xl mb-2">Reduced Chemical Dependency</h3>
             <p>
-              High alkalinity—more than high pH—causes serious nutrient imbalance. It’s essential for irrigation water to be tested for both to ensure optimal crop outcomes.
+              By controlling scale and balancing water pH naturally, EKOTEX reduces the need for excessive pesticide and chemical use.
+            </p>
+          </div>
+          <div className="bg-gray-100 p-6 rounded-xl shadow-sm">
+            <h3 className="font-semibold text-xl mb-2">Improved Irrigation Efficiency</h3>
+            <p>
+              Clean, scale-free irrigation systems mean better water distribution, healthier plants, and improved yields.
+            </p>
+          </div>
+          <div className="bg-gray-100 p-6 rounded-xl shadow-sm">
+            <h3 className="font-semibold text-xl mb-2">Eco-Friendly Farming</h3>
+            <p>
+              EKOTEX reduces harmful chemical runoff into nearby water bodies, protecting local ecosystems and biodiversity.
+            </p>
+          </div>
+          <div className="bg-gray-100 p-6 rounded-xl shadow-sm">
+            <h3 className="font-semibold text-xl mb-2">Low Maintenance, High Impact</h3>
+            <p>
+              Easy to install and maintenance-free, EKOTEX delivers immediate benefits without disrupting farm operations.
             </p>
           </div>
         </div>
       </section>
 
-      {/* SOLUTION */}
-      <section className="mt-20 px-4 md:px-12 max-w-6xl mx-auto space-y-8">
-        <h2 className="text-2xl md:text-4xl font-bold text-gray-800">Integro™: The Ultimate Solution</h2>
-        <p className="text-gray-700 text-lg">
-          Developed after years of research, the Integro™ system by Sidon Water is a cutting-edge water treatment solution tailored for agriculture. Unlike traditional systems, it tackles hard water completely—without chemicals or heavy maintenance.
+      <section className="mb-12">
+        <h2 className="text-2xl font-semibold mb-4">Conclusion</h2>
+        <p className="text-lg leading-relaxed">
+          EKOTEX’s chemical-free water descaling technology provides a natural, sustainable solution to agricultural water challenges. By improving irrigation efficiency, reducing chemical dependency, and promoting healthier soil and crops, EKOTEX empowers farmers to cultivate sustainably and protect their land for future generations.
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-          <ul className="space-y-4 text-gray-700 text-lg list-disc pl-6">
-            <li>
-              <strong>Prevents & Removes Limescale:</strong> Keeps minerals dissolved, avoiding scale under any pressure or temperature.
-            </li>
-            <li>
-              <strong>No Chemicals Required:</strong> Uses an electrochemical reaction to treat water naturally.
-            </li>
-            <li>
-              <strong>Works Within 1–3 Months:</strong> Eliminates existing deposits and ensures smooth irrigation.
-            </li>
-          </ul>
-          <ul className="space-y-4 text-gray-700 text-lg list-disc pl-6">
-            <li>
-              <strong>Improves Soil Health:</strong> Reduces salinity and boosts nutrient absorption.
-            </li>
-            <li>
-              <strong>Reduces Costs:</strong> Lower maintenance, extended equipment life, and optimized water usage.
-            </li>
-            <li>
-              <strong>Supports Sustainability:</strong> No chemicals, no waste—just efficient farming.
-            </li>
-          </ul>
-        </div>
       </section>
 
-      {/* CTA */}
-     
-    </>
+      <div className="text-center">
+        <a
+          href="/#contact"
+          className="inline-block px-8 py-4 text-white bg-green-600 hover:bg-green-700 rounded-full text-lg font-semibold transition"
+        >
+          Contact EKOTEX for Agriculture Solutions
+        </a>
+      </div>
+    </div>
   );
 };
 
-export default Agriculture;
+export default AgricultureBlogPage;

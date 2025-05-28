@@ -148,36 +148,7 @@ const devices = [
     description:
       "Powerful unit for large industrial setups with increased flow and pipe size support.",
   },
-   {
-    id: 1,
-    name: "Smart Kisan Two Phase DOL Auto Switch",
-    category: "Agriculture",
-    image: "/images/smart-kisan-dol.jpg", // replace with actual path
-    description: "Auto switch for 2-phase irrigation, supports unbalance trip & auto delay.",
-    price: "₹210",
-    phase: "Two Phase",
-    delay: "1 Min Auto ON / 5 Min Trip"
-  },
-  {
-    id: 2,
-    name: "Smart Kisan Three Phase Semi Auto Switch",
-    category: "Agriculture",
-    image: "/images/smart-kisan-semi.jpg", // replace with actual path
-    description: "Semi-auto switch with 3-min unbalanced trip setting, ideal for 3-phase loads.",
-    price: "₹270",
-    phase: "Three Phase",
-    delay: "5 Min Trip / 3 Min Unbalance"
-  },
-  {
-    id: 3,
-    name: "Smart Kisan 3 Phase Mini Auto Switch",
-    category: "Agriculture",
-    image: "/images/smart-kisan-mini.jpg", // replace with actual path
-    description: "Compact 3-phase switch for smart farming with pump automation features.",
-    price: "₹110",
-    phase: "Single Phase",
-    delay: "1 Min Auto / 5 Min Trip"
-  }
+   
   
 ]
 ;
