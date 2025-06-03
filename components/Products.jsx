@@ -113,7 +113,10 @@ const Products = () => {
               </ul>
             </div>
 
-            <a href={whatsappLink}>
+            <a href={whatsappLink}
+            target='_blank'
+            rel="noopener noreferrer"
+            >
               <button
                 className="bg-gradient-to-l from-cyan-400 to-blue-600 text-white px-4 py-2 mt-4 rounded-2xl text-lg font-semibold transition-transform duration-200 ease-in-out hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2"
               >
@@ -160,13 +163,15 @@ const Products = () => {
                   </ul>
                 </div>
 
-                <a href="https://wa.me/919999999999?text=I'm%20interested%20in%20the%20Smart%20Kisan%203%20Phase%20Mini%20Auto%20Switch">
-                  <button
-                    className="bg-gradient-to-l from-cyan-400 to-blue-600 text-white px-4 py-2 mt-4 rounded-2xl text-lg font-semibold transition-transform duration-200 ease-in-out hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2"
-                  >
-                    Product Inquiry
-                  </button>
-                </a>
+                <a href={whatsappLink}
+                target='_blank'
+            rel="noopener noreferrer">
+              <button
+                className="bg-gradient-to-l from-cyan-400 to-blue-600 text-white px-4 py-2 mt-4 rounded-2xl text-lg font-semibold transition-transform duration-200 ease-in-out hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2"
+              >
+                Product Inquiry
+              </button>
+            </a>
               </div>
             </div>
 
