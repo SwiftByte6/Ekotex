@@ -8,6 +8,7 @@ import Hero from "@/components/Hero";
 import Review from "@/components/Review";
 import Why from '@/components/Why';
 import TshirtShow from '@/components/TshirtShow';
+import Faq from '@/components/Faq';
 
 
 
@@ -41,6 +42,7 @@ export default function Home() {
       <Application />
       <Why/>
   {/* <TshirtShow/> */}
+        <Faq/>
       <Review />
       <Contanct />
     </div>

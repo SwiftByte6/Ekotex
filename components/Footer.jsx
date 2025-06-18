@@ -1,56 +1,70 @@
 import React from 'react';
-import { FaCcVisa, FaCcMastercard, FaCcAmex, FaCcPaypal } from 'react-icons/fa';
+import {
+  FaCcVisa,
+  FaCcMastercard,
+  FaCcAmex,
+  FaCcPaypal,
+  FaFacebook,
+  FaInstagram,
+  FaLinkedin,
+  FaLeaf
+} from 'react-icons/fa';
 
 const Footer = () => {
   return (
-    <footer className="bg-gray-900 text-gray-200 py-10 px-6">
-      <div className="max-w-7xl mx-auto grid md:grid-cols-3 sm:grid-cols-1 gap-8">
-        {/* Logo & About */}
+    <footer className="bg-[#0A1F2D] text-gray-200 py-12 px-6">
+      <div className="max-w-7xl mx-auto grid md:grid-cols-3 sm:grid-cols-1 gap-10">
+        {/* Column 1: About */}
         <div>
-          <h1 className="text-xl font-bold text-white mb-2">Ekotex</h1>
-          <p className="text-sm mb-2">Energizing Future, eMpowering Excellence.</p>
-          <p className="text-xs text-gray-400">
-            ISO 9001:2015 certified company providing innovative water softening solutions for homes and businesses worldwide.
+          <h1 className="text-2xl font-bold text-green-400 mb-2">Ekotex</h1>
+          <p className="text-sm leading-relaxed">
+            Energizing Future, eMpowering Excellence.
+          </p>
+          <p className="text-xs mt-2 text-gray-400">
+            ISO 9001:2015 certified company offering salt-free, eco-friendly water descaling systems for homes, industries & agriculture.
           </p>
         </div>
 
-        {/* Company */}
+        {/* Column 2: Company */}
         <div>
-          <h2 className="text-lg font-semibold mb-3 text-white">Company</h2>
-          <ul className="space-y-2 text-sm">
-            <li><a href="#" className="hover:text-blue-400">About Us</a></li>
-            <li><a href="#" className="hover:text-blue-400">Careers</a></li>
-            <li><a href="#" className="hover:text-blue-400">Our Team</a></li>
-            <li><a href="#" className="hover:text-blue-400">Sustainability</a></li>
-            <li><a href="#" className="hover:text-blue-400">Blog</a></li>
+          <h2 className="text-lg font-semibold text-white mb-4">Company</h2>
+          <ul className="space-y-2 text-sm text-gray-300">
+            <li><a href="#" className="hover:text-green-400">About Us</a></li>
+            <li><a href="#" className="hover:text-green-400">Careers</a></li>
+            <li><a href="#" className="hover:text-green-400">Our Team</a></li>
+            <li><a href="#" className="hover:text-green-400">Sustainability</a></li>
+            <li><a href="#" className="hover:text-green-400">Blog</a></li>
           </ul>
         </div>
 
-        {/* Service Areas */}
+        {/* Column 3: Service Areas */}
         <div>
-          <h2 className="text-lg font-semibold mb-3 text-white">Service Areas</h2>
-          <p className="text-sm text-gray-300 mb-2">
-            We proudly serve customers across India with our Pan-India presence, delivering quality water softening solutions wherever you are.
+          <h2 className="text-lg font-semibold text-white mb-4">Service Areas</h2>
+          <p className="text-sm text-gray-300 mb-3">
+            Proudly serving customers across India. Our solutions reach homes, industries, and agriculture nationwide.
           </p>
-          <a href="#" className="text-blue-400 hover:underline text-sm">Learn More About Our Reach</a>
+          <a href="#" className="text-green-400 hover:underline text-sm">Explore Our Reach</a>
         </div>
       </div>
 
-      {/* Bottom bar */}
-      <div className="border-t border-gray-700 mt-10 pt-6 text-sm flex flex-col md:flex-row justify-between items-center">
-        <div className="text-gray-400 text-center md:text-left mb-3 md:mb-0">
-          © 2025 Ekotex Water Softening Solutions. All rights reserved.
+      {/* Bottom Row */}
+      <div className="border-t border-gray-700 mt-10 pt-6 text-sm flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="text-gray-400 text-center md:text-left">
+          © 2025 Ekotex Electrificient. All rights reserved.
         </div>
-        <div className="flex space-x-4 mb-3 md:mb-0">
-          <a href="#" className="hover:text-blue-400">Privacy Policy</a>
-          <a href="#" className="hover:text-blue-400">Terms of Service</a>
-          <a href="#" className="hover:text-blue-400">Sitemap</a>
+
+        <div className="flex space-x-4 text-sm">
+          <a href="#" className="hover:text-green-400">Privacy Policy</a>
+          <a href="#" className="hover:text-green-400">Terms of Service</a>
+          <a href="#" className="hover:text-green-400">Sitemap</a>
         </div>
-        <div className="flex space-x-3 text-2xl">
-          <FaCcVisa />
-          <FaCcMastercard />
-          <FaCcAmex />
-          <FaCcPaypal />
+
+        {/* Payment or Social Icons */}
+        <div className="flex space-x-3 text-xl text-gray-400">
+          {/* Replace with FaCcVisa etc. if payment is required */}
+          <a href="#"><FaFacebook className="hover:text-green-400" /></a>
+          <a href="#"><FaInstagram className="hover:text-green-400" /></a>
+          <a href="#"><FaLinkedin className="hover:text-green-400" /></a>
         </div>
       </div>
     </footer>
