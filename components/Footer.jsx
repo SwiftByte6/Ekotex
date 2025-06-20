@@ -1,4 +1,6 @@
+'use client'
 import React from 'react';
+import { useRouter } from 'next/navigation';
 import {
   FaCcVisa,
   FaCcMastercard,
@@ -11,6 +13,8 @@ import {
 } from 'react-icons/fa';
 
 const Footer = () => {
+  const router = useRouter();
+
   return (
     <footer className="bg-[#0A1F2D] text-gray-200 py-12 px-6">
       <div className="max-w-7xl mx-auto grid md:grid-cols-3 sm:grid-cols-1 gap-10">
@@ -53,18 +57,33 @@ const Footer = () => {
           © 2025 Ekotex Electrificient. All rights reserved.
         </div>
 
-        <div className="flex space-x-4 text-sm">
-          <a href="#" className="hover:text-green-400">Privacy Policy</a>
-          <a href="#" className="hover:text-green-400">Terms of Service</a>
-          <a href="#" className="hover:text-green-400">Sitemap</a>
+        <div className="flex space-x-4 text-sm gap-3">
+          <button
+            onClick={() => router.push('/PrivacyPolicy')}
+            className="hover:text-green-400 bg-transparent border-none cursor-pointer p-0 m-0 text-inherit"
+          >
+            Privacy Policy
+          </button>
+          <button
+            onClick={() => router.push('/Terms-of-service')}
+            className="hover:text-green-400 bg-transparent border-none cursor-pointer p-0 m-0 text-inherit"
+          >
+            Terms of Service
+          </button>
+          <button
+            onClick={() => router.push('/sitemap.xml')}
+            className="hover:text-green-400 bg-transparent border-none cursor-pointer p-0 m-0 text-inherit"
+          >
+            Sitemap
+          </button>
         </div>
 
         {/* Payment or Social Icons */}
         <div className="flex space-x-3 text-xl text-gray-400">
           {/* Replace with FaCcVisa etc. if payment is required */}
-          <a href="#"><FaFacebook className="hover:text-green-400" /></a>
+          <a href=""><FaFacebook className="hover:text-green-400" /></a>
           <a href="#"><FaInstagram className="hover:text-green-400" /></a>
-          <a href="#"><FaLinkedin className="hover:text-green-400" /></a>
+          <a href="https://www.linkedin.com/in/ekotex-electrificient-337a1236b/"><FaLinkedin className="hover:text-green-400" /></a>
         </div>
       </div>
     </footer>

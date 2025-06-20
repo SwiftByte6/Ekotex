@@ -3,6 +3,7 @@ import { FaWater, FaRecycle, FaTools, FaLeaf, FaShieldAlt, FaBolt } from 'react-
 import Image from 'next/image'
 import How from '@/public/How.png'
 import { useRouter } from 'next/navigation'
+import ComparisonTable from './ComparisonTable'
 
 const Why = () => {
     const router = useRouter();
@@ -33,6 +34,34 @@ const Why = () => {
             title: 'Energy Efficient',
         },
     ]
+    const FlipCard = ({ image, text }) => {
+        const [flipped, setFlipped] = React.useState(false);
+
+        return (
+            <div
+                onClick={() => setFlipped(!flipped)}
+                className="w-full h-64 perspective cursor-pointer"
+            >
+                <div className={`relative w-full h-full transition-transform duration-500 transform-style-preserve-3d ${flipped ? 'rotate-y-180' : ''}`}>
+                    {/* Front */}
+                    <div className="absolute inset-0 backface-hidden">
+                        <Image
+                            src={image}
+                            alt="How it works step"
+                            fill
+                            className="object-cover rounded-xl"
+                        />
+                    </div>
+
+                    {/* Back */}
+                    <div className="absolute inset-0 bg-sky-50 backface-hidden rotate-y-180 flex items-center justify-center p-6 rounded-xl shadow-md">
+                        <p className="text-gray-800 text-center text-lg font-medium">{text}</p>
+                    </div>
+                </div>
+            </div>
+        );
+    };
+
 
     return (
         <div className="min-h-screen px-5 md:px-8 py-20 bg-gray-50">
@@ -101,41 +130,9 @@ const Why = () => {
                     </button>
                 </div>
             </section>
-
-            <div className="border-t-2 border-gray-200 bg-no-repeat bg-center bg-cover">
-                {/* Heading */}
-                <h1 className="text-4xl font-bold text-center mt-10">
-                    The Technology Powering Ekotex
-                </h1>
-
-                {/* Underline */}
-                <div className="md:w-[20%] w-[80%] h-2 mx-auto mt-5 rounded-4xl bg-gradient-to-r from-cyan-400 to-blue-600" />
-
-                {/* Content */}
-                <section className="flex flex-col md:flex-row justify-center items-stretch gap-12 mt-16 max-w-7xl mx-auto md:px-6">
-                    {/* Image */}
-                    <div className="rounded-3xl w-full md:w-[45%] md:p-6 flex justify-center items-center min-h-[440px] transition-all">
-                        <Image
-                            src={How}
-                            alt="How it works"
-                            className="w-full h-auto max-h-[580px] object-contain"
-                        />
-                    </div>
-
-                    {/* Text */}
-                    <div className="w-full md:w-[65%] p-8 flex flex-col min-h-[440px]">
-                        <p className="text-gray-700 md:text-lg text-justify">
-                            An electronic descaler is a water treatment device that helps prevent limescale buildup in plumbing, appliances, and equipment. Unlike traditional softeners that remove calcium and magnesium through chemical or salt-based processes, an electronic descaler retains these beneficial minerals but alters their behavior to reduce scale formation.
-
-                            It works by emitting low-frequency electrical signals via coils wrapped around the main water pipe. As water flows through this energized area, the electrical signals modify the physical and electrochemical properties of dissolved calcium (Ca²⁺) and magnesium (Mg²⁺) ions. This causes them to form aragonite—a softer, non-adherent crystal form—instead of hard, sticky calcite.
-
-                            The result is that minerals stay suspended in the water and are less likely to deposit as scale. Over time, existing limescale can also gradually break down. Since no chemicals, salts, or resins are involved, this method is eco-friendly, maintenance-free, and safe for drinking water.
-
-                            It’s important to note that electronic descalers condition the water rather than soften it—the minerals remain present, but the risk of scaling is significantly reduced.
-                        </p>
-                    </div>
-                </section>
-            </div>
+                        <ComparisonTable/>
+           
+            
         </div>
     )
 }

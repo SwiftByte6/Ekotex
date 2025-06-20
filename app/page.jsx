@@ -7,8 +7,10 @@ import Contanct from "@/components/Contanct";
 import Hero from "@/components/Hero";
 import Review from "@/components/Review";
 import Why from '@/components/Why';
-import TshirtShow from '@/components/TshirtShow';
+
 import Faq from '@/components/Faq';
+import AffiliationSection from '@/components/AffiliationSection';
+import EkotexLanding from '@/components/EkotexLanding';
 
 
 
@@ -41,8 +43,8 @@ export default function Home() {
       <Hero/>
       <Application />
       <Why/>
-  {/* <TshirtShow/> */}
         <Faq/>
+        <AffiliationSection/>
       <Review />
       <Contanct />
     </div>

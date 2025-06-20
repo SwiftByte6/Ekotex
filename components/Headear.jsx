@@ -12,12 +12,13 @@ const Headear = () => {
   const [menuOpen, setMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const { scrollY } = useScroll()
+  const [isActive, setIsActive] = useState(0);
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
-    setIsScrolled(latest > window.innerHeight * 0.1)
+    setIsScrolled(latest > window.innerHeight * 0.05) // slightly more responsive
   })
 
-  const headings = ["Home", "About us", "Specialized in", "Our Product", "Application", "Review", "Contact us"]
+  const headings = ["Home", "About us", "Our Product", "Application", "Review", "Contact us"]
 
   const navigateTo = (item) => {
     if (item.toLowerCase() === 'contact us') {
@@ -31,35 +32,48 @@ const Headear = () => {
   return (
     <>
       <motion.nav
-        className="fixed top-0 left-0 w-full h-16 sm:h-20 flex justify-between items-center px-3 sm:px-7 shadow-md z-50 transition-colors duration-300"
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300`}
         style={{
-          backgroundColor: isScrolled ? 'white' : 'rgba(250, 250, 250, 0.68)',
-          backdropFilter: isScrolled ? 'none' : 'blur(8px)'
+          backgroundColor: isScrolled ? 'rgba(255, 255, 255, 1)' : 'rgba(255, 255, 255, 0)',
+          backdropFilter: isScrolled ? 'none' : 'blur(12px)',
+          WebkitBackdropFilter: isScrolled ? 'none' : 'blur(12px)',
+          boxShadow: isScrolled ? '0 2px 10px rgba(0,0,0,0.05)' : 'none',
         }}
       >
-        <div className="flex items-center h-full cursor-pointer" onClick={() => router.push('/')}>
-          <Image
-            src={logo}
-            alt="logo"
-            className="h-10 sm:h-20 w-auto object-cover"
-            priority
-          />
-        </div>
+        <div className="h-16 sm:h-20 flex justify-between items-center px-3 sm:px-7">
+          <div className="flex items-center h-full cursor-pointer" onClick={() => router.push('/')}>
+            <Image
+              src={logo}
+              alt="logo"
+              className="h-10 sm:h-12 w-auto object-contain"
+              priority
+            />
+          </div>
 
-        <div className="hidden md:flex lg:gap-8 text-black lg:font-medium lg:text-lg gap-3 font-bold">
-          {headings.map((item, index) => (
-            <h1
-              key={index}
-              className="hover:text-[#3D9A50] transition-all duration-200 cursor-pointer whitespace-nowrap"
-              onClick={() => navigateTo(item)}
-            >
-              {item}
-            </h1>
-          ))}
-        </div>
+          <div className="hidden md:flex lg:gap-8 gap-4 text-black font-semibold lg:text-lg">
+            {headings.map((item, index) => (
+              <h1
+                key={index}
+                className={`
+        px-3 py-1 rounded-md text-sm lg:text-base transition-all duration-200 cursor-pointer whitespace-nowrap
+        ${index === isActive
+                    ? "bg-gradient-to-r from-cyan-400 to-blue-600 text-white shadow-md"
+                    : "hover:text-[#3D9A50]"
+                  }
+      `}
+                onClick={() => {
+                  navigateTo(item)
+                  setIsActive(index)
+                }}
+              >
+                {item}
+              </h1>
+            ))}
+          </div>
 
-        <div className="md:hidden text-black">
-          <IoReorderThreeOutline size={28} onClick={() => setMenuOpen(true)} />
+          <div className="md:hidden text-black">
+            <IoReorderThreeOutline size={28} onClick={() => setMenuOpen(true)} />
+          </div>
         </div>
       </motion.nav>
 

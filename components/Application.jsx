@@ -11,7 +11,11 @@ const Application = () => {
 
     const Router = useRouter();
     return (
-        <div className="min-h-screen bg-white">
+     <div
+  className="min-h-screen relative bg-[url('/BackgroundEko.png')] bg-cover bg-center bg-no-repeat px-3"
+>
+          
+       
             {/* Header Section */}
             <div className="text-center py-16 px-4">
                 <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
@@ -25,17 +29,17 @@ const Application = () => {
             </div>
 
             {/* Section 1  */}
-            <section className="py-16 px-4 md:px-8">
+          <section className="py-16 px-4 md:px-8 bg-black/30 backdrop-blur-md md:w-[80vw] m-auto rounded-3xl border border-white/20 shadow-lg">
                 <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12">
                     <div className="md:w-1/2 space-y-6">
-                        <h2 className="text-3xl font-semibold text-gray-800">Residential</h2>
-                        <p className="text-gray-600 leading-relaxed">
+                        <h2 className="text-3xl font-semibold text-white">Residential</h2>
+                        <p className="text-white leading-relaxed">
                             Water is essential, but hard water causes scale buildup in pipes and appliances. To protect your home from scale and rust, an eco-friendly water treatment system is a smart choice—preserving your home’s value for generations.
 
                             Ekotex offers a maintenance-free solution that keeps beneficial minerals like calcium and magnesium in the water. The Ekotex Residential Line is ideal for homes, small pools, and household equipment, ensuring long-lasting protection.                        
                         </p>
                         <button
-                            className="mt-4 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+                            className="mt-4 px-6 py-2 bg-white text-black rounded-lg shadow-inner shadow-black transition"
                             onClick={() => Router.push('/application/Residential')}
                         >
                             Learn More
@@ -50,7 +54,7 @@ const Application = () => {
             </section>
 
             {/* Section 2 */}
-            <section className="py-16 px-4 md:px-8 bg-gray-50">
+            <section className="py-16 px-4 md:px-8 ">
                 <div className="max-w-7xl mx-auto flex flex-col md:flex-row-reverse items-center gap-12">
                     <div className="md:w-1/2 space-y-6">
                         <h2 className="text-3xl font-semibold text-gray-800">Commercial</h2>
@@ -62,7 +66,7 @@ const Application = () => {
                             With Ekotex, businesses benefit from a maintenance-free, eco-friendly water treatment solution that preserves infrastructure, reduces operational disruptions, and extends the lifespan of their equipment—helping to lower costs and support sustainable water use practices.
                         </p>
                          <button
-                            className="mt-4 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+                            className="mt-4 px-6 py-2 bg-white text-black rounded-lg shadow-inner shadow-black transition"
                             onClick={() => Router.push('/application/Commercial')}
                         >
                             Learn More
@@ -77,17 +81,17 @@ const Application = () => {
             </section>
 
             {/* Section 3 */}
-            <section className="py-16 px-4 md:px-8">
+            <section className="py-16 px-4 md:px-8 bg-black/30 backdrop-blur-md md:w-[80vw] m-auto rounded-3xl border border-white/20 shadow-lg">
                 <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12">
                     <div className="md:w-1/2 space-y-6">
-                        <h2 className="text-3xl font-semibold text-gray-800">Industry</h2>
-                        <p className="text-gray-600 leading-relaxed">
+                        <h2 className="text-3xl font-semibold text-white">Industry</h2>
+                        <p className="text-white leading-relaxed">
                             Industrial facilities process large volumes of water daily, making effective scale control essential. Ekotex uses advanced electronic impulse technology to alter the adhesive properties of scale, causing it to break down and wash away harmlessly as a fine powder. This salt-free and chemical-free solution effectively tackles scale problems across various industrial sectors.
 
                             Ekotex Industrial Line units accommodate pipe diameters up to 40″ and are designed to meet the diverse needs of industries of all sizes. With 10 integrated, customizable programs, these systems adjust precisely to the specific pipe diameter and material, ensuring optimal protection and long-lasting performance.
                         </p>
                         <button
-                            className="mt-4 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+                            className="mt-4 px-6 py-2 bg-white text-black rounded-lg shadow-inner shadow-black transition"
                             onClick={() => Router.push('/application/Industrial')}
                         >
                             Learn More
@@ -102,7 +106,7 @@ const Application = () => {
             </section>
 
             {/* Section 4 */}
-            <section className="py-16 px-4 md:px-8 bg-gray-50">
+            <section className="py-16 px-4 md:px-8 ">
                 <div className="max-w-7xl mx-auto flex flex-col md:flex-row-reverse items-center gap-12">
                     <div className="md:w-1/2 space-y-6">
                         <h2 className="text-3xl font-semibold text-gray-800">Agriculture</h2>
@@ -113,7 +117,7 @@ const Application = () => {
                             Using Ekotex water descalers helps farmers maintain consistent water delivery, improve crop irrigation efficiency, and avoid costly downtime caused by clogged or damaged equipment. The eco-friendly and maintenance-free technology supports sustainable agricultural practices by preserving water quality and infrastructure, ultimately contributing to healthier crops and more efficient resource use.
                         </p>
                         <button
-                            className="mt-4 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+                            className="mt-4 px-6 py-2 bg-white text-black rounded-lg shadow-inner shadow-black transition"
                             onClick={() => Router.push('/application/Agricultural')}
                         >
                             Learn More
