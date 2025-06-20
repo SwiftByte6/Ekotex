@@ -24,6 +24,7 @@ export default function AffiliationsCard() {
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-10">
         {locations.map((location, index) => (
           <div
+          onClick={()=>router.push('/#contact')}
             key={index}
             className="flex flex-col items-center p-4 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors group"
           >

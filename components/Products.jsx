@@ -17,18 +17,9 @@ const Products = () => {
   }
 
   const SmartKissan = [
+    
     {
       id: 1,
-      name: "Smart Kisan 3 Phase Mini Auto Switch",
-      category: "Agriculture",
-      image: "/k2.webp", // replace with actual path
-      description: "Compact 3-phase switch for smart farming with pump automation features.",
-      price: "₹110",
-      phase: "Single Phase",
-      delay: "1 Min Auto / 5 Min Trip"
-    },
-    {
-      id: 2,
       name: "Smart Kisan Two Phase DOL Auto Switch",
       category: "Agriculture",
       image: "/k2.webp", // replace with actual path
@@ -36,6 +27,16 @@ const Products = () => {
       price: "₹210",
       phase: "Two Phase",
       delay: "1 Min Auto ON / 5 Min Trip"
+    },
+    {
+      id: 2,
+      name: "Smart Kisan 3 Phase Mini Auto Switch",
+      category: "Agriculture",
+      image: "/k2.webp", // replace with actual path
+      description: "Compact 3-phase switch for smart farming with pump automation features.",
+      price: "₹110",
+      phase: "Single Phase",
+      delay: "1 Min Auto / 5 Min Trip"
     },
     {
       id: 3,
@@ -103,7 +104,7 @@ const Products = () => {
                 <li><strong>Pipe Diameter:</strong> {device.pipe_diameter}</li>
                 <li><strong>Capacity:</strong> {device.max_capacity}</li>
                 <li><strong>Voltage:</strong> {device.voltage}</li>
-                {device.wattage && <li><strong>Wattage:</strong> {device.wattage}</li>}
+             
 
                 <li><strong>Band Width:</strong> {device.band_width}</li>
               

@@ -18,18 +18,17 @@ const Page = () => {
         <div className='h-20 w-20 bg-gradient-to-r from-cyan-400 to-blue-600 text-white border rounded-full flex items-center justify-center text-2xl font-bold'>
           <FiAward size={40} />
         </div>
-        <h1 className='text-2xl md:text-5xl font-bold mt-4 text-center'>Our Certifications & Awards</h1>
+        <h1 className='text-2xl md:text-5xl font-bold mt-4 text-center'>Our Affliciations </h1>
         <p className='text-center md:text-2xl text-gray-600 max-w-5xl mt-4'>
           Showcasing our commitment to excellence, quality, and industry leadership through recognized certifications and prestigious awards.
         </p>
       </div>
 
       {/* Stats Grid */}
-      <div className='grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl'>
+      <div className=' gap-6 w-full max-w-[350px]'>
         {[
           { count: "6", description: "Active Certifications" },
-          { count: "0", description: "Awards Received" },
-          { count: "2025", description: "Latest Achievement" }
+          
         ].map((item, index) => (
           <div
             key={index}

@@ -1,5 +1,7 @@
+'use client'
 import { FaCheckCircle, FaTimesCircle } from "react-icons/fa";
 import { IoMdRemoveCircleOutline } from "react-icons/io";
+import Image from "next/image";
 
 const solutions = [
   {
@@ -49,8 +51,10 @@ export default function ComparisonTable() {
           <thead className="bg-gray-100">
             <tr>
               <th className="p-4 font-semibold">Features</th>
-              <th className="p-4 font-semibold text-blue-600">Ekotex</th>
-              <th className="p-4 font-semibold">Other Water Conditioning</th>
+              <th className="p-4 font-semibold text-blue-600 bg-gray-200 flex items-center justify-center ">
+                <Image src={'/logo.png'} width={60} height={40} alt="logo"/>
+              </th>
+              <th className="p-4 font-semibold ">Other Water Conditioning</th>
               <th className="p-4 font-semibold">Water Softening</th>
               <th className="p-4 font-semibold">Reverse Osmosis</th>
               <th className="p-4 font-semibold">Chemical Descaling</th>
@@ -60,9 +64,9 @@ export default function ComparisonTable() {
             {solutions.map((row, index) => (
               <tr key={index} className="border-t border-gray-300">
                 <td className="p-4 font-medium">{row.feature}</td>
-                <td className="p-4">{icons[row.ekotex]}</td>
+                <td className="p-4  bg-gray-200">{icons[row.ekotex]}</td>
                 {row.others.map((value, i) => (
-                  <td key={i} className="p-4">{icons[value]}</td>
+                  <td key={i} className={` p-4`}>{icons[value]}</td>
                 ))}
               </tr>
             ))}

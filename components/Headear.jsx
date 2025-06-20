@@ -18,7 +18,7 @@ const Headear = () => {
     setIsScrolled(latest > window.innerHeight * 0.05) // slightly more responsive
   })
 
-  const headings = ["Home", "About us", "Our Product", "Application", "Review", "Contact us"]
+  const headings = ["Home", "About us", "Our Product", "Application", "Review","Blog", "Contact us"]
 
   const navigateTo = (item) => {
     if (item.toLowerCase() === 'contact us') {

@@ -16,7 +16,7 @@ const FeedbackForm = () => {
         
         <div className="flex flex-col items-center">
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-gray-800">
-            Feedback Form
+            Quiz
           </h1>
           <p className="text-sm text-gray-600 text-center mt-2">
             We'd love to hear your thoughts!
