@@ -1,10 +1,32 @@
 // components/pages/IndustryBlogPage.jsx
 
 import React from 'react';
+import Image from 'next/image';
+import { metadata } from './metadata';
+
+export { metadata };
 
 const IndustryBlogPage = () => {
   return (
+    <>
+    <section className="relative h-[60vh] w-full overflow-hidden">
+              <Image
+                src={'/indusBackgrounf.png'}
+                alt="EKOTEX commercial installation in India"
+                layout="fill"
+                objectFit="cover"
+                priority
+                className="brightness-75"
+              />
+              <div className="absolute inset-0  bg-opacity-40 flex items-center justify-center text-white text-center px-4">
+                <div>
+                  <h1 className="text-4xl md:text-5xl font-bold mb-2">EKOTEX for Industries in India</h1>
+                  <p className="text-lg md:text-xl">Revolutionizing scale-free water for sustainable Indian infrastructure</p>
+                </div>
+              </div>
+            </section>
     <div className="px-4 md:px-20 py-12 max-w-screen-xl mx-auto text-gray-800">
+      
       <h1 className="text-4xl md:text-5xl font-bold text-center mb-8">
         Industrial Water Descaling with EKOTEX
       </h1>
@@ -97,6 +119,7 @@ const IndustryBlogPage = () => {
         </a>
       </div>
     </div>
+    </>
   );
 };
 

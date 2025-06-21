@@ -40,7 +40,7 @@ const Application = () => {
                         </p>
                         <button
                             className="mt-4 px-6 py-2 bg-white text-black rounded-lg shadow-inner shadow-black transition"
-                            onClick={() => Router.push('/application/Residential')}
+                            onClick={() => Router.push('blog/benefits-water-descaler-all')}
                         >
                             Learn More
                         </button>

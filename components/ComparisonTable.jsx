@@ -52,7 +52,7 @@ export default function ComparisonTable() {
             <tr>
               <th className="p-4 font-semibold">Features</th>
               <th className="p-4 font-semibold text-blue-600 bg-gray-200 flex items-center justify-center ">
-                <Image src={'/logo.png'} width={60} height={40} alt="logo"/>
+                <Image src={'/Logo.png'} width={60} height={40} alt="logo"/>
               </th>
               <th className="p-4 font-semibold ">Other Water Conditioning</th>
               <th className="p-4 font-semibold">Water Softening</th>

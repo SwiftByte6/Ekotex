@@ -4,13 +4,32 @@ import { FiAward } from "react-icons/fi";
 
 const Page = () => {
   const certificates = [
-    { img: '/certificate/c1.jpg', description: 'ISO 9001:2015 - Ensures quality management system standards are upheld.' },
-    { img: '/certificate/c2.jpg', description: 'Environmental Responsibility - Recognition for eco-conscious manufacturing practices.' },
-    { img: '/certificate/c3.jpg', description: 'Innovation Excellence - Awarded for product innovation and R&D.' },
-    { img: '/certificate/c4.jpg', description: 'Global Export Standards - Certified for international trade and compliance.' },
-    { img: '/certificate/c5.jpg', description: 'Sustainable Business Award - Honored for long-term eco-sustainability goals.' },
-    { img: '/certificate/c6.jpg', description: 'Community Development Partner - Recognized for social impact initiatives.' },
-  ]
+  {
+    img: '/certificate/c1.jpg',
+    description: 'CE Compliance – Certified under EU regulations for product safety and conformity (EU 2009/48/EC).',
+  },
+  {
+    img: '/certificate/c2.jpg',
+    description: 'GMP Certified – Ensures adherence to Good Manufacturing Practices for consistent product quality.',
+  },
+  {
+    img: '/certificate/c3.jpg',
+    description: 'ISO 14001:2015 – Certified for Environmental Management Systems, promoting sustainable operations.',
+  },
+  {
+    img: '/certificate/c4.jpg',
+    description: 'ISO 9001:2015 – International Quality Management Certification for reliable, high-standard production.',
+  },
+  {
+    img: '/certificate/c5.jpg',
+    description: 'IEC Certificate – Authorized Importer-Exporter by the Government of India for global trade operations.',
+  },
+  {
+    img: '/certificate/c6.jpg',
+    description: 'Startup India – Recognized as an official DPIIT-certified Agri-Tech startup by the Govt. of India.',
+  },
+];
+
   return (
     <div className='container mx-auto px-4 py-10 flex flex-col items-center w-full'>
       {/* Header Section */}

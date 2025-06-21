@@ -7,6 +7,22 @@ import IndustrialImg from '@/public/Application/factory.jpg' // Replace with act
 const Industrail = () => {
   return (
     <div className="min-h-screen p-6 bg-gradient-to-br from-gray-50 to-white">
+         <section className="relative h-[60vh] w-full overflow-hidden">
+              <Image
+                src={Banner}
+                alt="EKOTEX commercial installation in India"
+                layout="fill"
+                objectFit="cover"
+                priority
+                className="brightness-75"
+              />
+              <div className="absolute inset-0  bg-opacity-40 flex items-center justify-center text-white text-center px-4">
+                <div>
+                  <h1 className="text-4xl md:text-5xl font-bold mb-2">EKOTEX for Commercial Buildings in India</h1>
+                  <p className="text-lg md:text-xl">Revolutionizing scale-free water for sustainable Indian infrastructure</p>
+                </div>
+              </div>
+            </section>
       {/* SECTION 1: INTRO + FEATURES */}
       <div className="flex flex-col md:flex-row gap-10 items-start justify-between">
         {/* LEFT COLUMN */}
