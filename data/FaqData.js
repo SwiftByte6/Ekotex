@@ -12,7 +12,7 @@ export const faqData = [
   {
     question: "Is EKOTEX safe for drinking water?",
     answer:
-      "Yes, EKOTEX does not use salt or chemicals and does not remove beneficial minerals. It simply changes the crystalline structure of minerals, making them less likely to stick and form scale — safe for daily use and consumption."
+      "Ekotex provides complete solution for all your hardwater problems . Our Product EkoPure is Absoutly safe for drinking."
   },
   {
     question: "How is EKOTEX different from a traditional water softener?",
