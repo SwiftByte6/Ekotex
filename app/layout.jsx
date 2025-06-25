@@ -125,7 +125,8 @@ export default function RootLayout({ children }) {
         <title>{metaTitle}</title>
         <meta name="description" content={metaDescription} />
         <meta name="keywords" content={metaKeywords} />
-        <meta name="google-site-verification" content="PHd8iYaDeNHrZW3gWFrPW1bfY9ADBcWwhaB8Bg0wbUI" />~
+        <meta name="google-site-verification" content="PHd8iYaDeNHrZW3gWFrPW1bfY9ADBcWwhaB8Bg0wbUI" />
+        <meta name="p:domain_verify" content="9345b41001850169c7b07cebf1eb0d82"/>
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <Headear />
