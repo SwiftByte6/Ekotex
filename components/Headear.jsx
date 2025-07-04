@@ -6,19 +6,22 @@ import { useRouter } from 'next/navigation'
 import { IoReorderThreeOutline } from 'react-icons/io5'
 import { IoMdClose } from 'react-icons/io'
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion'
+import { FaFacebookF, FaInstagram, FaTwitter } from 'react-icons/fa'
+import { MdEmail } from 'react-icons/md'
+import { IoCallOutline } from "react-icons/io5";
 
 const Headear = () => {
   const router = useRouter()
   const [menuOpen, setMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const { scrollY } = useScroll()
-  const [isActive, setIsActive] = useState(0);
+  const [isActive, setIsActive] = useState(0)
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
-    setIsScrolled(latest > window.innerHeight * 0.05) // slightly more responsive
+    setIsScrolled(latest > window.innerHeight * 0.05)
   })
 
-  const headings = ["Home", "About us", "Our Product", "Application", "Review","Blog", "Contact us"]
+  const headings = ["Home", "About us", "Our Product", "Application", "Review", "Blog", "Contact us"]
 
   const navigateTo = (item) => {
     if (item.toLowerCase() === 'contact us') {
@@ -31,8 +34,26 @@ const Headear = () => {
 
   return (
     <>
+      {/* Utility Bar */}
+      <div className="w-full bg-gray-100 text-gray-700 text-sm flex justify-between items-center px-4 sm:px-8 py-2">
+        <div className="flex items-center gap-2">
+          <span className='flex items-center justify-center gap-2'>
+            <div><IoCallOutline/></div>
+            <a href="tel:+919011189549" className=" hover:underline"> +91 9011189549 </a>
+          </span>
+          <MdEmail className="text-gray-700" />
+          <span>support@globalelevate.com</span>
+        </div>
+        <div className="flex items-center gap-4 text-gray-600">
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><FaFacebookF className="hover:text-blue-600 transition" /></a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><FaInstagram className="hover:text-pink-500 transition" /></a>
+          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"><FaTwitter className="hover:text-blue-400 transition" /></a>
+        </div>
+      </div>
+
+      {/* Main Nav */}
       <motion.nav
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300`}
+        className={`fixed ${isScrolled?"top-0":"top-[32px] sm:top-[36px]"} left-0 w-full z-50 transition-all duration-300`}
         style={{
           backgroundColor: isScrolled ? 'rgba(255, 255, 255, 1)' : 'rgba(255, 255, 255, 0)',
           backdropFilter: isScrolled ? 'none' : 'blur(12px)',
@@ -55,12 +76,11 @@ const Headear = () => {
               <h1
                 key={index}
                 className={`
-        px-3 py-1 rounded-md text-sm lg:text-base transition-all duration-200 cursor-pointer whitespace-nowrap
-        ${index === isActive
+                  px-3 py-1 rounded-md text-sm lg:text-base transition-all duration-200 cursor-pointer whitespace-nowrap
+                  ${index === isActive
                     ? "bg-gradient-to-r from-cyan-400 to-blue-600 text-white shadow-md"
-                    : "hover:text-[#3D9A50]"
-                  }
-      `}
+                    : "hover:text-[#3D9A50]"}
+                `}
                 onClick={() => {
                   navigateTo(item)
                   setIsActive(index)

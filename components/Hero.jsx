@@ -25,9 +25,9 @@ const Hero = () => {
             View Products
           </button>
           <button
-          onClick={()=>router.push('/about-us')}
+          onClick={()=>router.push('/#contact')}
           className="bg-white hover:bg-gray-200 text-black font-semibold py-2 px-6 rounded-full shadow-lg transition">
-            Learn More
+            Contact us
           </button>
         </div>
      
