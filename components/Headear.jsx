@@ -41,8 +41,8 @@ const Headear = () => {
             <div><IoCallOutline/></div>
             <a href="tel:+919011189549" className=" hover:underline"> +91 9011189549 </a>
           </span>
-          <MdEmail className="text-gray-700" />
-          <span>support@globalelevate.com</span>
+     
+         
         </div>
         <div className="flex items-center gap-4 text-gray-600">
           <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><FaFacebookF className="hover:text-blue-600 transition" /></a>
