@@ -9,6 +9,7 @@ import Review from "@/components/Review";
 import Why from '@/components/Why';
 import Faq from '@/components/Faq';
 import AffiliationSection from '@/components/AffiliationSection';
+import How from '@/components/How';
 
 
 
@@ -42,6 +43,7 @@ export default function Home() {
       <Hero/>
       <Application />
       <Why/>
+      <How/>
         <Faq/>
         <AffiliationSection/>
       <Review />

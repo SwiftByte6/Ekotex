@@ -11,6 +11,7 @@ const devices = [
     "frequency_range": "1 - 33 kHz",
     "required_space": "L-508 mm",
     "image": "/Product/Singlecoil.jpg",
+    "alt": "EKO-GREEN G3 compact residential water descaler eco-friendly device for small homes",
     "description": "Compact Water Descaling unit with Eco Friendly Technologies for Small residential All pipes with a capacity Tank of 500 Ltr. "
   },
   {
@@ -25,6 +26,7 @@ const devices = [
     "frequency_range": "1 - 33 kHz",
     "required_space": "L-635 mm W-355.6 mm",
     "image": "/Product/Doublecoil.jpg",
+    "alt": "EKO-GREEN G5 water descaler for residential and agricultural use, eco-friendly double coil system",
     "description": " Compact Water Descaling unit with Eco Friendly Technologies All pipes with a CAPICITY Tank of 500 ltr To 1500 ltr."
   },
   {
@@ -39,26 +41,26 @@ const devices = [
     "frequency_range": "1 - 33 kHz",
     "image": "/Product/TripleCoil.png",
     "required_space": "L-635 mm W-457.2 mm",
+    "alt": "EKO-GREEN G6 triple coil water descaler for homes, farms, and commercial buildings",
     "description": "Compact Water Descaling unit with Eco Friendly Technologies All pipes with a CAPICITY Tank of 1600 ltr To 5000 ltr"
   },
   {
-  id: "G33",
-  name: "EKO-GREEN G33",
-  category: ["Residential" , "Agriculture","Commercial"],
-  weight: "Customized",
-  pipe_diameter: '½ - 6',
-  voltage: "24V",
-  
-  coils: "As per Tank Capacity",
-  band_width: '10 mm (0.5") Copper impulse Bands',
-  frequency_range: "1 - 33 kHz",
-  required_space: "As per Product Unit",
-  programs: "As Per Unit Install",
-  image: "/Product/commercial.jpg",
-  description: "Compact Water Descaling unit with Eco Friendly Technologies. Suitable for all pipes with a capacity tank of 5000L and above."
-},
-  
-    {
+    id: "G33",
+    name: "EKO-GREEN G33",
+    category: ["Residential" , "Agriculture","Commercial"],
+    weight: "Customized",
+    pipe_diameter: '½ - 6',
+    voltage: "24V",
+    coils: "As per Tank Capacity",
+    band_width: '10 mm (0.5") Copper impulse Bands',
+    frequency_range: "1 - 33 kHz",
+    required_space: "As per Product Unit",
+    programs: "As Per Unit Install",
+    image: "/Product/commercial.jpg",
+    alt: "EKO-GREEN G33 customizable water descaler for large residential, agricultural, and commercial tanks",
+    description: "Compact Water Descaling unit with Eco Friendly Technologies. Suitable for all pipes with a capacity tank of 5000L and above."
+  },
+  {
     id: "G130",
     name: "EKO-GREEN G130",
     category: "Industrial",
@@ -72,7 +74,8 @@ const devices = [
     frequency_range: "1 - 33 kHz",
     programs: 9,
     image: "/Product/f1.jpg",
-    description: "Powerful unit for large industrial setups with increased flow and pipe size support.",
+    alt: "EKO-GREEN G130 industrial water descaler for large-scale pipe and flow systems",
+    description: "Powerful unit for large industrial setups with increased flow and pipe size support."
   },
   {
     id: "G230",
@@ -88,7 +91,8 @@ const devices = [
     frequency_range: "1 - 33 kHz",
     programs: 9,
     image: "/Product/f2.jpg",
-    description: "Powerful unit for large industrial setups with increased flow and pipe size support.",
+    alt: "EKO-GREEN G230 high-capacity industrial water descaler for factories and plants",
+    description: "Powerful unit for large industrial setups with increased flow and pipe size support."
   },
   {
     id: "G330",
@@ -104,9 +108,10 @@ const devices = [
     frequency_range: "1 - 33 kHz",
     programs: 9,
     image: "/Product/f5.jpg",
-    description: "Powerful unit for large industrial setups with increased flow and pipe size support.",
+    alt: "EKO-GREEN G330 industrial water descaler for extra-large pipes and high water flow",
+    description: "Powerful unit for large industrial setups with increased flow and pipe size support."
   },
-   {
+  {
     id: "G530",
     name: "EKO-GREEN G530",
     category: "Industrial",
@@ -120,7 +125,8 @@ const devices = [
     frequency_range: "1 - 33 kHz",
     programs: 10,
     image: "/Product/f4.jpg",
-    description: "Powerful unit for large industrial setups with increased flow and pipe size support.",
+    alt: "EKO-GREEN G530 industrial water descaler for very large pipes and maximum flow systems",
+    description: "Powerful unit for large industrial setups with increased flow and pipe size support."
   },
   {
     id: "G600",
@@ -135,8 +141,9 @@ const devices = [
     frequency_range: "1 - 33 kHz",
     programs: 10,
     image: "/Product/f5.jpg",
+    alt: "EKO-GREEN G600 heavy-duty industrial water descaler for the largest commercial applications",
     description:
-      "Powerful unit for large industrial setups with increased flow and pipe size support.",
+      "Powerful unit for large industrial setups with increased flow and pipe size support."
   },
    
   

@@ -51,37 +51,37 @@ const Headear = () => {
         </div>
       </div>
 
-      {/* Main Nav */}
-      <motion.nav
-        className={`fixed ${isScrolled?"top-0":"top-[32px] sm:top-[36px]"} left-0 w-full z-50 transition-all duration-300`}
-        style={{
-          backgroundColor: isScrolled ? 'rgba(255, 255, 255, 1)' : 'rgba(255, 255, 255, 0)',
-          backdropFilter: isScrolled ? 'none' : 'blur(12px)',
-          WebkitBackdropFilter: isScrolled ? 'none' : 'blur(12px)',
-          boxShadow: isScrolled ? '0 2px 10px rgba(0,0,0,0.05)' : 'none',
-        }}
-      >
-        <div className="h-16 sm:h-20 flex justify-between items-center px-3 sm:px-7">
-          <div className="flex items-center h-full cursor-pointer" onClick={() => router.push('/')}>
-            <Image
-              src={logo}
-              alt="logo"
-              className="h-10 sm:h-12 w-auto object-contain"
-              priority
-            />
-          </div>
 
-          <div className="hidden md:flex lg:gap-8 gap-4 text-black font-semibold lg:text-lg">
-            {headings.map((item, index) => (
-              <h1
-                key={index}
-                className={`
-                  px-3 py-1 rounded-md text-sm lg:text-base transition-all duration-200 cursor-pointer whitespace-nowrap
-                  ${index === isActive
-                    ? "bg-gradient-to-r from-cyan-400 to-blue-600 text-white shadow-md"
-                    : "hover:text-[#3D9A50]"}
-                `}
-                onClick={() => {
+        <motion.nav
+          className={`fixed ${isScrolled?"top-0":"top-[32px] sm:top-[36px]"} left-0 w-full z-50 transition-all duration-300`}
+          style={{
+            backgroundColor: isScrolled ? 'rgba(255, 255, 255, 1)' : 'rgba(255, 255, 255, 0)',
+            backdropFilter: isScrolled ? 'none' : 'blur(12px)',
+            WebkitBackdropFilter: isScrolled ? 'none' : 'blur(12px)',
+            boxShadow: isScrolled ? '0 2px 10px rgba(0,0,0,0.05)' : 'none',
+          }}
+        >
+          <div className="h-16 sm:h-20 flex justify-between items-center px-3 sm:px-7">
+            <div className="flex items-center h-full cursor-pointer" onClick={() => router.push('/')}>
+          <Image
+            src={logo}
+            alt="Ekotex company logo"
+            className="h-full w-auto object-contain"
+            priority
+          />
+            </div>
+
+            <div className="hidden md:flex lg:gap-8 gap-4 text-black font-semibold lg:text-lg">
+          {headings.map((item, index) => (
+            <h1
+              key={index}
+              className={`
+            px-3 py-1 rounded-md text-sm lg:text-base transition-all duration-200 cursor-pointer whitespace-nowrap
+            ${index === isActive
+              ? "bg-gradient-to-r from-cyan-400 to-blue-600 text-white shadow-md"
+              : "hover:text-[#3D9A50]"}
+              `}
+              onClick={() => {
                   navigateTo(item)
                   setIsActive(index)
                 }}

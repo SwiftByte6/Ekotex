@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import React from 'react'
-import { product2 } from '@/data/ProductData'
+
 
 import Product from '@/data/ProductData'
 
@@ -85,7 +85,7 @@ const Products = () => {
           <div className="relative w-full sm:w-1/2 h-64 sm:h-auto">
             <Image
               src={device.image}
-              alt={device.name}
+              alt={device.alt}
               fill
               className="object-contain"
             />

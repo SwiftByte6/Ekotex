@@ -3,6 +3,10 @@ import "./globals.css";
 import Headear from "@/components/Headear";
 import Footer from "@/components/Footer";
 import Whatsapp from "@/components/Whatsapp";
+import { Inter, Sora } from 'next/font/google';
+
+const sora = Sora({ subsets: ['latin'], variable: '--font-sora' });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -128,7 +132,7 @@ export default function RootLayout({ children }) {
         <meta name="google-site-verification" content="PHd8iYaDeNHrZW3gWFrPW1bfY9ADBcWwhaB8Bg0wbUI" />
         <meta name="p:domain_verify" content="9345b41001850169c7b07cebf1eb0d82"/>
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} ${sora.variable} ${inter.variable} antialiased`}>
         <Headear />
         <Whatsapp />
         <main className="relative mt-16 ">{children}</main>

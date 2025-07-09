@@ -19,7 +19,7 @@ const Why = () => {
         },
         {
             icon: <FaTools size={28} className="text-yellow-600" />,
-            title: 'Low Maintenance',
+            title: 'Zero Maintenance',
         },
         {
             icon: <FaLeaf size={28} className="text-emerald-600" />,
@@ -87,6 +87,8 @@ const Why = () => {
                         muted
                         loop
                         className="w-full h-full object-fit"
+                        title="Ekotex eco-friendly water treatment video demonstration"
+                        aria-label="Ekotex eco-friendly water treatment video demonstration"
                     >
                         <source src="/videos/vedios.mp4" type="video/mp4" />
                         Your browser does not support the video tag.
@@ -112,25 +114,34 @@ const Why = () => {
                 </div>
 
                 {/* Maintenance-Free + CTA */}
-                <div className="bg-white w-full md:w-[45%] p-8 flex flex-col justify-between items-center text-center min-h-[440px]">
-                    <div>
-                        <h2 className="text-3xl font-semibold text-gray-700 mb-8">Maintenance-Free Solution</h2>
-                        <p className="text-gray-700 text-lg mb-12 max-w-lg mx-auto leading-relaxed">
-                            Our systems require no maintenance, helping you save time, effort, and ongoing costs while protecting your infrastructure from scale.
-                        </p>
-                    </div>
+      <div className="bg-white w-full md:w-[45%] p-8 flex flex-col justify-between items-center text-center min-h-[440px] rounded-2xl shadow-md">
+  <div>
+    <h2 className="text-3xl font-bold text-sky-800 mb-4 leading-tight">
+      Complete Home Water Protection
+    </h2>
+    <p className="text-gray-700 text-lg mb-6 max-w-md mx-auto leading-relaxed">
+      More than just drinkable water — safeguard your entire home from hard water damage, every single day.
+    </p>
 
-                    {/* CTA Button */}
-                    <button
-                        className="bg-sky-600 text-white text-xl font-semibold rounded-full px-12 py-4 hover:bg-sky-700 focus:outline-none focus:ring-4 focus:ring-sky-300 transition transform active:scale-95"
-                        onClick={() => router.push('about-us')}
-                        aria-label="Learn more about Maintenance-Free Solution"
-                    >
-                        Learn More →
-                    </button>
-                </div>
+    <div className="text-xl font-semibold text-green-600 mb-1">
+      Just ₹18 / day
+    </div>
+    <div className="text-sm text-gray-600 mb-8 italic">
+      Includes a 10-Year Warranty & Zero Maintenance Promise
+    </div>
+  </div>
+
+  <button
+    className="bg-sky-600 text-white text-lg font-semibold rounded-full px-10 py-3 hover:bg-sky-700 focus:outline-none focus:ring-4 focus:ring-sky-300 transition transform active:scale-95"
+    onClick={() => router.push('/about-us')}
+    aria-label="Learn more about Complete Home Protection"
+  >
+    Learn More →
+  </button>
+</div>
+
             </section>
-                        <ComparisonTable/>
+            <ComparisonTable/>
            
             
         </div>

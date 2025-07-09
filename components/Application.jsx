@@ -47,7 +47,7 @@ const Application = () => {
                     </div>
                     <div className="md:w-1/2 w-full">
                         <div className="relative rounded-lg h-[352px] w-full overflow-hidden">
-                            <Image src={Happy} alt="family" fill className="object-cover rounded-lg" />
+                            <Image src={Happy} alt="Happy family enjoying clean water at home" fill className="object-cover rounded-lg" />
                         </div>
                     </div>
                 </div>
@@ -74,7 +74,7 @@ const Application = () => {
                     </div>
                     <div className="md:w-1/2 w-full">
                         <div className="relative bg-blue-100 rounded-lg h-72 w-full overflow-hidden">
-                            <Image src={Hotel} alt="Hotel" fill className="object-cover rounded-lg" />
+                            <Image src={Hotel} alt="Modern hotel facility with efficient water system" fill className="object-cover rounded-lg" />
                         </div>
                     </div>
                 </div>
@@ -99,7 +99,7 @@ const Application = () => {
                     </div>
                     <div className="md:w-1/2 w-full">
                         <div className="relative bg-blue-100 rounded-lg h-72 w-full overflow-hidden">
-                            <Image src={factory} alt="Hotel" fill className="object-cover rounded-lg" />
+                            <Image src={factory} alt="Industrial factory protected by water treatment technology" fill className="object-cover rounded-lg" />
                         </div>
                     </div>
                 </div>
@@ -125,7 +125,7 @@ const Application = () => {
                     </div>
                     <div className="md:w-1/2 w-full">
                         <div className="relative bg-blue-100 rounded-lg h-72 w-full overflow-hidden">
-                            <Image src={Agri} alt="Hotel" fill className="object-cover rounded-lg" />
+                            <Image src={Agri} alt="Agricultural field with sustainable irrigation system" fill className="object-cover rounded-lg" />
                         </div>
                     </div>
                 </div>
