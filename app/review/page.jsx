@@ -1,11 +1,11 @@
 'use client'
-
 import React, { useState, useEffect } from 'react';
 import { FaStar } from 'react-icons/fa';
 import ReviewSlider from '@/components/ReviewSlider/ReviewSlider';
 import { motion, AnimatePresence } from 'framer-motion';
 import { IoClose } from 'react-icons/io5';
 import Image from 'next/image';
+import { metadata } from './metadata';
 
 const Review = () => {
     const [selectedImage, setSelectedImage] = useState(null);

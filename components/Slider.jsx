@@ -22,7 +22,7 @@ export default function Slider() {
               <div className="w-full  flex justify-center items-center bg-gray-100">
                 <img
                   src="/NewImage/header.png"
-                  alt="slider"
+                  alt="Ekotex electronic water descaler product banner - hard water treatment device"
                   className="max-w-full max-h-full object-contain"
                 />
               </div>
@@ -33,7 +33,7 @@ export default function Slider() {
               <div className="w-full  flex justify-center items-center bg-gray-100">
                 <img
                   src="/NewImage/FramerFinal1.png"
-                  alt="slider"
+                  alt="Before and after water scale treatment with electronic water descaler"
                   className="max-w-full max-h-full object-contain md:object-center md:object-cover"
                 />
               </div>
@@ -44,7 +44,7 @@ export default function Slider() {
               <div className="w-full  flex justify-center items-center bg-gray-100">
                 <img
                   src="/NewImage/EkoBanner.png"
-                  alt="slider"
+                  alt="Eco-friendly limescale remover banner - Ekotex non-chemical water conditioner"
                   className="max-w-full max-h-full object-contain"
                 />
               </div>

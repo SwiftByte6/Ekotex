@@ -1,5 +1,37 @@
-'use client'
 import React from 'react';
+
+export const metadata = {
+  title: 'Privacy Policy | Ekotex Electrificient',
+  description: 'Read the privacy policy for Ekotex Electrificient, provider of electronic water descaler and eco-friendly hard water treatment devices.',
+  keywords: [
+    'privacy policy',
+    'data protection',
+    'electronic water descaler',
+    'hard water treatment device',
+    'eco-friendly limescale remover',
+  ],
+  openGraph: {
+    title: 'Privacy Policy | Ekotex Electrificient',
+    description: 'Read the privacy policy for Ekotex Electrificient, provider of electronic water descaler and eco-friendly hard water treatment devices.',
+    url: 'https://www.ekotexelectrificient.com/PrivacyPolicy',
+    type: 'website',
+    images: [
+      {
+        url: '/Logo.png',
+        width: 1200,
+        height: 630,
+        alt: 'Ekotex privacy policy',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Privacy Policy | Ekotex Electrificient',
+    description: 'Read the privacy policy for Ekotex Electrificient, provider of electronic water descaler and eco-friendly hard water treatment devices.',
+    images: ['/Logo.png'],
+    creator: '@ekotex',
+  },
+};
 
 export default function PrivacyPolicy() {
   return (

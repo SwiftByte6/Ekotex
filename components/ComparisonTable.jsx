@@ -51,9 +51,17 @@ export default function ComparisonTable() {
           <thead className="bg-gray-100">
             <tr>
               <th className="p-4 font-semibold">Features</th>
-              <th className="p-4 font-semibold text-blue-600 bg-gray-200 flex items-center justify-center ">
-                <Image src={'/Logo.png'} width={60} height={40} alt="logo"/>
-              </th>
+              <th className="md:p-4 font-semibold text-blue-600 bg-gray-200 text-center">
+              <div className="flex items-center justify-center">
+                <Image
+                  src="/Logo.png"
+                  alt="Ekotex company logo - electronic water descaler brand"
+                  width={50}
+                  height={40}
+                  className="w-16 sm:w-20 md:w-24 lg:w-28 h-auto object-contain"
+                />
+              </div>
+            </th>
               <th className="p-4 font-semibold ">Other Water Conditioning</th>
               <th className="p-4 font-semibold">Water Softening</th>
               <th className="p-4 font-semibold">Reverse Osmosis</th>

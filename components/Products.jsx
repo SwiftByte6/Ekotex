@@ -85,7 +85,7 @@ const Products = () => {
           <div className="relative w-full sm:w-1/2 h-64 sm:h-auto">
             <Image
               src={device.image}
-              alt={device.alt}
+              alt={`Ekotex ${device.name} - ${device.category} electronic water descaler`}
               fill
               className="object-contain"
             />
@@ -139,7 +139,7 @@ const Products = () => {
               <div className="relative w-full sm:w-1/2 h-64 sm:h-auto">
                 <Image
                   src={item.image}
-                  alt={item.name}
+                  alt={`Ekotex ${item.name} - ${item.category} hard water treatment device`}
                   fill
                   className="object-contain"
                 />

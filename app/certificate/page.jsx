@@ -2,6 +2,40 @@ import Image from 'next/image';
 import React from 'react'
 import { FiAward } from "react-icons/fi";
 
+export const metadata = {
+  title: 'Certifications & Awards | Ekotex Electrificient',
+  description: 'View certifications and awards for Ekotex Electrificient, the leading electronic water descaler and eco-friendly hard water treatment device provider.',
+  keywords: [
+    'certifications',
+    'awards',
+    'electronic water descaler',
+    'eco-friendly limescale remover',
+    'hard water treatment device',
+    'company recognition',
+  ],
+  openGraph: {
+    title: 'Certifications & Awards | Ekotex Electrificient',
+    description: 'View certifications and awards for Ekotex Electrificient, the leading electronic water descaler and eco-friendly hard water treatment device provider.',
+    url: 'https://www.ekotexelectrificient.com/certificate',
+    type: 'website',
+    images: [
+      {
+        url: '/certificate/Logo.png',
+        width: 1200,
+        height: 630,
+        alt: 'Ekotex certifications and awards',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Certifications & Awards | Ekotex Electrificient',
+    description: 'View certifications and awards for Ekotex Electrificient, the leading electronic water descaler and eco-friendly hard water treatment device provider.',
+    images: ['/certificate/Logo.png'],
+    creator: '@ekotex',
+  },
+};
+
 const Page = () => {
   const certificates = [
   {

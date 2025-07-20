@@ -1,3 +1,4 @@
+
 'use client'
 import React from "react";
 import { RiPlantLine } from "react-icons/ri";
@@ -6,6 +7,7 @@ import { FaDroplet } from "react-icons/fa6";
 import Image from "next/image";
 import Forest from '@/public/blue.png'
 import { useRouter } from "next/navigation";
+import { metadata } from './metadata'
 
 const Page = () => {
   const router = useRouter();
@@ -27,9 +29,13 @@ const Page = () => {
     },
   ];
 
-
   return (
     <div className="min-h-screen bg-white">
+      {/* Example usage of metadata */}
+      <div className="hidden">
+        <h1>{metadata.title}</h1>
+        <p>{metadata.description}</p>
+      </div>
 
       {/* Hero/About Block */}
       <div

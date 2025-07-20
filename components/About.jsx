@@ -61,7 +61,7 @@ const About = () => {
               <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 z-10"></div>
               <Image
                 src="/about-hero.jpg"
-                alt="EKOTEX Water Treatment System"
+                alt="Ekotex electronic water descaler system for hard water treatment - eco-friendly solution"
                 fill
                 className="object-cover"
               />

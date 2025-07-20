@@ -38,7 +38,7 @@ const Headear = () => {
       <div className="w-full bg-gray-100 text-gray-700 text-sm flex justify-between items-center px-4 sm:px-8 py-2">
         <div className="flex items-center gap-2">
           <span className='flex items-center justify-center gap-2'>
-            <div><IoCallOutline/></div>
+            <div>Customer Care</div>
             <a href="tel:+919011189549" className=" hover:underline"> +91 9011189549 </a>
           </span>
      
@@ -65,7 +65,7 @@ const Headear = () => {
             <div className="flex items-center h-full cursor-pointer" onClick={() => router.push('/')}>
           <Image
             src={logo}
-            alt="Ekotex company logo"
+            alt="Ekotex company logo - electronic water descaler brand"
             className="h-full w-auto object-contain"
             priority
           />
@@ -73,7 +73,7 @@ const Headear = () => {
 
             <div className="hidden md:flex lg:gap-8 gap-4 text-black font-semibold lg:text-lg">
           {headings.map((item, index) => (
-            <h1
+            <span
               key={index}
               className={`
             px-3 py-1 rounded-md text-sm lg:text-base transition-all duration-200 cursor-pointer whitespace-nowrap
@@ -87,7 +87,7 @@ const Headear = () => {
                 }}
               >
                 {item}
-              </h1>
+              </span>
             ))}
           </div>
 
@@ -100,7 +100,7 @@ const Headear = () => {
       {/* Mobile Side Menu */}
       <div className={`fixed top-0 right-0 h-full w-[280px] sm:w-[320px] bg-white shadow-2xl transform ${menuOpen ? 'translate-x-0' : 'translate-x-full'} transition-transform duration-300 ease-in-out z-50 overflow-y-auto`}>
         <div className="flex justify-between items-center px-3 py-3 sm:px-4 sm:py-4 border-b">
-          <Image src={logo} height={40} width={40} alt="logo" className="object-contain" />
+          <Image src={logo} height={40} width={40} alt="Ekotex company logo - electronic water descaler brand" className="object-contain" />
           <IoMdClose size={24} onClick={() => setMenuOpen(false)} className="cursor-pointer text-gray-700" />
         </div>
 

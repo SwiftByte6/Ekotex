@@ -60,7 +60,7 @@ const Industrail = () => {
           animate={{ x: 0, opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
-          <Image src={IndustrialImg} width={600} height={300} alt="Industrial" className="rounded-lg shadow-lg" />
+          <Image src={IndustrialImg} width={600} height={300} alt="Industrial water descaler installation - Ekotex hard water treatment device" className="rounded-lg shadow-lg" />
         </motion.div>
       </div>
 

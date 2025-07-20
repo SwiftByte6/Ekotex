@@ -1,3 +1,4 @@
+'use client'
 import React from 'react'
 import { FaWater, FaRecycle, FaTools, FaLeaf, FaShieldAlt, FaBolt } from 'react-icons/fa'
 import Image from 'next/image'
@@ -47,7 +48,7 @@ const Why = () => {
                     <div className="absolute inset-0 backface-hidden">
                         <Image
                             src={image}
-                            alt="How it works step"
+                            alt="How Ekotex electronic water descaler works - step illustration"
                             fill
                             className="object-cover rounded-xl"
                         />
@@ -66,7 +67,7 @@ const Why = () => {
     return (
         <div className="min-h-screen px-5 md:px-8 py-20 bg-gray-50">
             <h1 className="text-4xl md:text-6xl font-bold text-gray-900 text-center mb-8">
-                Why Choose Ekotex
+                Why Choose   <span className='bg-sky-200 text-sky-500 p-1'>Ekotex</span> 
             </h1>
             <div className='md:w-[20%] w-[80%] h-2 mx-auto mb-4 rounded-4xl bg-gradient-to-r from-cyan-400 to-blue-600'>
             </div>
@@ -124,9 +125,9 @@ const Why = () => {
     </p>
 
     <div className="text-xl font-semibold text-green-600 mb-1">
-      Just ₹18 / day
+      Just ₹7 / day
     </div>
-    <div className="text-sm text-gray-600 mb-8 italic">
+    <div className="text-sm text-gray-600 mb-8 italic ">
       Includes a 10-Year Warranty & Zero Maintenance Promise
     </div>
   </div>
