@@ -4,10 +4,17 @@ export async function generateRobotsTxt() {
       {
         userAgent: '*',
         allow: '/',
-        disallow: '/private/',
+        disallow: [
+          '/private/',
+          '/api/',
+          '/admin/',
+          '/dashboard/',
+          '/server/',
+          '/.well-known/',
+        ],
       },
     ],
-    sitemap: 'https://www.ekotexelectrificient.com/sitemap.xml',
+    sitemap: 'https://www.ekotexelectrificient.com/api/sitemap.xml',
   };
 }
 
