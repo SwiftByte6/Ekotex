@@ -14,7 +14,7 @@ export async function generateRobotsTxt() {
         ],
       },
     ],
-    sitemap: 'https://www.ekotexelectrificient.com/api/sitemap.xml',
+    sitemap: 'https://www.ekotexelectrificient.com/sitemap.xml',
   };
 }
 

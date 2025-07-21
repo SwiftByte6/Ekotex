@@ -38,3 +38,11 @@ export function generateSitemapXml(entries) {
       .join('\n')
   }\n</urlset>`;
 }
+
+export default async function sitemap() {
+  const entries = generateSitemapEntries();
+  return entries.map(entry => ({
+    url: entry.url,
+    lastModified: new Date().toISOString(),
+  }));
+}
