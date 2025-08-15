@@ -67,7 +67,7 @@ const Why = () => {
     return (
         <div className="min-h-screen px-5 md:px-8 py-20 bg-gray-50">
             <h1 className="text-4xl md:text-6xl font-bold text-gray-900 text-center mb-8">
-                Why Choose   <span className='bg-sky-200 text-sky-500 p-1'>Ekotex</span> 
+                Why Choose   <span className='bg-sky-200/30 rounded-2xl text-sky-600 p-1'>Ekotex</span> 
             </h1>
             <div className='md:w-[20%] w-[80%] h-2 mx-auto mb-4 rounded-4xl bg-gradient-to-r from-cyan-400 to-blue-600'>
             </div>

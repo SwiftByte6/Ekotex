@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { IoClose } from 'react-icons/io5';
 import Image from 'next/image';
 import { metadata } from './metadata';
+import Gallery from '@/components/Gallery';
 
 const Review = () => {
     const [selectedImage, setSelectedImage] = useState(null);
@@ -206,78 +207,8 @@ const Review = () => {
             </motion.div>
           </div>
     
-          {/* Main Gallery Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-7xl mx-auto mb-16">
-            {images.map((image, index) => (
-              <motion.div
-                key={image.id}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: index * 0.1 }}
-                className="relative group cursor-pointer"
-                onClick={() => setSelectedImage(image)}
-              >
-                <div className="relative aspect-[4/3] overflow-hidden rounded-xl shadow-lg">
-                  <Image
-                    src={image.src}
-                    alt={image.alt}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="absolute bottom-4 left-4 text-white">
-                      <div className="flex items-center gap-2 mb-2">
-                        <div className="p-2 rounded-full bg-white/20 backdrop-blur-sm">
-                          {image.icon}
-                        </div>
-                        <h3 className="text-lg font-semibold">{image.alt}</h3>
-                      </div>
-                      <p className="text-sm opacity-90">{image.category}</p>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-    
-          {/* Infinite Scroll Section */}
-          <div className="relative overflow-hidden py-8 bg-gradient-to-r from-[#187B9D]/10 to-[#2C9E4B]/10 rounded-3xl">
-            <div className="absolute inset-0 bg-[url('/pattern.png')] opacity-5"></div>
-            <div className="relative">
-              <h2 className="text-2xl md:text-3xl font-bold text-center mb-8 text-[#187B9D]">
-                Our Success Stories
-              </h2>
-              <div className="flex gap-4 animate-scroll">
-                {infiniteImages.map((image, index) => (
-                  <motion.div
-                    key={`${image.id}-${index}`}
-                    className="flex-shrink-0 w-64"
-                    whileHover={{ scale: 1.05 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <div className="relative aspect-[4/3] rounded-xl overflow-hidden shadow-lg">
-                      <Image
-                        src={image.src}
-                        alt={image.alt}
-                        fill
-                        className="object-cover"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent">
-                        <div className="absolute bottom-4 left-4 text-white">
-                          <div className="flex items-center gap-2">
-                            <div className="p-2 rounded-full bg-white/20 backdrop-blur-sm">
-                              {image.icon}
-                            </div>
-                            <h3 className="text-sm font-semibold">{image.alt}</h3>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </div>
+        
+          <Gallery/>
     
           {/* Lightbox */}
           <AnimatePresence>
