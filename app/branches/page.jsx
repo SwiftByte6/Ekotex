@@ -73,7 +73,7 @@ const Page = () => {
                         <div className="border-t border-black pt-4">
                             <h3 className="font-semibold">Branch Manager</h3>
                             <p className="font-medium">Amol</p>
-                            <p>25 Years experience</p>
+                            <p>12 Years experience</p>
                         </div>
 
                         {/* Buttons */}
@@ -106,19 +106,12 @@ const Page = () => {
                         </div>
 
                         {/* Images */}
-                        <div className="flex gap-4">
-                            <div className="flex-1 h-[150px] bg-gray-100 border  flex items-center justify-center text-sm">
-                                Exterior View
-                            </div>
-                            <div className="flex-1 h-[150px] bg-gray-100 border  flex items-center justify-center text-sm">
-                                Interior View
-                            </div>
-                        </div>
+                       
                     </div>
                 </div>
             </section>
 
-            <section className="bg-gray-100 md:px-52 py-10">
+            <section className="bg-gray-100  py-10">
                 <div className="text-center space-y-2 mb-10">
                     <h1 className="text-[clamp(1.5rem,2vw+1rem,3rem)] font-bold">Our Branches</h1>
                     <div className="h-1 mx-auto w-16 bg-black rounded-full"></div>
@@ -134,7 +127,7 @@ const Page = () => {
                             width={400}
                             height={400}
                             alt="Bengaluru Branch"
-                            className="w-[90%] h-[90%] object-cover"
+                            className="w-[90%] h-[90%] object-contain"
                         />
                     </div>
 
@@ -189,7 +182,7 @@ const Page = () => {
                             {/* Branch Manager */}
                             <div className="border-t border-black pt-4">
                                 <h3 className="font-semibold">Branch Marketing Head</h3>
-                                <p className="font-medium">Amol R. Khairnar</p>
+                                <p className="font-medium">Mr.Tarun</p>
                                 <p>25 Years experience</p>
                             </div>
                         </div>
