@@ -4,6 +4,7 @@ import Headear from "@/components/Headear";
 import Footer from "@/components/Footer";
 import Whatsapp from "@/components/Whatsapp";
 import { Inter, Sora } from 'next/font/google';
+import SubscribePopup from "@/components/SubscribePop";
 
 const sora = Sora({ subsets: ['latin'], variable: '--font-sora' });
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
@@ -134,7 +135,8 @@ export default function RootLayout({ children }) {
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} ${sora.variable} ${inter.variable} antialiased`}>
         <Headear />
-        <Whatsapp />
+        {/* <Whatsapp /> */}
+        <SubscribePopup/>
         <main className="relative mt-16 ">{children}</main>
         <Footer />
       </body>
