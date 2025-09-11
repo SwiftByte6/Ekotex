@@ -3,6 +3,7 @@ import "./globals.css";
 import Headear from "@/components/Headear";
 import Footer from "@/components/Footer";
 import Whatsapp from "@/components/Whatsapp";
+import ChatbotWidget from "@/components/ChatbotWidget";
 import { Inter, Sora } from 'next/font/google';
 import SubscribePopup from "@/components/SubscribePop";
 
@@ -136,9 +137,9 @@ export default function RootLayout({ children }) {
       <body className={`${geistSans.variable} ${geistMono.variable} ${sora.variable} ${inter.variable} antialiased`}>
         <Headear />
         {/* <Whatsapp /> */}
-        <SubscribePopup/>
         <main className="relative mt-16 ">{children}</main>
         <Footer />
+        <ChatbotWidget />
       </body>
     </html>
   );
