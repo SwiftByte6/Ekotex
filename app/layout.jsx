@@ -6,6 +6,7 @@ import Whatsapp from "@/components/Whatsapp";
 import ChatbotWidget from "@/components/ChatbotWidget";
 import { Inter, Sora } from 'next/font/google';
 import SubscribePopup from "@/components/SubscribePop";
+import Script from 'next/script';
 
 const sora = Sora({ subsets: ['latin'], variable: '--font-sora' });
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
@@ -84,7 +85,7 @@ const metaKeywords = [
   "hair damage",
   "softwater",
   "industry maintaience",
-  "green initivate",
+  "green initative",
   "bharat",
   "saaf pani",
   "acha pani",
@@ -133,6 +134,18 @@ export default function RootLayout({ children }) {
         <meta name="keywords" content={metaKeywords} />
         <meta name="google-site-verification" content="PHd8iYaDeNHrZW3gWFrPW1bfY9ADBcWwhaB8Bg0wbUI" />
         <meta name="p:domain_verify" content="9345b41001850169c7b07cebf1eb0d82"/>
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-1EH91N27B1"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1EH91N27B1');
+          `}
+        </Script>
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} ${sora.variable} ${inter.variable} antialiased`}>
         <Headear />
