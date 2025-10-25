@@ -180,7 +180,7 @@ const Contact = () => {
                   <h3 className='text-lg font-semibold text-gray-800'>Email</h3>
 
                   <a href="mailto:ekotexelectrficient@gmail.com" className="text-gray-800 hover:underline">
-                    ekotexelectrficient@gmail.com
+                    ekotexelectrificient@gmail.com
                   </a>
 
                 </div>
