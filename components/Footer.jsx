@@ -1,6 +1,7 @@
 'use client'
 import React from 'react';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 import {
   FaCcVisa,
   FaCcMastercard,
@@ -16,8 +17,26 @@ const Footer = () => {
   const router = useRouter();
 
   return (
-    <footer className="bg-[#0A1F2D] text-gray-200 py-12 px-6">
-      <div className="max-w-7xl mx-auto grid md:grid-cols-3 sm:grid-cols-1 gap-10">
+    <footer className="bg-[#0A1F2D] text-gray-200 py-12 px-6 relative overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0 w-full h-full">
+        <Image
+          src="/children.jpg"
+          alt="Footer Background"
+          fill
+          className="object-cover opacity-20"
+          priority={false}
+        />
+      </div>
+
+      {/* Large Background Text */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none tracking-widest">
+        <h1 className="text-[10rem] md:text-[20rem] font-bold text-white/5 whitespace-nowrap">
+          EKOTEX
+        </h1>
+      </div>
+
+      <div className="max-w-7xl mx-auto grid md:grid-cols-3 sm:grid-cols-1 gap-10 relative z-10">
         {/* Column 1: About */}
         <div>
           <h1 className="text-2xl font-bold text-green-400 mb-2">Ekotex</h1>
@@ -52,7 +71,7 @@ const Footer = () => {
       </div>
 
       {/* Bottom Row */}
-      <div className="border-t border-gray-700 mt-10 pt-6 text-sm flex flex-col md:flex-row justify-between items-center gap-4">
+      <div className="border-t border-gray-700 mt-10 pt-6 text-sm flex flex-col md:flex-row justify-between items-center gap-4 relative z-10">
         <div className="text-gray-400 text-center md:text-left">
           © 2025 Ekotex Electrificient. All rights reserved.
         </div>

@@ -10,7 +10,7 @@ const How = () => {
         {/* Left: Text Content */}
         <div>
           <h2 className="text-4xl font-bold text-gray-900 mb-4 leading-tight">
-            How <span className="text-sky-600">Ekotex</span> Works
+            How <span className="bg-gradient-to-r from-cyan-400 to-blue-600 text-transparent bg-clip-text">Ekotex</span> Works
           </h2>
           <p className="text-gray-600 text-lg mb-6 leading-relaxed">
             Watch how our <span className="text-gray-900 font-semibold">chemical-free descaling technology</span> prevents

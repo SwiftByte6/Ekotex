@@ -1,3 +1,4 @@
+'use client';
 import React from 'react'
 import { FaLocationDot } from "react-icons/fa6";
 import { IoCall } from "react-icons/io5";
@@ -5,6 +6,7 @@ import { MdMail } from "react-icons/md";
 import { FaClock } from "react-icons/fa";
 import { FaMapPin } from "react-icons/fa";
 import Image from 'next/image';
+import { branchesData } from '@/data/branchData';
 
 const Page = () => {
     return (
@@ -111,107 +113,130 @@ const Page = () => {
                 </div>
             </section>
 
-            <section className="bg-gray-100  py-10">
-                <div className="text-center space-y-2 mb-10">
-                    <h1 className="text-[clamp(1.5rem,2vw+1rem,3rem)] font-bold">Our Branches</h1>
-                    <div className="h-1 mx-auto w-16 bg-black rounded-full"></div>
-                </div>
-
-                {/* Horizontal Card */}
-                <div className="flex flex-col md:flex-row bg-white shadow-2xl rounded-lg overflow-hidden">
-
-                    {/* Image Section */}
-                    <div className="md:w-1/2 flex items-center justify-center">
-                        <Image
-                            src="/BengaluruOffice.jpg"
-                            width={400}
-                            height={400}
-                            alt="Bengaluru Branch"
-                            className="w-[90%] h-[90%] object-contain"
-                        />
+            {/* Our Branches Section */}
+            <section className="bg-gray-100 py-10">
+                <div className="max-w-7xl mx-auto px-4">
+                    <div className="text-center space-y-2 mb-10">
+                        <h1 className="text-[clamp(1.5rem,2vw+1rem,3rem)] font-bold">Our Branches</h1>
+                        <div className="h-1 mx-auto w-16 bg-black rounded-full"></div>
                     </div>
 
-                    {/* Content Section */}
-                    <div className="p-6 space-y-6 md:w-1/2 flex flex-col justify-between">
-                        <div className="space-y-4">
-                            {/* Location */}
-                            <div className="flex items-start gap-3">
-                                <FaMapPin className="text-xl" />
-                                <div>
-                                    <h3 className="font-semibold">Bengaluru</h3>
-                                    <p>Opened Aug 2025</p>
-                                </div>
-                            </div>
-
-                            {/* Address */}
-                            <div className="flex items-start gap-3">
-                                <FaLocationDot className="text-xl" />
-                                <div>
-                                    <h3 className="font-semibold">Address</h3>
-                                    <p>No. 144, Purvi Plaza, S-30, CottonPet Main Road, Bangalore – 560053</p>
-                                </div>
-                            </div>
-
-                            {/* Contact */}
-                            <div className="flex items-start gap-3">
-                                <IoCall className="text-xl" />
-                                <div>
-                                    <h3 className="font-semibold">Contact Number</h3>
-                                    <p>+91 9902846114</p>
-                                </div>
-                            </div>
-
-                            {/* Email */}
-                            <div className="flex items-start gap-3">
-                                <MdMail className="text-xl" />
-                                <div>
-                                    <h3 className="font-semibold">Email</h3>
-                                    <p>ekotexelectrificient@gmail.com</p>
-                                </div>
-                            </div>
-
-                            {/* Office Hours */}
-                            <div className="flex items-start gap-3">
-                                <FaClock className="text-xl" />
-                                <div>
-                                    <h3 className="font-semibold">Office Hours</h3>
-                                    <p>Mon – Sat: 9:00 AM – 6:00 PM</p>
-                                </div>
-                            </div>
-
-                            {/* Branch Manager */}
-                            <div className="border-t border-black pt-4">
-                                <h3 className="font-semibold">Branch Marketing Head</h3>
-                                <p className="font-medium">Mr.Tarun</p>
-                                <p>25 Years experience</p>
-                            </div>
-                        </div>
-
-                        {/* Buttons */}
-                        <div className="flex flex-wrap gap-3 pt-4">
-                            <a
-                                href="tel:+919902846114"
-                                className="flex items-center gap-2 px-4 py-2 bg-black text-white rounded hover:bg-gray-800 transition"
+                    {/* 4-Column Grid */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {branchesData.map((branch) => (
+                            <div
+                                key={branch.id}
+                                className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 relative"
                             >
-                                <IoCall /> Call Now
-                            </a>
-                            <a
-                                href="https://maps.app.goo.gl/s4XDe63XC3fHRqes6"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center gap-2 px-4 py-2 border border-black rounded hover:bg-gray-100 transition"
-                            >
-                                Get Direction
-                            </a>
-                            <a
-                                href="https://wa.me/919902846114"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center gap-2 px-4 py-2 border border-black rounded hover:bg-gray-100 transition"
-                            >
-                                Whatsapp
-                            </a>
-                        </div>
+                                {/* Coming Soon Badge */}
+                                {branch.comingSoon && (
+                                    <div className="absolute top-4 right-4  bg-stone-900/70 text-white px-3 py-1 rounded-full text-sm font-semibold shadow-md z-10">
+                                        Coming Soon ...
+                                    </div>
+                                )}
+
+                                {/* Image */}
+                                <div className="relative h-48 bg-gray-200">
+                                    <Image
+                                        src={branch.image}
+                                        alt={`${branch.city} Branch`}
+                                        fill
+                                        className="object-cover"
+                                        onError={(e) => {
+                                            e.target.src = '/images/placeholder-branch.jpg';
+                                        }}
+                                    />
+                                </div>
+
+                                {/* Content */}
+                                <div className="p-5 space-y-3">
+                                    {/* City Name */}
+                                    <div className="flex items-center gap-2">
+                                        <FaMapPin className="text-xl text-blue-600" />
+                                        <h3 className="font-bold text-xl">{branch.city}</h3>
+                                    </div>
+                                    <p className="text-sm text-gray-600">{branch.openedDate}</p>
+
+                                    {/* Address */}
+                                    <div className="flex items-start gap-2">
+                                        <FaLocationDot className="text-lg text-gray-700 mt-1 flex-shrink-0" />
+                                        <p className="text-sm text-gray-700 line-clamp-3">{branch.address}</p>
+                                    </div>
+
+                                    {/* Contact */}
+                                    <div className="flex items-center gap-2">
+                                        <IoCall className="text-lg text-green-600" />
+                                        <a
+                                            href={`tel:${branch.phone}`}
+                                            className="text-sm text-gray-700 hover:text-blue-600 hover:underline"
+                                        >
+                                            {branch.phone}
+                                        </a>
+                                    </div>
+
+                                    {/* Email */}
+                                    <div className="flex items-center gap-2">
+                                        <MdMail className="text-lg text-red-600" />
+                                        <a
+                                            href={`mailto:${branch.email}`}
+                                            className="text-sm text-gray-700 hover:text-blue-600 hover:underline truncate"
+                                        >
+                                            {branch.email}
+                                        </a>
+                                    </div>
+
+                                    {/* Office Hours */}
+                                    <div className="flex items-start gap-2">
+                                        <FaClock className="text-lg bt mt-1" />
+                                        <p className="text-sm text-gray-700">{branch.officeHours}</p>
+                                    </div>
+
+                                    {/* Branch Manager */}
+                                    <div className="border-t border-gray-200 pt-3">
+                                        <p className="text-xs font-semibold text-gray-600">{branch.managerTitle}</p>
+                                        <p className="text-sm font-bold text-gray-800">{branch.managerName}</p>
+                                        <p className="text-xs text-gray-500">{branch.managerExperience}</p>
+                                    </div>
+
+                                    {/* Action Buttons */}
+                                    <div className="flex flex-wrap gap-2 pt-3">
+                                        {!branch.comingSoon ? (
+                                            <>
+                                                <a
+                                                    href={`tel:${branch.phone}`}
+                                                    className="flex items-center gap-1 px-3 py-2 bg-black text-white text-xs rounded hover:bg-gray-800 transition"
+                                                >
+                                                    <IoCall /> Call
+                                                </a>
+                                                <a
+                                                    href={branch.mapLink}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="flex items-center gap-1 px-3 py-2 border border-black text-xs rounded hover:bg-gray-100 transition"
+                                                >
+                                                    Direction
+                                                </a>
+                                                <a
+                                                    href={`https://wa.me/${branch.phone.replace(/\D/g, '')}`}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="flex items-center gap-1 px-3 py-2 border border-black text-xs rounded hover:bg-gray-100 transition"
+                                                >
+                                                    WhatsApp
+                                                </a>
+                                            </>
+                                        ) : (
+                                            <button
+                                                disabled
+                                                className="w-full px-3 py-2 bg-gray-300 text-gray-600 text-xs rounded cursor-not-allowed"
+                                            >
+                                                Opening Soon
+                                            </button>
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
                     </div>
                 </div>
             </section>
