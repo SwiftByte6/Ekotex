@@ -1,46 +1,79 @@
 import Products from '@/components/Products'
 import React from 'react'
+import Script from 'next/script'
 
 export const metadata = {
-  title: 'Electronic Water Descaler Product | Hard Water Solution | Ekotex',
-  description: 'Discover our electronic water descaler product for hard water treatment. Eco-friendly, no-plumbing, non-chemical water conditioner for homes and businesses.',
+  metadataBase: new URL('https://www.ekotexelectrificient.com'),
+  title: 'Electronic Water Descaler Products | Salt-Free Hard Water Solutions | Ekotex',
+  description: 'Shop Ekotex electronic water descaler products. Chemical-free, maintenance-free hard water treatment for residential, commercial, industrial & agricultural use. 10-year warranty.',
   keywords: [
-    'electronic water descaler',
+    'buy electronic water descaler',
+    'water descaler price',
     'hard water treatment device',
     'eco-friendly limescale remover',
-    'no-plumbing water softener',
+    'salt-free water softener',
     'non-chemical water conditioner',
-    'water softener alternative',
-    'limescale prevention',
+    'water descaler for home',
+    'commercial water descaler',
+    'industrial descaling system',
+    'agricultural water treatment',
     'Ekotex product',
+    '10 year warranty water descaler',
   ],
   openGraph: {
-    title: 'Electronic Water Descaler Product | Hard Water Solution | Ekotex',
-    description: 'Discover our electronic water descaler product for hard water treatment. Eco-friendly, no-plumbing, non-chemical water conditioner for homes and businesses.',
-    url: 'https://www.ekotexelectrificient.com',
+    title: 'Electronic Water Descaler Products | Ekotex Electrificient',
+    description: 'Shop Ekotex electronic water descaler products. Chemical-free, maintenance-free hard water treatment with 10-year warranty.',
+    url: 'https://www.ekotexelectrificient.com/our-product',
     type: 'website',
+    siteName: 'Ekotex Electrificient',
     images: [
       {
         url: '/Product1.png',
         width: 1200,
         height: 630,
-        alt: 'Ekotex electronic water descaler product',
+        alt: 'Ekotex electronic water descaler products',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Electronic Water Descaler Product | Hard Water Solution | Ekotex',
-    description: 'Discover our electronic water descaler product for hard water treatment. Eco-friendly, no-plumbing, non-chemical water conditioner for homes and businesses.',
+    title: 'Electronic Water Descaler Products | Ekotex',
+    description: 'Shop Ekotex electronic water descaler products. Chemical-free hard water treatment with 10-year warranty.',
     images: ['/Product1.png'],
     creator: '@ekotex',
+  },
+  alternates: {
+    canonical: 'https://www.ekotexelectrificient.com/our-product',
   },
 };
 
 const page = () => {
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "ProductCollection",
+    "name": "Ekotex Electronic Water Descaler Products",
+    "description": "Complete range of electronic water descalers for residential, commercial, industrial, and agricultural applications",
+    "brand": {
+      "@type": "Brand",
+      "name": "Ekotex Electrificient"
+    },
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "INR",
+      "availability": "https://schema.org/InStock",
+      "seller": {
+        "@type": "Organization",
+        "name": "Ekotex Electrificient"
+      }
+    }
+  };
+
   return (
     <div>
-        <div></div>
+      <Script id="product-schema" type="application/ld+json" strategy="beforeInteractive">
+        {JSON.stringify(productSchema)}
+      </Script>
+      <div></div>
       <div className='mb-25'><Products/></div>
     </div>
   )

@@ -5,25 +5,31 @@ import blogData from '../data/blogData';
 export function generateSitemapEntries() {
   const baseUrl = 'https://www.ekotexelectrificient.com';
   const staticPages = [
-    { url: `${baseUrl}/`, changeFrequency: 'yearly', priority: 1 },
-    { url: `${baseUrl}/about-us`, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/our-product`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${baseUrl}/application`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${baseUrl}/review`, changeFrequency: 'yearly', priority: 0.5 },
-    { url: `${baseUrl}/contact-us`, changeFrequency: 'yearly', priority: 0.6 },
-    { url: `${baseUrl}/faq`, changeFrequency: 'yearly', priority: 0.6 },
-    { url: `${baseUrl}/how-it-works`, changeFrequency: 'yearly', priority: 0.6 },
-    { url: `${baseUrl}/installation-guide`, changeFrequency: 'yearly', priority: 0.6 },
+    { url: `${baseUrl}/`, changeFrequency: 'weekly', priority: 1.0 },
+    { url: `${baseUrl}/about-us`, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${baseUrl}/our-product`, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/application`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/application/Residential`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/application/Commercial`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/application/Industrial`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/application/Agricultural`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/review`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${baseUrl}/contact-us`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${baseUrl}/faq`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${baseUrl}/how-it-works`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${baseUrl}/installation-guide`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${baseUrl}/branches`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${baseUrl}/certificate`, changeFrequency: 'yearly', priority: 0.5 },
+    { url: `${baseUrl}/blog`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/PrivacyPolicy`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${baseUrl}/Terms-of-service`, changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${baseUrl}/blog`, changeFrequency: 'weekly', priority: 0.7 },
   ];
 
   // Add dynamic blog posts
   const blogPages = (blogData || []).map(post => ({
     url: `${baseUrl}/blog/${post.slug}`,
     changeFrequency: 'monthly',
-    priority: 0.5,
+    priority: 0.6,
   }));
 
   return [...staticPages, ...blogPages];

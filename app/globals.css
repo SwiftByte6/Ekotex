@@ -3,24 +3,19 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-}
-
-
-
-:root {
-  --font-heading: 'Sora', sans-serif;
+  --font-heading: 'Inter', sans-serif;
   --font-body: 'Inter', sans-serif;
 }
 
 h1, h2, h3 {
   font-family: var(--font-heading);
- 
 }
 
 body, p, span, li {
   font-family: var(--font-body);
 }
-button{
+
+button {
   font-family: var(--font-heading);
   font-weight: bold;
 }

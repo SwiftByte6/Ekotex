@@ -1,24 +1,15 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter } from 'next/font/google';
 import "./globals.css";
 import Headear from "@/components/Headear";
 import Footer from "@/components/Footer";
-import Whatsapp from "@/components/Whatsapp";
 import ChatbotWidget from "@/components/ChatbotWidget";
-import { Inter, Sora } from 'next/font/google';
-import SubscribePopup from "@/components/SubscribePop";
 import Script from 'next/script';
 
-const sora = Sora({ subsets: ['latin'], variable: '--font-sora' });
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const inter = Inter({ 
+  subsets: ['latin'], 
+  variable: '--font-inter',
+  display: 'swap',
+  preload: true,
 });
 
 const metaTitle = "Welcome To Ekotex";
@@ -128,17 +119,83 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <head>
         <meta charSet="UTF-8" />
-        {/* Removed manual viewport meta tag here */}
         <title>{metaTitle}</title>
         <meta name="description" content={metaDescription} />
         <meta name="keywords" content={metaKeywords} />
+        <meta name="author" content="Ekotex Electrificient" />
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta name="google-site-verification" content="PHd8iYaDeNHrZW3gWFrPW1bfY9ADBcWwhaB8Bg0wbUI" />
         <meta name="p:domain_verify" content="9345b41001850169c7b07cebf1eb0d82"/>
+        <link rel="canonical" href="https://www.ekotexelectrificient.com" />
+        
+        {/* JSON-LD Structured Data for Organization */}
+        <Script id="schema-organization" type="application/ld+json" strategy="beforeInteractive">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Ekotex Electrificient",
+            "url": "https://www.ekotexelectrificient.com",
+            "logo": "https://www.ekotexelectrificient.com/logo.png",
+            "description": "India's No.1 electronic water descaler manufacturer offering eco-friendly, salt-free water treatment solutions for residential, commercial, industrial, and agricultural applications.",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+91-9011189549",
+              "contactType": "Customer Service",
+              "areaServed": "IN",
+              "availableLanguage": ["English", "Hindi"]
+            },
+            "sameAs": [
+              "https://www.facebook.com/ekotexelectrificient",
+              "https://www.instagram.com/ekotexelectrificient"
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "No. 144, Purvi Plaza, S-30, CottonPet Main Road",
+              "addressLocality": "Bangalore",
+              "postalCode": "560053",
+              "addressCountry": "IN"
+            }
+          })}
+        </Script>
+        
+        {/* JSON-LD for Local Business */}
+        <Script id="schema-local-business" type="application/ld+json" strategy="beforeInteractive">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "name": "Ekotex Electrificient",
+            "image": "https://www.ekotexelectrificient.com/Hero.png",
+            "@id": "https://www.ekotexelectrificient.com",
+            "url": "https://www.ekotexelectrificient.com",
+            "telephone": "+91-9011189549",
+            "priceRange": "₹₹",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "No. 144, Purvi Plaza, S-30, CottonPet Main Road",
+              "addressLocality": "Bangalore",
+              "postalCode": "560053",
+              "addressCountry": "IN"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 12.9716,
+              "longitude": 77.5946
+            },
+            "openingHoursSpecification": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+              "opens": "09:00",
+              "closes": "18:00"
+            }
+          })}
+        </Script>
+      </head>
+      <body className={`${inter.variable} antialiased`}>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-1EH91N27B1"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script id="google-analytics" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
@@ -146,10 +203,7 @@ export default function RootLayout({ children }) {
             gtag('config', 'G-1EH91N27B1');
           `}
         </Script>
-      </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} ${sora.variable} ${inter.variable} antialiased`}>
         <Headear />
-        {/* <Whatsapp /> */}
         <main className="relative mt-16 ">{children}</main>
         <Footer />
         <ChatbotWidget />

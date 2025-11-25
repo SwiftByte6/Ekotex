@@ -137,15 +137,18 @@ const Page = () => {
 
                                 {/* Image */}
                                 <div className="relative h-48 bg-gray-200">
-                                    <Image
-                                        src={branch.image}
-                                        alt={`${branch.city} Branch`}
-                                        fill
-                                        className="object-cover"
-                                        onError={(e) => {
-                                            e.target.src = '/images/placeholder-branch.jpg';
-                                        }}
-                                    />
+                                    {branch.image ? (
+                                        <Image
+                                            src={branch.image}
+                                            alt={`${branch.city} Branch`}
+                                            fill
+                                            className="object-cover"
+                                        />
+                                    ) : (
+                                        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-300 to-gray-400">
+                                            <FaMapPin className="text-6xl text-gray-500" />
+                                        </div>
+                                    )}
                                 </div>
 
                                 {/* Content */}

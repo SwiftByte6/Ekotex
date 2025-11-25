@@ -51,6 +51,7 @@ const whatsappLink = "https://wa.me/919011189549"
                   alt="10 Years Warranty"
                   width={100}
                   height={40}
+                  priority
                   className="object-contain"
                 />
               </div>
@@ -85,6 +86,7 @@ const whatsappLink = "https://wa.me/919011189549"
         alt="New Product"
         width={80}
         height={80}
+        priority
         className="object-contain"
       />
     </div>
