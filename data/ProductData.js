@@ -10,7 +10,7 @@ const devices = [
     "band_width": "10 mm (0.5\")",
     "frequency_range": "1 - 33 kHz",
     "required_space": "L-508 mm",
-    "image": "/Product/Singlecoil.jpg",
+    "image": "/Product/EkoG3.jpeg",
     "alt": "EKO-GREEN G3 compact residential water descaler eco-friendly device for small homes",
     "description": "Compact Water Descaling unit with Eco Friendly Technologies for Small residential All pipes with a capacity Tank of 500 Ltr. "
   },
@@ -25,7 +25,7 @@ const devices = [
     "band_width": "10 mm (0.5\")",
     "frequency_range": "1 - 33 kHz",
     "required_space": "L-635 mm W-355.6 mm",
-    "image": "/Product/Doublecoil.jpg",
+    "image": "/Product/EkoG5.jpeg",
     "alt": "EKO-GREEN G5 water descaler for residential and agricultural use, eco-friendly double coil system",
     "description": " Compact Water Descaling unit with Eco Friendly Technologies All pipes with a CAPICITY Tank of 500 ltr To 1500 ltr."
   },
@@ -39,7 +39,7 @@ const devices = [
     "voltage": "24V",
     "band_width": "10 mm (0.5\")",
     "frequency_range": "1 - 33 kHz",
-    "image": "/Product/TripleCoil.png",
+    "image": "/Product/EkoG6.jpeg",
     "required_space": "L-635 mm W-457.2 mm",
     "alt": "EKO-GREEN G6 triple coil water descaler for homes, farms, and commercial buildings",
     "description": "Compact Water Descaling unit with Eco Friendly Technologies All pipes with a CAPICITY Tank of 1600 ltr To 5000 ltr"

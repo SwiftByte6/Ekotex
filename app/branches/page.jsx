@@ -212,14 +212,6 @@ const Page = () => {
                                                     <IoCall /> Call
                                                 </a>
                                                 <a
-                                                    href={branch.mapLink}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="flex items-center gap-1 px-3 py-2 border border-black text-xs rounded hover:bg-gray-100 transition"
-                                                >
-                                                    Direction
-                                                </a>
-                                                <a
                                                     href={`https://wa.me/${branch.phone.replace(/\D/g, '')}`}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
@@ -233,7 +225,7 @@ const Page = () => {
                                                 disabled
                                                 className="w-full px-3 py-2 bg-gray-300 text-gray-600 text-xs rounded cursor-not-allowed"
                                             >
-                                                Opening Soon
+                                                Coming Soon
                                             </button>
                                         )}
                                     </div>
