@@ -1,5 +1,5 @@
 'use client'
-import supabase from '@/lib/supabase'
+import { supabase } from '@/lib/supabase'
 import { FaGithub, FaLinkedin, FaTwitter, FaInstagram } from 'react-icons/fa';
 import React, { useState } from 'react'
 import toast from 'react-hot-toast'
