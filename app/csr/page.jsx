@@ -3,6 +3,35 @@ import Masonry from '@/components/Masonary'
 import Image from 'next/image'
 import React from 'react'
 
+export const metadata = {
+  title: "CSR - Beach Clean Up Drive | Ekotex Electrificient",
+  description: "Join Ekotex's beach cleanup initiative. We've engaged 2,500+ volunteers, removed 18+ tons of waste, and covered 42 km of coastline. Creating cleaner shores, one step at a time.",
+  keywords: "Ekotex CSR, beach cleanup, corporate social responsibility, environmental conservation, coastal cleanup, waste removal, volunteer program, sustainability",
+  openGraph: {
+    title: "CSR - Beach Clean Up Drive | Ekotex Electrificient",
+    description: "Join Ekotex's beach cleanup initiative. We've engaged 2,500+ volunteers, removed 18+ tons of waste, and covered 42 km of coastline.",
+    type: "website",
+    url: "https://ekotexelectrificient.com/csr",
+    images: [
+      {
+        url: "/csr/csrHeader.png",
+        width: 1200,
+        height: 630,
+        alt: "Ekotex Beach Clean Up Drive"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CSR - Beach Clean Up Drive | Ekotex Electrificient",
+    description: "Join Ekotex's beach cleanup initiative. Creating cleaner shores, one step at a time.",
+    images: ["/csr/csrHeader.png"]
+  },
+  alternates: {
+    canonical: "https://ekotexelectrificient.com/csr"
+  }
+};
+
 const Page = () => {
 
         const items = [
