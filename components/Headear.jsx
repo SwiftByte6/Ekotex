@@ -21,7 +21,7 @@ const Headear = () => {
     setIsScrolled(latest > window.innerHeight * 0.05)
   })
 
-  const headings = ["Home", "About us","Branches", "Our Product", "Application", "Review", "Blog", "Contact us"]
+  const headings = [ "About us", "Branches", "Our Product", "Application", "CSR", "Review", "Blog", "Contact us"]
 
   const navigateTo = (item) => {
     if (item.toLowerCase() === 'contact us') {
@@ -71,12 +71,12 @@ const Headear = () => {
           />
             </div>
 
-            <div className="hidden md:flex lg:gap-8 gap-4 text-black font-semibold lg:text-lg">
+            <div className="hidden md:flex lg:gap-8 gap-4 text-black font-semibold text-[clamp(0.95rem,0.5vw+0.85rem,1.15rem)]">
           {headings.map((item, index) => (
             <span
               key={index}
               className={`
-            px-3 py-1 rounded-md text-sm lg:text-base transition-all duration-200 cursor-pointer whitespace-nowrap
+              px-3 py-1 rounded-md transition-all duration-200 cursor-pointer whitespace-nowrap
             ${index === isActive
               ? "bg-gradient-to-r from-cyan-400 to-blue-600 text-white shadow-md"
               : "hover:text-[#3D9A50]"}
@@ -104,7 +104,7 @@ const Headear = () => {
           <IoMdClose size={24} onClick={() => setMenuOpen(false)} className="cursor-pointer text-gray-700" />
         </div>
 
-        <div className="flex flex-col px-3 py-3 sm:px-4 sm:py-4 gap-3 sm:gap-4 text-gray-800 text-base font-semibold">
+        <div className="flex flex-col px-3 py-3 sm:px-4 sm:py-4 gap-3 sm:gap-4 text-gray-800 font-semibold text-[clamp(1rem,1vw+0.8rem,1.1rem)]">
           {headings.map((item, index) => (
             <span
               key={index}

@@ -12,7 +12,7 @@ const Faq = () => {
 
   return (
     <div className="relative bg-gradient-to-br from-[#f0f4ff] to-[#e1f0ff] py-16 px-4">
-      <div className="max-w-6xl mx-auto rounded-3xl backdrop-blur-lg bg-white/70 shadow-2xl px-8 py-12 border border-white/40">
+      <div className="max-w-6xl mx-auto rounded-3xl backdrop-blur-lg bg-white/70 px-8 py-12 border-b-2 border-gray-200">
         {/* Heading */}
         <h1 className="text-4xl md:text-5xl font-extrabold text-center text-gray-900 mb-3 tracking-tight">
           Frequently Asked Questions
@@ -22,7 +22,8 @@ const Faq = () => {
         </h2>
         <div className="mx-auto mb-10 w-24 h-1 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600" />
 
-        {/* FAQ Items */}
+        {/* FAQ Items - Two Columns */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {faqData.map((data, index) => {
           const isOpen = openIndex === index;
           const contentRef = useRef(null);
@@ -39,7 +40,7 @@ const Faq = () => {
           return (
             <div
               key={index}
-              className={`rounded-2xl overflow-hidden shadow-md transition-all duration-300 mb-5 
+              className={`overflow-hidden transition-all duration-300 mb-5 border-b-2 border-gray-200
                 ${isOpen ? 'bg-white/80' : 'bg-white/60 hover:bg-white/70'}`}
             >
               {/* Question */}
@@ -80,6 +81,7 @@ const Faq = () => {
             </div>
           );
         })}
+        </div>
       </div>
     </div>
   );

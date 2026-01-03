@@ -2,6 +2,7 @@ import { Toaster } from 'react-hot-toast';
 import Hero from "@/components/Hero";
 import dynamic from 'next/dynamic';
 import Script from 'next/script';
+import VideoTestimonials from '@/components/VideoTestimonials';
 
 // Lazy load components that are below the fold
 const Application = dynamic(() => import("@/components/Application"), {
@@ -141,9 +142,11 @@ export default function Home() {
       <Application />
       <Why/>
       <How/>
+        <VideoTestimonials/>
         <Faq/>
         <AffiliationSection/>
-      <Review />
+      {/* <Review /> */}
+    
       <Contanct />
     </div>
     </>
