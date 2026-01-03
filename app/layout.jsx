@@ -1,8 +1,6 @@
 import { Inter } from 'next/font/google';
 import "./globals.css";
-import Headear from "@/components/Headear";
-import Footer from "@/components/Footer";
-import ChatbotWidget from "@/components/ChatbotWidget";
+import ConditionalLayout from "@/components/ConditionalLayout";
 import Script from 'next/script';
 
 const inter = Inter({ 
@@ -228,10 +226,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             gtag('config', 'G-1EH91N27B1');
           `}
         </Script>
-        <Headear />
-        <main className="relative mt-16 ">{children}</main>
-        <Footer />
-        <ChatbotWidget />
+        <ConditionalLayout>{children}</ConditionalLayout>
       </body>
     </html>
   );

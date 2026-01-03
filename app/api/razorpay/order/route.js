@@ -5,6 +5,7 @@ import {
   getRazorpayProduct,
   sendOrderCreationEmail 
 } from "@/lib/razorpay";
+import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { NextResponse } from "next/server";
 
 const razorpay = new Razorpay({
@@ -15,18 +16,41 @@ const razorpay = new Razorpay({
 export async function POST(req) {
   try {
     const body = await req.json();
-    const { productId, customerName, phone, address, state, email } = body;
+    const { productId, customerName, phone, address, state, email, couponCode } = body;
 
     const product = getRazorpayProduct(productId);
     if (!product) {
       return NextResponse.json({ error: "Invalid product" }, { status: 400 });
     }
 
+    let finalAmount = product.amount;
+    let discount = 0;
+    let couponData = null;
+
+    // Apply coupon if provided
+    if (couponCode) {
+      const couponResponse = await fetch(
+        `${process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"}/api/validate-coupon`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code: couponCode, productId })
+        }
+      );
+
+      if (couponResponse.ok) {
+        const couponResult = await couponResponse.json();
+        couponData = couponResult.coupon;
+        finalAmount = couponData.finalAmount;
+        discount = couponData.discountAmount;
+      }
+    }
+
     // 1️⃣ Create pending order in Supabase
     const order = await createPendingOrder({
       productId,
       productName: product.name,
-      amount: product.amount,
+      amount: finalAmount,
       currency: product.currency,
       customerName,
       phone,
@@ -37,7 +61,7 @@ export async function POST(req) {
 
     // 2️⃣ Create Razorpay order
     const razorpayOrder = await razorpay.orders.create({
-      amount: product.amount,
+      amount: finalAmount,
       currency: product.currency,
       receipt: order.id,
       notes: {
@@ -47,18 +71,29 @@ export async function POST(req) {
         address,
         state,
         email,
-        productName: product.name
+        productName: product.name,
+        couponCode: couponCode || null,
+        discount: discount || 0,
+        originalAmount: product.amount
       }
     });
 
     // 3️⃣ Link Razorpay order → Supabase
     await linkRazorpayOrder(order.id, razorpayOrder.id);
 
-    // 4️⃣ Send order creation email
+    // 4️⃣ Increment coupon usage count if applied
+    if (couponCode && couponData) {
+      await supabaseAdmin
+        .from("coupons")
+        .update({ usage_count: couponData.usage_count + 1 })
+        .eq("code", couponCode.toUpperCase());
+    }
+
+    // 5️⃣ Send order creation email
     await sendOrderCreationEmail({
       to: email,
       productName: product.name,
-      amount: product.amount,
+      amount: finalAmount,
       currency: product.currency,
       customerName,
       phone,
@@ -69,10 +104,12 @@ export async function POST(req) {
 
     return NextResponse.json({
       orderId: razorpayOrder.id,
-      amount: product.amount,
+      amount: finalAmount,
       currency: product.currency,
       key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
-      productName: product.name
+      productName: product.name,
+      discount: discount,
+      originalAmount: product.amount
     });
 
   } catch (err) {

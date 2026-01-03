@@ -10,12 +10,6 @@ import Product from '@/data/ProductData'
 const Products = () => {
   const whatsappLink = "https://wa.me/919011189549"
 
-  const priceMap = {
-    G3: "₹24,999 (incl. GST)",
-    G5: "₹42,999 (incl. GST)",
-    G6: "₹72,999 (incl. GST)"
-  }
-
   const title = ["ALL", "Residential", "Commercial", "Industrial", "Agriculture"]
   const [activeIndex, setActiveIndex] = useState(0)
 
@@ -120,9 +114,9 @@ const Products = () => {
                 <li><strong>Frequency Range:</strong> {device.frequency_range}</li>
                 
                 {device.programs && <li><strong>Programs:</strong> {device.programs}</li>}
-                {priceMap[device.id] && (
+                {device.priceDisplay && (
                   <li>
-                    <strong>Price:</strong> <strong>{priceMap[device.id]}</strong>
+                    <strong>Price:</strong> <strong>{device.priceDisplay}</strong>
                   </li>
                 )}
               </ul>
