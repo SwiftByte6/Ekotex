@@ -59,7 +59,7 @@ export default function AdminSidebar() {
       <div className="p-4 border-t border-gray-800">
         <div className="mb-3 px-4 py-2 bg-gray-800 rounded-lg">
           <p className="text-sm text-gray-400">Logged in as</p>
-          <p className="text-sm font-medium text-white truncate">admin@ekotex.com</p>
+          <p className="text-sm font-medium text-white truncate">Admin User</p>
         </div>
         <button
           onClick={handleLogout}

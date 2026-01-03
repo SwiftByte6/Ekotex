@@ -95,8 +95,8 @@ export default function AdminLogin() {
         </form>
 
         <div className="mt-6 text-center text-sm text-gray-600">
-          <p>Default credentials for testing:</p>
-          <p className="font-mono text-xs mt-1">admin@ekotex.com / Ekotex@Admin123</p>
+          <p>Admin Login</p>
+          <p className="text-xs mt-2 text-gray-500">Contact administrator for credentials</p>
         </div>
       </div>
     </div>
