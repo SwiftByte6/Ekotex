@@ -8,9 +8,9 @@ const testimonials = [
   {
     id: 1,
     name: "Dr. Sachin Tikekar",
-    role: "MDS Orthodontist",
+    role: "MDS Orthodontist (Apartment Installation)",
     quote:
-      "In a dental clinic, water quality is critical. After installing the descaling system, scaling on taps and equipment reduced significantly. Maintenance issues have almost disappeared.",
+      "In my apartment, water quality is critical. After installing the descaling system, scaling on taps and equipment reduced significantly. Maintenance issues have almost disappeared.",
     thumbnail: "/thumbnail/thumbnail1.png",
     video: "/videos/feedback1.mp4",
   },
@@ -26,13 +26,14 @@ const testimonials = [
   {
     id: 3,
     name: "Ms. Bina",
-    role: "Housekeeping Professional",
+    role: "Homeowner",
     quote:
       "Earlier, white stains on bathroom tiles and taps were a daily problem. After installation, cleaning is easier and surfaces stay clean much longer.",
     thumbnail: "/thumbnail/thumbnail3.jpeg",
     video: "/videos/feedback.mp4",
   },
 ];
+
 
 
 export default function VideoTestimonials() {
@@ -105,7 +106,9 @@ export default function VideoTestimonials() {
                     src={activeVideo.thumbnail}
                     alt={activeVideo.name}
                     fill
+                    sizes="(min-width:1024px) 65vw, 100vw"
                     className="object-cover"
+                    priority
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
 
@@ -125,6 +128,7 @@ export default function VideoTestimonials() {
                   src={activeVideo.video}
                   controls
                   autoPlay
+                  poster={activeVideo.thumbnail}
                   className="w-full h-full object-cover"
                 />
               )}
@@ -160,7 +164,9 @@ export default function VideoTestimonials() {
           src={item.thumbnail}
           alt={item.name}
           fill
+          sizes="(min-width:1024px) 35vw, 50vw"
           className="object-cover"
+          loading="lazy"
         />
 
         <div className="absolute inset-0 bg-black/40" />
@@ -203,7 +209,8 @@ export default function VideoTestimonials() {
               <video
                 src={item.video}
                 controls
-                className="w-full h-56 object-cover"
+                poster={item.thumbnail}
+                className="w-full h-76 object-cover"
               />
               <div className="p-4">
                 <h4 className="font-medium">

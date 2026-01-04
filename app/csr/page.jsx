@@ -37,19 +37,19 @@ export const metadata = {
 
 const Page = () => {
   const items = [
-    { id: "1", img: "/csr/csr1.jpeg", url: "#csr1", height: 520 },
-    { id: "2", img: "/csr/csr2.jpeg", url: "#csr2", height: 460 },
-    { id: "3", img: "/csr/csr3.jpeg", url: "#csr3", height: 540 },
-    { id: "4", img: "/csr/csr4.jpeg", url: "#csr4", height: 480 },
-    { id: "5", img: "/csr/csr5.jpeg", url: "#csr5", height: 600 },
-    { id: "6", img: "/csr/csr6.jpeg", url: "#csr6", height: 440 },
-    { id: "7", img: "/csr/csr7.jpeg", url: "#csr7", height: 560 },
-    { id: "8", img: "/csr/csr8.jpeg", url: "#csr8", height: 510 },
-    { id: "9", img: "/csr/csr9.jpeg", url: "#csr9", height: 470 },
-    { id: "10", img: "/csr/csr10.jpeg", url: "#csr10", height: 530 },
-    { id: "11", img: "/csr/csr11.jpeg", url: "#csr11", height: 490 },
-    { id: "12", img: "/csr/csr12.jpeg", url: "#csr12", height: 580 },
-    { id: "13", img: "/csr/csr13.jpeg", url: "#csr13", height: 650 }
+    { id: "1", img: "/csr/csr1.jpeg", url: "#csr1", height: 520, alt: "Team leading a coastal cleanup" },
+    { id: "2", img: "/csr/csr2.jpeg", url: "#csr2", height: 460, alt: "Volunteers preparing saplings" },
+    { id: "3", img: "/csr/csr3.jpeg", url: "#csr3", height: 540, alt: "Community members planting trees" },
+    { id: "4", img: "/csr/csr4.jpeg", url: "#csr4", height: 480, alt: "Awareness drive with local residents" },
+    { id: "5", img: "/csr/csr5.jpeg", url: "#csr5", height: 600, alt: "Ekotex team sorting recyclables" },
+    { id: "6", img: "/csr/csr6.jpeg", url: "#csr6", height: 440, alt: "Children participating in green workshop" },
+    { id: "7", img: "/csr/csr7.jpeg", url: "#csr7", height: 560, alt: "Group photo after cleanup drive" },
+    { id: "8", img: "/csr/csr8.jpeg", url: "#csr8", height: 510, alt: "Tree plantation volunteers" },
+    { id: "9", img: "/csr/csr9.jpeg", url: "#csr9", height: 470, alt: "Team distributing awareness material" },
+    { id: "10", img: "/csr/csr10.jpeg", url: "#csr10", height: 530, alt: "CSR drive at urban location" },
+    { id: "11", img: "/csr/csr11.jpeg", url: "#csr11", height: 490, alt: "Beach cleanup volunteers at work" },
+    { id: "12", img: "/csr/csr12.jpeg", url: "#csr12", height: 580, alt: "Saplings ready for plantation" },
+    { id: "13", img: "/csr/csr13.jpeg", url: "#csr13", height: 650, alt: "Large group photo post event" }
   ]
 
   return (
@@ -61,6 +61,7 @@ const Page = () => {
           fill
           alt="Ekotex CSR Initiatives"
           className="object-cover"
+          sizes="100vw"
           priority
         />
         <div className="absolute inset-0 bg-black/35" />
@@ -72,7 +73,8 @@ const Page = () => {
             width={600}
             alt="decorative pattern"
             className="object-cover w-screen"
-            priority
+            loading="lazy"
+            sizes="100vw"
           />
         </div>
 
