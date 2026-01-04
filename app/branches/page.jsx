@@ -122,7 +122,7 @@ const Page = () => {
                     </div>
 
                     {/* 4-Column Grid */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
                         {branchesData.map((branch) => (
                             <div
                                 key={branch.id}
@@ -136,7 +136,7 @@ const Page = () => {
                                 )}
 
                                 {/* Image */}
-                                <div className="relative h-48 bg-gray-200">
+                                <div className="relative h-[364px] bg-gray-200">
                                     {branch.image ? (
                                         <Image
                                             src={branch.image}

@@ -19,7 +19,7 @@ export const branchesData = [
   {
     id: 5,
     city: "South Gujarat (Vapi)",
-    image: "",
+    image: "/branch/gujrat.jpeg",
     openedDate: "Open",
     address: "Building No. B shop – 3, SAI SHRUSHTI RESIDENCY CHHARWADA VAPI, VAPI VALSAD GUJARAT 396171",
     phone: "+917069075959",
@@ -34,7 +34,7 @@ export const branchesData = [
   {
     id: 2,
     city: "Delhi",
-    image: "",
+    image: "/branch/delhi.jpeg",
     openedDate: "Open",
     address: "Shop no. 14 & 15 KH NO. 19/20/1 BABA HARI DASS MARKET NAJAFGARH NEW DELHI 110043",
     phone: "+918076516209",
@@ -49,8 +49,8 @@ export const branchesData = [
   },
   {
     id: 3,
-    city: "Umbergram",
-    image: "",
+    city: "Umbergaon",
+    image: "/branch/umbergam.jpeg",
     openedDate: "Open",
     address: "Shop no 1, First Floor ALAKHNANDA COMPLEX C 16 CO OP HOUSING SOCIETY LTD. Besides Navjivan Hotel, Opposite Vaishnavi Petrol Pump, New GIDC, Umbergaon, Gujarat",
     phone: "",
