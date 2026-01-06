@@ -7,6 +7,8 @@ import { IoClose } from 'react-icons/io5';
 import Image from 'next/image';
 import { metadata } from './metadata';
 import Gallery from '@/components/Gallery';
+import blogPosts from '@/data/blogData.js';
+import Link from 'next/link';
 
 const Review = () => {
     const [selectedImage, setSelectedImage] = useState(null);
@@ -61,18 +63,21 @@ const Review = () => {
   return (
     <>
       <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-sky-100">
-      {/* Header Section */}
+      {/* Unified Header Section */}
       <motion.div 
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-b-3xl bg-gradient-to-r from-[#187B9D]/20 to-[#2C9E4B]/20 py-16 px-4 sm:px-6 lg:px-8"
+        className="relative overflow-hidden rounded-b-3xl bg-gradient-to-r from-[#187B9D]/20 to-[#2C9E4B]/20 py-20 px-4 sm:px-6 lg:px-8"
       >
         <div className="max-w-7xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-[#187B9D] to-[#2C9E4B] mb-4">
-            Customer Success Stories
+          <h1 className="text-5xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-[#187B9D] to-[#2C9E4B] mb-6">
+            Welcome to Ekotex
           </h1>
-          <p className="text-gray-600 max-w-2xl mx-auto text-lg">
-            Hear from our satisfied customers about their experience with our water treatment solutions.
+          <p className="text-gray-600 max-w-3xl mx-auto text-xl mb-4">
+            Discover our water treatment solutions and hear from satisfied customers about their transformative experiences.
+          </p>
+          <p className="text-gray-600 max-w-3xl mx-auto text-lg">
+            Explore expert insights into solving hard water problems across homes, businesses, and agriculture.
           </p>
         </div>
       </motion.div>
@@ -197,9 +202,9 @@ const Review = () => {
               animate={{ opacity: 1, y: 0 }}
               className="relative text-center py-16 px-4"
             >
-              <h1 className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-[#187B9D] to-[#2C9E4B] mb-4">
+              <h2 className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-[#187B9D] to-[#2C9E4B] mb-4">
                 Our Gallery
-              </h1>
+              </h2>
               <p className="text-gray-600 max-w-2xl mx-auto">
                 Explore our water treatment solutions through our comprehensive gallery of installations, 
                 systems, and success stories.
@@ -254,6 +259,38 @@ const Review = () => {
               </motion.div>
             )}
           </AnimatePresence>
+
+          {/* Blog Section */}
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mt-16 py-12"
+          >
+            <div className="max-w-4xl mx-auto">
+              <h2 className="text-4xl font-bold mb-8 text-[#187B9D]">
+                Ekotex Blog
+                <span className="block w-16 h-1 bg-[#2C9E4B] mt-3 rounded-full" />
+              </h2>
+              <div className="grid gap-6">
+                {blogPosts.map((post) => (
+                  <motion.div 
+                    key={post.slug} 
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow border-l-4 border-[#2C9E4B]"
+                  >
+                    <h3 className="text-2xl font-semibold text-gray-800 mb-2">{post.title}</h3>
+                    <p className="text-gray-600 mb-4 leading-relaxed">{post.description}</p>
+                    <Link href={`/blog/${post.slug}`} className="inline-flex items-center text-[#187B9D] hover:text-[#2C9E4B] font-semibold transition-colors">
+                      Read More →
+                    </Link>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
         </div>
     </>
   );
