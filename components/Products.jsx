@@ -105,7 +105,7 @@ const Products = () => {
               <ul className="text-sm text-gray-700 space-y-1.5">
                 <li><strong>Device ID:</strong> {device.id}</li>
                 <li><strong>Pipe Diameter:</strong> {device.pipe_diameter}</li>
-                <li><strong>Capacity:</strong> {device.max_capacity}</li>
+                <li><strong>Max.Capacity:</strong> {device.max_capacity}</li>
                 <li><strong>Voltage:</strong> {device.voltage}</li>
              
 
