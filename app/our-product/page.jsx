@@ -30,7 +30,7 @@ export const metadata = {
         url: '/Product1.png',
         width: 1200,
         height: 630,
-        alt: 'Ekotex electronic water descaler products',
+        alt: 'Ekotex and electronic water descaler products',
       },
     ],
   },
