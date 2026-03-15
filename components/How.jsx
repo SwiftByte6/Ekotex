@@ -18,18 +18,22 @@ const How = () => {
             without using salts or altering water chemistry.
           </p>
 
-          <ul className="space-y-3 text-gray-800 text-base">
+          <ul className="space-y-4 text-gray-800 text-lg font-medium">
             <li className="flex items-start gap-3">
-             
-              Installs easily on your existing pipe
+               <span className="text-blue-600 font-bold">1.</span>
+               Hard water minerals cause rock-hard scale buildup.
             </li>
             <li className="flex items-start gap-3">
-             
-              Sends electronic impulses to break down calcium structure
+               <span className="text-blue-600 font-bold">2.</span>
+               Ekotex emits precise electromagnetic impulses.
             </li>
             <li className="flex items-start gap-3">
-            
-              Maintenance-free for 10+ years
+               <span className="text-blue-600 font-bold">3.</span>
+               Mineral crystals change structure (Aragonite).
+            </li>
+            <li className="flex items-start gap-3">
+               <span className="text-blue-600 font-bold">4.</span>
+               Scale buildup is prevented & existing scale dissolves.
             </li>
           </ul>
         </div>

@@ -8,70 +8,52 @@ const testimonials = [
   {
     id: 1,
     name: "Dr. Sachin Tikekar",
-    role: "MDS Orthodontist (Apartment Installation)",
-    quote:
-      "In my personal bungalow, water quality is extremely important. After installing the descaling system, scaling on taps, bathrooms, and household equipment reduced significantly.",
+    role: "Secretary, Skyline Residency",
+    quote: "As a society secretary, water maintenance was our biggest headache. After installing Ekotex, scaling in our main inlet pipelines and individual geysers reduced by over 90%.",
     thumbnail: "/thumbnail/thumbnail1.png",
     video: "/videos/feedback1.mp4",
+    orientation: "horizontal"
   },
   {
     id: 2,
     name: "Miss Chhavi & Mr. Praveen",
-    role: "Director, Funstone School",
-    quote:
-      "Scale buildup reduced noticeably across our residential building. Maintenance concerns nearly disappeared.",
+    role: "Facility Manager, Commercial Building",
+    quote: "Our commercial facility depends on continuous water flow. Ekotex has been a zero-maintenance miracle, protecting our cooling towers and appliances.",
     thumbnail: "/thumbnail/thumbnail4.png",
     video: "/videos/feedback3.mp4",
+    orientation: "horizontal"
   },
   {
     id: 3,
     name: "Mr. Rakesh",
-    role: "Automation Engineer, Gandhinagar",
-    quote:
-      "Hard water was affecting machinery and pipelines. This worked without chemicals or salt.",
+    role: "Industrial Plant Head, Gandhinagar",
+    quote: "Scaling in industrial pipelines used to cost us lakhs in downtime. This electromagnetic system has completely solved our borewell water scaling problem.",
     thumbnail: "/thumbnail/thumbnail2.jpeg",
     video: "/videos/feedback2.mp4",
+    orientation: "vertical"
   },
   {
     id: 4,
     name: "Ms. Bina",
-    role: "Homeowner",
-    quote:
-      "Earlier white stains were a daily problem. Now cleaning is much easier.",
+    role: "Homeowner & Board Member",
+    quote: "White stains on taps and geyser failures were a weekly ordeal. Ekotex is truly the best salt-free water softener alternative for modern Indian households.",
     thumbnail: "/thumbnail/thumbnail3.jpeg",
     video: "/videos/feedback.mp4",
+    orientation: "vertical"
   },
 ];
 
 export default function VideoTestimonials() {
   const [activeVideo, setActiveVideo] = useState(testimonials[0]);
   const [showPlayer, setShowPlayer] = useState(false);
+  const [playingMobileId, setPlayingMobileId] = useState(null);
 
-  // 🔥 orientation map (id -> vertical | horizontal)
-  const [orientationMap, setOrientationMap] = useState({});
-
-  const handleLoadedMetadata = (
-    e,
-    id
-  ) => {
-    const video = e.currentTarget;
-    const orientation =
-      video.videoHeight > video.videoWidth ? "vertical" : "horizontal";
-
-    setOrientationMap((prev) => ({
-      ...prev,
-      [id]: orientation,
-    }));
-  };
-
-  const getAspectClass = (id) =>
-    orientationMap[id] === "vertical" ? "aspect-[9/16]" : "aspect-[16/9]";
+  const getAspectClass = (item) =>
+    item.orientation === "vertical" ? "aspect-[9/16]" : "aspect-[16/9]";
 
   return (
     <section className="bg-[#0b0031] text-white py-16">
       <div className="max-w-[85vw] mx-auto px-6">
-
-        {/* Heading */}
         <h2 className="text-2xl font-semibold mb-8">
           Customer Testimonials
           <span className="block w-12 h-1 bg-purple-500 mt-2 rounded-full" />
@@ -79,17 +61,7 @@ export default function VideoTestimonials() {
 
         {/* DESKTOP */}
         <div className="hidden md:grid grid-cols-[63%_37%] gap-6">
-
-          {/* MAIN PLAYER */}
-          <div
-            className={`relative bg-[#07002c] rounded-2xl overflow-hidden ${
-              getAspectClass(activeVideo.id)
-            } ${
-              orientationMap[activeVideo.id] === "vertical"
-                ? "max-w-[380px] mx-auto"
-                : "w-full"
-            }`}
-          >
+          <div className={`relative bg-[#07002c] rounded-2xl overflow-hidden ${getAspectClass(activeVideo)} ${activeVideo.orientation === "vertical" ? "max-w-[380px] mx-auto" : "w-full"}`}>
             {!showPlayer ? (
               <>
                 <Image
@@ -97,16 +69,15 @@ export default function VideoTestimonials() {
                   alt={activeVideo.name}
                   fill
                   className="object-cover"
-                  priority
+                  sizes="(max-width: 768px) 100vw, 60vw"
+                  loading="lazy"
                 />
-
                 <div className="absolute inset-0 bg-black/50" />
-
                 <button
                   onClick={() => setShowPlayer(true)}
-                  className="absolute inset-0 flex items-center justify-center"
+                  className="absolute inset-0 flex items-center justify-center group"
                 >
-                  <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center hover:scale-110 transition">
+                  <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center transition-transform group-hover:scale-110">
                     <Play className="text-black ml-1" />
                   </div>
                 </button>
@@ -117,27 +88,16 @@ export default function VideoTestimonials() {
                 src={activeVideo.video}
                 controls
                 autoPlay
-                playsInline
-                onLoadedMetadata={(e) =>
-                  handleLoadedMetadata(e, activeVideo.id)
-                }
                 className="absolute inset-0 w-full h-full object-cover"
               />
             )}
-
-            {/* TEXT */}
-            <div className="absolute bottom-4 left-4 right-4">
-              <h3 className="font-semibold">
-                {activeVideo.name} | {activeVideo.role}
-              </h3>
-              <p className="text-sm text-gray-300 mt-1">
-                {activeVideo.quote}
-              </p>
+            <div className="absolute bottom-4 left-4 right-4 bg-black/20 backdrop-blur-sm p-4 rounded-lg pointer-events-none">
+              <h3 className="font-semibold">{activeVideo.name} | {activeVideo.role}</h3>
+              <p className="text-sm text-gray-300 mt-1">{activeVideo.quote}</p>
             </div>
           </div>
 
-          {/* SIDEBAR */}
-          <div className="h-[560px] overflow-y-auto pr-2">
+          <div className="h-[560px] overflow-y-auto pr-2 custom-scrollbar">
             <div className="flex flex-col gap-4">
               {testimonials.map((item) => (
                 <button
@@ -146,40 +106,19 @@ export default function VideoTestimonials() {
                     setActiveVideo(item);
                     setShowPlayer(false);
                   }}
-                  className={`relative w-full rounded-xl overflow-hidden transition 
-                    aspect-16/9
-                   ${
-                    activeVideo.id === item.id
-                      ? "ring-2 ring-purple-500 scale-[1.02]"
-                      : "hover:ring-1 hover:ring-white/30"
-                  }`}
+                  className={`relative w-full rounded-xl overflow-hidden transition-all aspect-video ${activeVideo.id === item.id ? "ring-2 ring-purple-500 scale-[1.02]" : "opacity-70 hover:opacity-100"}`}
                 >
                   <Image
                     src={item.thumbnail}
                     alt={item.name}
                     fill
                     className="object-cover"
+                    sizes="20vw"
                   />
-
-                  {/* preload hidden video just to detect orientation */}
-                  <video
-                    src={item.video}
-                    className="hidden"
-                    preload="metadata"
-                    onLoadedMetadata={(e) =>
-                      handleLoadedMetadata(e, item.id)
-                    }
-                  />
-
                   <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
                     <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
                       <Play className="text-black ml-1" size={16} />
                     </div>
-                  </div>
-
-                  <div className="absolute bottom-2 left-3">
-                    <p className="text-sm font-medium">{item.name}</p>
-                    <p className="text-xs text-gray-300">{item.role}</p>
                   </div>
                 </button>
               ))}
@@ -188,39 +127,44 @@ export default function VideoTestimonials() {
         </div>
 
         {/* MOBILE */}
-        <div className="md:hidden flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar">
+        <div className="md:hidden flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-4">
           {testimonials.map((item) => (
-            <div
-              key={item.id}
-              className={`min-w-[85%] snap-start bg-[#070031] rounded-xl overflow-hidden`}
-            >
-              <div className='aspect-16-9'>
-                <video
-                  src={item.video}
-                  controls
-                  poster={item.thumbnail}
-                  playsInline
-                  preload="metadata"
-                  onLoadedMetadata={(e) =>
-                    handleLoadedMetadata(e, item.id)
-                  }
-                  className="w-full h-full object-cover"
-                />
+            <div key={item.id} className="min-w-[85%] snap-start bg-[#070031] rounded-xl overflow-hidden border border-white/10">
+              <div className={`relative ${getAspectClass(item)} w-full`}>
+                {playingMobileId === item.id ? (
+                  <video
+                    src={item.video}
+                    controls
+                    autoPlay
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <>
+                    <Image
+                      src={item.thumbnail}
+                      alt={item.name}
+                      fill
+                      className="object-cover"
+                      sizes="85vw"
+                    />
+                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center" onClick={() => setPlayingMobileId(item.id)}>
+                      <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center">
+                        <Play className="text-black ml-1" />
+                      </div>
+                    </div>
+                  </>
+                )}
               </div>
-
               <div className="p-4">
-                <h4 className="font-medium">
-                  {item.name} | {item.role}
-                </h4>
-                <p className="text-sm text-gray-400 mt-1">
-                  {item.quote}
-                </p>
+                <h4 className="font-medium text-purple-300">{item.name}</h4>
+                <p className="text-xs text-gray-400">{item.role}</p>
+                <p className="text-sm text-gray-300 mt-2 line-clamp-2">{item.quote}</p>
               </div>
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );
 }
+

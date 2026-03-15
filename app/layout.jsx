@@ -2,19 +2,27 @@ import { Inter } from 'next/font/google';
 import "./globals.css";
 import ConditionalLayout from "@/components/ConditionalLayout";
 import Script from 'next/script';
+import WhatsAppButton from '@/components/WhatsAppButton';
 
-const inter = Inter({ 
-  subsets: ['latin'], 
+const inter = Inter({
+  subsets: ['latin'],
   variable: '--font-inter',
   display: 'swap',
   preload: true,
 });
 
-const metaTitle = "Welcome To Ekotex";
+const metaTitle = "Ekotex Electrificient | India's #1 Hard Water Scaling Solution";
 const metaDescription =
-  "Discover Ekotex Electro Descaling – a cutting-edge, chemical-free water treatment system that prevents limescale buildup, preserves minerals, and protects plumbing with zero maintenance and eco-friendly technology.";
+  "Ekotex offers eco-friendly, salt-free water treatment systems for housing societies, commercial buildings, and industries. Protect your pipelines and appliances with zero maintenance.";
 const metaKeywords = [
   "electronic water descaler",
+  "hard water solution india",
+  "borewell water scaling solution",
+  "pipeline descaling system",
+  "salt-free water softener",
+  "hard water problem in housing societies",
+  "apartment pipeline descaling system",
+  "industrial anti-scaling systems",
   "limescale prevention system",
   "eco-friendly water softener alternative",
   "salt-free water treatment",
@@ -27,89 +35,16 @@ const metaKeywords = [
   "how to prevent limescale without salt",
   "water softener alternative without chemicals",
   "electronic descaler vs water softener",
-  "safe water treatment for drinking water",
-  "eco-friendly solution to hard water",
-  "descaler for commercial plumbing systems",
-  "industrial electronic water descaling system",
-  "maintenance-free limescale remover",
-  "best electronic water conditioner for home",
-  "protect pipes from limescale build-up",
   "sustainable water treatment solutions",
-  "green water conditioning technology",
-  "environmentally safe water descaler",
-  "reduce water softener chemicals",
-  "eco water filtration for hard water",
   "commercial water descaling system",
   "HVAC limescale prevention",
   "industrial water pipeline scale remover",
-  "food-grade water treatment system",
-  "electronic scale control for factories",
-  "white depoist formation",
-  "hairfall remedies",
-  "skin damage",
-  "crops yellow damage",
-  "pipe repair",
-  "indias no 1 water descaling system",
-  "complete home solution",
-  "no maintainence",
-  "10 year warranty",
-  "water softner",
-  "hardwater to softwater",
-  "bathroom issue plumbing",
-  "scaling in appliance",
-  "D2O water",
-  "kettle white scale removal",
-  "Blog",
-  "delhi water issue",
-  "mumbai water issue",
-  "banglore water problems",
-  "eco green india",
-  "made in india",
-  "environment friendly",
-  "no carbon footprint",
   "best water in india",
-  "sydon",
-  "bisleri",
-  "mineral water",
-  "hair damage",
-  "softwater",
-  "industry maintaience",
-  "green initative",
-  "bharat",
-  "saaf pani",
-  "acha pani",
-  "water",
-  "global warming",
-  "blogspot",
-  "clean and green india",
-  "startupindia",
-  "amol khairnar",
-  "pravin khairnar",
-  "entreprenerurs",
-  "nashik",
-  "nashik ambad",
-  "mumbra installation",
-  "tree",
-  "clean water",
-  "kisan help",
-  "solar tracker",
-  "reverse osmosis",
-  "ro",
-  "purifier water",
-  "eko green",
-  "amazon",
-  "facebook",
-  "instagram",
-  "mumbai thane",
-  "clean skin",
-  "glowing skin",
-  "no hairfall",
-  "home remedy to control hairfall and skin issue ",
-  "gharelu tarika",
-
-
+  "made in india",
+  "housing society maintenance savings",
+  "geyser scaling solution",
+  "borewell water treatment india"
 ].join(", ");
-
 
 
 export default function RootLayout({ children }) {
@@ -123,13 +58,17 @@ export default function RootLayout({ children }) {
         <meta name="author" content="Ekotex Electrificient" />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta name="google-site-verification" content="PHd8iYaDeNHrZW3gWFrPW1bfY9ADBcWwhaB8Bg0wbUI" />
-        <meta name="p:domain_verify" content="9345b41001850169c7b07cebf1eb0d82"/>
+        <meta name="p:domain_verify" content="9345b41001850169c7b07cebf1eb0d82" />
         <link rel="canonical" href="https://www.ekotexelectrificient.com" />
-        
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://www.google-analytics.com" />
+
         {/* Google Tag Manager */}
         <Script
           id="gtm-script"
-          strategy="beforeInteractive"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -139,7 +78,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           }}
         />
         {/* End Google Tag Manager */}
-        
+
         {/* JSON-LD Structured Data for Organization */}
         <Script id="schema-organization" type="application/ld+json" strategy="beforeInteractive">
           {JSON.stringify({
@@ -158,18 +97,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             },
             "sameAs": [
               "https://www.facebook.com/ekotexelectrificient",
-              "https://www.instagram.com/ekotexelectrificient"
+              "https://www.instagram.com/ekotexelectrificient",
+              "https://www.linkedin.com/company/ekotex-electrificient/"
             ],
             "address": {
               "@type": "PostalAddress",
-              "streetAddress": "No. 144, Purvi Plaza, S-30, CottonPet Main Road",
-              "addressLocality": "Bangalore",
-              "postalCode": "560053",
+              "streetAddress": "Plot no. B19/18, Coca cola Compound, MIDC Ambad",
+              "addressLocality": "Nashik",
+              "addressRegion": "Maharashtra",
+              "postalCode": "422010",
               "addressCountry": "IN"
             }
           })}
         </Script>
-        
+
         {/* JSON-LD for Local Business */}
         <Script id="schema-local-business" type="application/ld+json" strategy="beforeInteractive">
           {JSON.stringify({
@@ -183,19 +124,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             "priceRange": "₹₹",
             "address": {
               "@type": "PostalAddress",
-              "streetAddress": "No. 144, Purvi Plaza, S-30, CottonPet Main Road",
-              "addressLocality": "Bangalore",
-              "postalCode": "560053",
+              "streetAddress": "Plot no. B19/18, Coca cola Compound, MIDC Ambad",
+              "addressLocality": "Nashik",
+              "addressRegion": "Maharashtra",
+              "postalCode": "422010",
               "addressCountry": "IN"
             },
             "geo": {
               "@type": "GeoCoordinates",
-              "latitude": 12.9716,
-              "longitude": 77.5946
+              "latitude": 19.956983,
+              "longitude": 73.753767
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "India"
             },
             "openingHoursSpecification": {
               "@type": "OpeningHoursSpecification",
-              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
               "opens": "09:00",
               "closes": "18:00"
             }
@@ -213,12 +159,40 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           ></iframe>
         </noscript>
         {/* End Google Tag Manager (noscript) */}
-        
+
+        {/* JSON-LD for Breadcrumbs */}
+        <Script id="schema-breadcrumbs" type="application/ld+json" strategy="afterInteractive">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.ekotexelectrificient.com"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Products",
+                "item": "https://www.ekotexelectrificient.com/our-product"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Solutions",
+                "item": "https://www.ekotexelectrificient.com/application"
+              }
+            ]
+          })}
+        </Script>
+
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-1EH91N27B1"
-          strategy="lazyOnload"
+          strategy="afterInteractive"
         />
-        <Script id="google-analytics" strategy="lazyOnload">
+        <Script id="google-analytics" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
@@ -226,6 +200,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             gtag('config', 'G-1EH91N27B1');
           `}
         </Script>
+        <WhatsAppButton />
         <ConditionalLayout>{children}</ConditionalLayout>
       </body>
     </html>

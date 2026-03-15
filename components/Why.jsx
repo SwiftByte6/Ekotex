@@ -2,9 +2,48 @@
 import React from 'react'
 import { FaWater, FaRecycle, FaTools, FaLeaf, FaShieldAlt, FaBolt } from 'react-icons/fa'
 import Image from 'next/image'
-import How from '@/public/How.png'
 import { useRouter } from 'next/navigation'
 import ComparisonTable from './ComparisonTable'
+
+const VideoPlayer = ({ src }) => {
+    const videoRef = React.useRef(null);
+    const [inView, setInView] = React.useState(false);
+
+    React.useEffect(() => {
+        const observer = new IntersectionObserver(entry => {
+            if (entry[0].isIntersecting) {
+                setInView(true);
+                observer.unobserve(videoRef.current);
+            }
+        }, { threshold: 0.1 });
+
+        if (videoRef.current) {
+            observer.observe(videoRef.current);
+        }
+
+        return () => observer.disconnect();
+    }, []);
+
+    return (
+        <div ref={videoRef} className="w-full h-full">
+            {inView ? (
+                <video
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="w-full h-full object-cover"
+                >
+                    <source src={src} type="video/mp4" />
+                </video>
+            ) : (
+                <div className="w-full h-full bg-gray-200 animate-pulse flex items-center justify-center">
+                    <span className="text-gray-400">Loading Video...</span>
+                </div>
+            )}
+        </div>
+    );
+};
 
 const Why = () => {
     const router = useRouter();
@@ -35,65 +74,27 @@ const Why = () => {
             title: 'Energy Efficient',
         },
     ]
-    const FlipCard = ({ image, text }) => {
-        const [flipped, setFlipped] = React.useState(false);
-
-        return (
-            <div
-                onClick={() => setFlipped(!flipped)}
-                className="w-full h-64 perspective cursor-pointer"
-            >
-                <div className={`relative w-full h-full transition-transform duration-500 transform-style-preserve-3d ${flipped ? 'rotate-y-180' : ''}`}>
-                    {/* Front */}
-                    <div className="absolute inset-0 backface-hidden">
-                        <Image
-                            src={image}
-                            alt="How Ekotex electronic water descaler works - step illustration"
-                            fill
-                            className="object-cover rounded-xl"
-                        />
-                    </div>
-
-                    {/* Back */}
-                    <div className="absolute inset-0 bg-sky-50 backface-hidden rotate-y-180 flex items-center justify-center p-6 rounded-xl shadow-md">
-                        <p className="text-gray-800 text-center text-lg font-medium">{text}</p>
-                    </div>
-                </div>
-            </div>
-        );
-    };
-
 
     return (
         <div className="min-h-screen px-5 md:px-8 py-20 bg-gray-50">
             <h1 className="text-4xl md:text-6xl font-bold text-gray-900 text-center mb-8">
-                Why Choose   <span className=' rounded-2xl bg-gradient-to-r from-cyan-400 to-blue-600 text-transparent bg-clip-text p-1'>Ekotex</span> 
+                The Hidden Cost of <span className=' rounded-2xl bg-gradient-to-r from-red-500 to-orange-600 text-transparent bg-clip-text p-1'>Hard Water</span> 
             </h1>
-            <div className='md:w-[20%] w-[80%] h-2 mx-auto mb-4 rounded-4xl bg-gradient-to-r from-cyan-400 to-blue-600'>
+            <div className='md:w-[20%] w-[80%] h-2 mx-auto mb-4 rounded-4xl bg-gradient-to-r from-red-500 to-orange-600'>
             </div>
 
             <section className="flex flex-col md:flex-row justify-center items-center gap-12 md:max-w-[80vw] mx-auto md:px-6 py-3">
                 {/* Card 1 */}
                 <div className="w-full md:w-[45%] h-auto md:p-8 flex flex-col ">
-                    <h2 className="text-2xl font-semibold text-gray-700 mb-6">Eco-Friendly Technology</h2>
+                    <h2 className="text-2xl font-bold text-gray-800 mb-6">Stop Pipeline Scaling & Geyser Damage</h2>
                     <p className="text-gray-700 leading-relaxed text-lg max-w-lg">
-                        Ekotex delivers advanced water treatment solutions that are completely chemical-free and salt-free, making it an eco-friendly choice that protects both the environment and your plumbing system. By harnessing innovative technology, Ekotex effectively prevents limescale buildup without altering the natural mineral content of the water, ensuring it remains safe and healthy for consumption. This sustainable approach supports the longevity and efficiency of your home, commercial, or industrial water systems while minimizing environmental impact and reducing maintenance costs.
+                        For housing societies and commercial facilities, hard water is an expensive liability. It causes silent **pipeline scaling**, chokes geysers, and ruins taps. 1mm of scale can increase energy bills by 15% and cut appliance life in half. Ekotex provides a **salt-free, chemical-free pipeline protection system** that dissolves existing scale and prevents new buildup — saving you lakhs in plumbing maintenance and energy costs.
                     </p>
                 </div>
 
                 {/* Card 2 */}
-                <div className="w-full md:w-[55%] h-[440px] flex justify-center items-center">
-                    <video
-                        autoPlay
-                        muted
-                        loop
-                        className="w-full h-full object-fit"
-                        title="Ekotex eco-friendly water treatment video demonstration"
-                        aria-label="Ekotex eco-friendly water treatment video demonstration"
-                    >
-                        <source src="/videos/vedios.mp4" type="video/mp4" />
-                        Your browser does not support the video tag.
-                    </video>
+                <div className="w-full md:w-[55%] h-[440px] flex justify-center items-center overflow-hidden rounded-2xl shadow-xl">
+                    <VideoPlayer src="/videos/vedios.mp4" />
                 </div>
             </section>
 

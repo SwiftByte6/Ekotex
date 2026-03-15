@@ -23,6 +23,14 @@ export function generateSitemapEntries() {
     { url: `${baseUrl}/blog`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/PrivacyPolicy`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${baseUrl}/Terms-of-service`, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${baseUrl}/solutions/hard-water-solution-housing-societies`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/solutions/borewell-water-scaling-solution`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/solutions/pipeline-descaling-system-apartments`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/solutions/salt-free-water-softener-buildings`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/solutions/industrial-anti-scaling-systems`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/solutions/anti-gravity-water-descaling-system`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/solutions/hard-water-solution-housing-societies-mumbai`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${baseUrl}/solutions/electronic-water-descaler`, changeFrequency: 'monthly', priority: 0.9 },
   ];
 
   // Add dynamic blog posts
@@ -36,13 +44,12 @@ export function generateSitemapEntries() {
 }
 
 export function generateSitemapXml(entries) {
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
-    entries
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries
       .map(
         (entry) => `  <url>\n    <loc>${entry.url}</loc>\n    <changefreq>${entry.changeFrequency}</changefreq>\n    <priority>${entry.priority}</priority>\n    <lastmod>${new Date().toISOString()}</lastmod>\n  </url>`
       )
       .join('\n')
-  }\n</urlset>`;
+    }\n</urlset>`;
 }
 
 export default async function sitemap() {

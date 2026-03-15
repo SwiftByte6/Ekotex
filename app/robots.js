@@ -1,4 +1,4 @@
-export async function generateRobotsTxt() {
+export default function robots() {
   return {
     rules: [
       {
@@ -17,5 +17,3 @@ export async function generateRobotsTxt() {
     sitemap: 'https://www.ekotexelectrificient.com/sitemap.xml',
   };
 }
-
-export default generateRobotsTxt;

@@ -5,34 +5,34 @@ import Image from "next/image";
 
 const solutions = [
   {
-    feature: "Prevents Limescale Build-up",
+    feature: "Prevents Hard Water Scaling",
     ekotex: "✓",
     others: ["✓", "✓", "✓", "✕"],
   },
   {
-    feature: "Removes Existing Scale Build-up",
-    ekotex: "✓",
-    others: ["🟠", "✕", "✕", "✓"],
-  },
-  {
-    feature: "Maintenance Free",
-    ekotex: "✓",
-    others: ["🟠", "✕", "✕", "✕"],
-  },
-  {
-    feature: "Does Not Require Salt or Chemicals",
+    feature: "Zero Monthly Salt/Chemical Cost",
     ekotex: "✓",
     others: ["✓", "✕", "✓", "✕"],
   },
   {
-    feature: "Reduces Energy Costs",
+    feature: "100% Maintenance Free",
+    ekotex: "✓",
+    others: ["🟠", "✕", "✕", "✕"],
+  },
+  {
+    feature: "Reduces Energy Bills (up to 15%)",
     ekotex: "✓",
     others: ["✓", "🟠", "🟠", "🟠"],
   },
   {
-    feature: "Reduces Legionella",
+    feature: "Removes Existing Pipe Scale",
     ekotex: "✓",
-    others: ["🟠", "🟠", "🟠", "🟠"],
+    others: ["🟠", "✕", "✕", "✓"],
+  },
+  {
+    feature: "Zero Water Wastage (Eco-Friendly)",
+    ekotex: "✓",
+    others: ["✓", "✕", "✕", "✕"],
   },
 ];
 

@@ -1,52 +1,52 @@
 export const faqData = [
   {
-    question: "What is hard water and why is it a problem?",
+    question: "What is hard water and why is it a problem in India?",
     answer:
-      "Hard water contains high levels of calcium and magnesium. Over time, it causes limescale buildup in pipes, appliances, and fixtures — reducing efficiency and leading to costly repairs or replacements."
+      "Hard water contains high levels of calcium and magnesium. In India, especially with borewell water, it causes rock-hard limescale buildup in pipelines, geysers, and cooling towers, leading to pipe blockages, energy waste, and expensive infrastructure repairs."
   },
   {
-    question: "How does EKOTEX solve the hard water problem?",
+    question: "How does the Ekotex electronic water descaler work?",
     answer:
-      "EKOTEX uses eco-friendly, non-chemical electromagnetic technology to prevent and reduce scale formation without altering water chemistry. It preserves mineral content while protecting your plumbing and appliances."
+      "Ekotex use maintenance-free electromagnetic impulse technology. It sends precise high-frequency signals into the water that alter the crystal structure of minerals so they remain suspended and flow out, rather than sticking to your pipes."
   },
   {
-    question: "Is EKOTEX safe for drinking water?",
+    question: "Is Ekotex a salt-free water softener alternative?",
     answer:
-      "Ekotex provides complete solution for all your hardwater problems . Our Product EkoPure is Absoutly safe for drinking."
+      "Yes. Unlike traditional salt-based softeners, Ekotex is 100% salt-free and chemical-free. It protects your infrastructure without adding sodium to your water or requiring monthly maintenance and salt refills."
   },
   {
-    question: "How is EKOTEX different from a traditional water softener?",
+    question: "Can it handle 2000+ TDS borewell water?",
     answer:
-      "Unlike traditional softeners that replace minerals with sodium and require maintenance, EKOTEX is salt-free, maintenance-free, and energy-efficient. It doesn't waste water and has no ongoing operating costs."
+      "Absolutely. Ekotex systems are specifically engineered to handle the high-mineral borewell water common across various Indian states, effectively preventing scale in even the toughest conditions."
   },
   {
-    question: "Does EKOTEX require regular maintenance?",
+    question: "How much can a housing society save with Ekotex?",
     answer:
-      "No. EKOTEX systems are maintenance-free. Once installed, they operate continuously without any need for filters, salt refills, or servicing."
+      "Societies typically see an ROI within 12-18 months. Savings come from eliminated salt costs, 15% lower energy bills (due to scale-free geysers/boilers), and drastically reduced plumbing maintenance and pipe replacement costs."
   },
   {
-    question: "Where can EKOTEX be installed?",
+    question: "Will it remove existing scale from my old pipelines?",
     answer:
-      "EKOTEX can be installed in residential, commercial, industrial, and agricultural settings — essentially anywhere water flows and scale can form. It’s a compact and versatile solution."
+      "Yes. Over a period of 3 to 6 months, Ekotex treated water gradually dissolves existing scale layers in your pipelines, restoring water pressure and improving the efficiency of your old plumbing system."
   },
   {
-    question: "How long does EKOTEX last?",
+    question: "Is professional installation required for housing societies?",
     answer:
-      "EKOTEX units are built to last for many years with consistent performance. They come with a warranty and are designed for durability under all usage conditions."
+      "We provide expert site audits and professional installation for all housing society and industrial projects in India. The installation is non-invasive and does not require cutting any pipes."
   },
   {
-    question: "Will EKOTEX remove existing scale deposits?",
+    question: "Is the technology safe for drinking and skin?",
     answer:
-      "Yes, EKOTEX gradually breaks down and removes existing scale from pipes and appliances over time, improving flow and efficiency."
+      "Yes, it is 100% safe. Since no chemicals or salt are added, the water retains its natural healthy mineral content while becoming 'softer' on your skin and hair."
   },
   {
-    question: "Is professional installation required?",
+    question: "What is the maintenance and warranty for Ekotex?",
     answer:
-      "Not necessarily. EKOTEX is easy to install and can be done by a plumber or skilled homeowner. For larger systems, professional guidance is recommended."
+      "Ekotex is completely maintenance-free with no filters to change. We provide a 10-year warranty, and the industrial-grade components are built to last 15-20 years."
   },
   {
-    question: "Does EKOTEX affect water pressure?",
+    question: "Does it protect geysers and washing machines?",
     answer:
-      "No. EKOTEX does not restrict or reduce water pressure. In fact, it can improve flow over time by clearing scale from pipes."
+      "Yes. By preventing scale buildup on heating elements, Ekotex ensures your geysers and appliances heat water efficiently and last much longer without burning out."
   }
 ];

@@ -14,7 +14,7 @@ const Contact = () => {
     { icon: <FaInstagram />, url: 'https://instagram.com', color: 'text-pink-500' },
   ];
 
-  const [newQuery, setNewQuery] = useState({ name: "", email: "", number: "", type: "", message: "" })
+  const [newQuery, setNewQuery] = useState({ name: "", email: "", number: "", type: "", societyName: "", numberOfFlats: "", message: "" })
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -23,42 +23,45 @@ const Contact = () => {
 
     if (error) {
       console.error("Insert failed:", error.message);
+      toast.error("Submission failed. Please try again.")
     } else {
-      toast.success("Submitted")
-      // Optionally reset form
-      setNewQuery({ name: "", email: "", message: "" });
+      toast.success("Submitted successfully!")
+      // Reset form
+      setNewQuery({ name: "", email: "", number: "", type: "", societyName: "", numberOfFlats: "", message: "" });
     }
   };
 
   return (
     <div id='contact' className='min-h-screen bg-gradient-to-b from-sky-50 to-white w-full py-12 px-4 sm:px-6 lg:px-8'>
-      <div className="text-center mb-12 mt-10">
-        <h1 className="text-3xl md:text-5xl font-bold text-gray-800">Contact Us</h1>
-        <p className='mt-4 text-lg text-gray-600 max-w-2xl mx-auto'>
-          Have a question about our water softening solution? Our water quality experts are here to help.
+      <div className="text-center mb-12 mt-10 px-4">
+        <h1 className="text-3xl md:text-6xl font-black text-gray-900 leading-tight">Free Hard Water Inspection for Housing Societies</h1>
+        <p className='mt-6 text-xl text-gray-600 max-w-3xl mx-auto font-medium'>
+          Stop limescale damage in your building. Request a professional on-site pipeline assessment and water audit today. No obligation expert consultation.
         </p>
-        <div className="w-24 mx-auto mt-4 border-b-4 border-[#5EC4E6] rounded-full"></div>
+        <div className="w-24 mx-auto mt-6 border-b-8 border-[#5EC4E6] rounded-full"></div>
       </div>
 
       <div className='max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12'>
         {/* Contact Form */}
         <div className='bg-white p-6 sm:p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300'>
           <form className='space-y-6' onSubmit={handleSubmit}>
-            <div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <input
                 type="text"
                 placeholder='Full Name'
+                value={newQuery.name}
+                required
                 onChange={(e) => setNewQuery((prev) => ({
                   ...prev,
                   name: e.target.value
                 }))}
                 className='w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#5EC4E6] focus:border-transparent outline-none transition-all duration-300'
               />
-            </div>
-            <div>
               <input
                 type="email"
                 placeholder='Email Address'
+                value={newQuery.email}
+                required
                 onChange={(e) => setNewQuery((prev) => ({
                   ...prev,
                   email: e.target.value
@@ -66,19 +69,21 @@ const Contact = () => {
                 className='w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#5EC4E6] focus:border-transparent outline-none transition-all duration-300'
               />
             </div>
-            <div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <input
                 type="tel"
                 placeholder='Phone Number'
+                value={newQuery.number}
+                required
                 onChange={(e) => setNewQuery((prev) => ({
                   ...prev,
                   number: e.target.value
                 }))}
                 className='w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#5EC4E6] focus:border-transparent outline-none transition-all duration-300'
               />
-            </div>
-            <div>
               <select
+                value={newQuery.type}
+                required
                 onChange={(e) => setNewQuery((prev) => ({
                   ...prev,
                   type: e.target.value
@@ -86,16 +91,39 @@ const Contact = () => {
                 className='w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#5EC4E6] focus:border-transparent outline-none transition-all duration-300'
               >
                 <option value="">I'm interested in...</option>
-                <option value="water-softening">Water Softening</option>
-                <option value="water-filtration">Water Filtration</option>
-                <option value="maintenance">Maintenance</option>
-                <option value="other">Other</option>
+                <option value="housing-society">Housing Society Solution</option>
+                <option value="individual-home">Individual Home Solution</option>
+                <option value="commercial">Commercial/Industrial</option>
+                <option value="agricultural">Agricultural</option>
               </select>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <input
+                type="text"
+                placeholder='Society/Building Name'
+                value={newQuery.societyName}
+                onChange={(e) => setNewQuery((prev) => ({
+                  ...prev,
+                  societyName: e.target.value
+                }))}
+                className='w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#5EC4E6] focus:border-transparent outline-none transition-all duration-300'
+              />
+              <input
+                type="number"
+                placeholder='Number of Flats'
+                value={newQuery.numberOfFlats}
+                onChange={(e) => setNewQuery((prev) => ({
+                  ...prev,
+                  numberOfFlats: e.target.value
+                }))}
+                className='w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#5EC4E6] focus:border-transparent outline-none transition-all duration-300'
+              />
             </div>
             <div>
               <textarea
-                placeholder='Your Message'
+                placeholder='Your Message / Specific Scaling Issues'
                 rows="4"
+                value={newQuery.message}
                 onChange={(e) => setNewQuery((prev) => ({
                   ...prev,
                   message: e.target.value
@@ -104,11 +132,10 @@ const Contact = () => {
               ></textarea>
             </div>
             <button
-
               type="submit"
-              className='w-full bg-[#5EC4E6] text-white py-3 px-6 rounded-lg hover:bg-[#4db3d3] transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98]'
+              className='w-full bg-[#5EC4E6] text-white py-3 px-6 rounded-lg hover:bg-[#4db3d3] transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] font-bold text-lg'
             >
-              Submit
+              Request Free Assessment
             </button>
           </form>
           <div className=' w-full  py-6 flex  flex-col justify-center items-cente '>

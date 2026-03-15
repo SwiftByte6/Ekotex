@@ -3,7 +3,8 @@
 import { usePathname } from "next/navigation";
 import Headear from "@/components/Headear";
 import Footer from "@/components/Footer";
-import ChatbotWidget from "@/components/ChatbotWidget";
+import dynamic from "next/dynamic";
+const ChatbotWidget = dynamic(() => import("@/components/ChatbotWidget"), { ssr: false });
 
 export default function ConditionalLayout({ children }) {
   const pathname = usePathname();
