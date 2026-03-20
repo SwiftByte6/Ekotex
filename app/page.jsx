@@ -238,7 +238,7 @@ export default function Home() {
         <Application />
         <Why />
         <How />
-        <CaseStudies />
+        
         <VideoTestimonials />
         <Faq />
         <AffiliationSection />
