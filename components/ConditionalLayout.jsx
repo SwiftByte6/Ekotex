@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import Headear from "@/components/Headear";
 import Footer from "@/components/Footer";
 import dynamic from "next/dynamic";
-const ChatbotWidget = dynamic(() => import("@/components/ChatbotWidget"), { ssr: false });
+// Remove chatbot as requested
 
 export default function ConditionalLayout({ children }) {
   const pathname = usePathname();
@@ -19,7 +19,6 @@ export default function ConditionalLayout({ children }) {
       <Headear />
       <main className="relative mt-16">{children}</main>
       <Footer />
-      <ChatbotWidget />
     </>
   );
 }

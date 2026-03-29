@@ -44,7 +44,7 @@ const Application = () => {
   const Router = useRouter();
 
   return (
-    <section className="min-h-screen py-20 px-4 bg-gray-50 flex items-center">
+    <section id="applications" className="min-h-screen py-20 px-4 bg-gray-50 flex items-center">
       <div className="max-w-7xl mx-auto w-full">
 
         {/* Header Section */}

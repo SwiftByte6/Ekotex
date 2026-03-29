@@ -15,8 +15,10 @@ const metaTitle = "Ekotex Electrificient | India's #1 Hard Water Scaling Solutio
 const metaDescription =
   "Ekotex offers eco-friendly, salt-free water treatment systems for housing societies, commercial buildings, and industries. Protect your pipelines and appliances with zero maintenance.";
 const metaKeywords = [
-  "electronic water descaler",
+  "hardwater solution",
   "hard water solution india",
+  "hard water solution mumbai",
+  "hard water solution nashik",
   "borewell water scaling solution",
   "pipeline descaling system",
   "salt-free water softener",
@@ -33,6 +35,7 @@ const metaKeywords = [
   "anti-scale water system",
   "best descaler for hard water",
   "how to prevent limescale without salt",
+  "how to prevent scaling",
   "water softener alternative without chemicals",
   "electronic descaler vs water softener",
   "sustainable water treatment solutions",

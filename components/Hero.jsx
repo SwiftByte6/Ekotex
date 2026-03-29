@@ -23,26 +23,26 @@ const whatsappLink = "https://wa.me/919011189549"
         />
         
         {/* Optional glass overlay for better text contrast */}
-        <div className="absolute inset-0 bg-black/10 z-5" />
+        <div className="absolute inset-0 bg-black/40 z-5" />
 
         {/* Content */}
         <div className="relative z-10 text-center px-6 text-white max-w-4xl">
-          <h1 className="text-3xl md:text-6xl font-black mb-4 text-transparent bg-clip-text bg-gradient-to-b from-cyan-400 to-blue-600 tracking-tight leading-tight">
+          <h1 className="text-2xl md:text-5xl font-black mb-4 text-transparent bg-clip-text bg-gradient-to-b from-cyan-400 to-blue-600 tracking-tight leading-tight">
             Stop Hard Water Damage in Your Pipelines Without Chemicals or Salt
           </h1>
-          <h2 className="text-lg md:text-2xl font-bold text-white mb-8">
-            Advanced Electromagnetic Descaling Technology for Housing Societies, Industries, and Commercial Buildings.
+          <h2 className="text-base md:text-xl font-bold text-white mb-8">
+            Advanced Water Descaling Technology for Housing Societies, Industries, and Commercial Buildings. <br className="hidden md:block" /> No Salt, No Chemicals, Zero Maintenance.
           </h2>
           <div className="flex justify-center gap-4">
             <button
-              onClick={() => router.push('/#contact')}
+              onClick={() => router.push('/our-product')}
               className="bg-green-500 hover:bg-green-600 text-white font-black py-3 px-8 rounded-full shadow-lg transition transform hover:scale-105">
-              Book Free Hard Water Inspection
+              View Product
             </button>
             <button
-              onClick={() => router.push('/how-it-works')}
+              onClick={() => router.push('/#contact')}
               className="bg-white hover:bg-gray-200 text-black font-black py-3 px-8 rounded-full shadow-lg transition transform hover:scale-105">
-              See How Ekotex Works
+              Contact Us
             </button>
           </div>
 

@@ -9,6 +9,7 @@ import { metadata } from './metadata';
 import Gallery from '@/components/Gallery';
 import blogPosts from '@/data/blogData.js';
 import Link from 'next/link';
+import Application from '@/components/Application';
 
 const Review = () => {
     const [selectedImage, setSelectedImage] = useState(null);
@@ -81,6 +82,9 @@ const Review = () => {
           </p>
         </div>
       </motion.div>
+      
+      {/* Application Section */}
+      <Application />
 
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">

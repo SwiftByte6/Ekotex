@@ -52,11 +52,11 @@ const Footer = () => {
         <div>
           <h2 className="text-lg font-semibold text-white mb-4">Company</h2>
           <ul className="space-y-2 text-sm text-gray-300">
-            <li><a href="#" className="hover:text-green-400">About Us</a></li>
+            <li><a href="/about-us" className="hover:text-green-400">About Us</a></li>
+            <li><a href="/review#applications" className="hover:text-green-400">Application</a></li>
             <li><a href="#" className="hover:text-green-400">Careers</a></li>
             <li><a href="#" className="hover:text-green-400">Our Team</a></li>
-            <li><a href="#" className="hover:text-green-400">Sustainability</a></li>
-            <li><a href="#" className="hover:text-green-400">Blog</a></li>
+            <li><a href="/blog" className="hover:text-green-400">Blog</a></li>
           </ul>
         </div>
 

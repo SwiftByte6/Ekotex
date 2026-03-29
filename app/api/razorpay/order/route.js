@@ -29,20 +29,28 @@ export async function POST(req) {
 
     // Apply coupon if provided
     if (couponCode) {
-      const couponResponse = await fetch(
-        `${process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"}/api/validate-coupon`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ code: couponCode, productId })
-        }
-      );
+      try {
+        const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+        const couponResponse = await fetch(
+          `${baseUrl}/api/validate-coupon`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ code: couponCode, productId })
+          }
+        );
 
-      if (couponResponse.ok) {
-        const couponResult = await couponResponse.json();
-        couponData = couponResult.coupon;
-        finalAmount = couponData.finalAmount;
-        discount = couponData.discountAmount;
+        if (couponResponse.ok) {
+          const couponResult = await couponResponse.json();
+          couponData = couponResult.coupon;
+          finalAmount = couponData.finalAmount;
+          discount = couponData.discountAmount;
+        } else {
+          console.warn("Coupon validation failed:", await couponResponse.json());
+        }
+      } catch (couponErr) {
+        console.warn("Coupon validation error:", couponErr.message);
+        // Continue without coupon if validation fails
       }
     }
 
@@ -113,7 +121,14 @@ export async function POST(req) {
     });
 
   } catch (err) {
-    console.error("CREATE ORDER ERROR", err);
-    return NextResponse.json({ error: "Order creation failed" }, { status: 500 });
+    console.error("CREATE ORDER ERROR:", {
+      message: err.message,
+      stack: err.stack,
+      code: err.code
+    });
+    return NextResponse.json({ 
+      error: "Order creation failed",
+      details: process.env.NODE_ENV === "development" ? err.message : "Server error"
+    }, { status: 500 });
   }
 }

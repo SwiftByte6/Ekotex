@@ -17,6 +17,15 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: ['lucide-react', 'react-icons', 'framer-motion'],
   },
+  async redirects() {
+    return [
+      {
+        source: '/application',
+        destination: '/review#applications',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
