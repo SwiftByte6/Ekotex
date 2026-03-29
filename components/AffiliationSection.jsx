@@ -14,7 +14,7 @@ const locations = [
   { state: "Uttar Pradesh", city: "Noida" },
   { state: "Telangana", city: "Hyderabad" },
   { state: "Punjab", city: "Chandigarh" },
-  { state: "Kerala", city: "Kochi" },
+  { state: "Kerala", city: "Kochi " },
 ]
 
 export default function AffiliationsCard() {
