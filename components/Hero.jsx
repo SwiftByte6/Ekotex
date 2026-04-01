@@ -20,13 +20,13 @@ const Hero = () => {
         className="object-cover z-0"
       />
 
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-black/20 z-[1]" />
+    
+    
 
       {/* Content */}
       <div className="relative z-10 text-center px-4 sm:px-6 text-white max-w-4xl w-full">
 
-        <h1 className="text-2xl sm:text-3xl md:text-4xl font-black mb-4 text-transparent bg-clip-text bg-gradient-to-b from-cyan-400 to-blue-600 tracking-tight leading-[1.2] md:leading-tight">
+        <h1 className="text-2xl sm:text-3xl md:text-5xl font-black mb-4 text-transparent bg-clip-text bg-gradient-to-b from-cyan-400 via-cyan-500 to-blue-600 tracking-tight leading-[1.2] md:leading-tight">
           Stop Hard Water Damage in Your Pipelines Without Chemicals or Salt
         </h1>
 
