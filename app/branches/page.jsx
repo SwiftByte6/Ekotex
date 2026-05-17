@@ -45,8 +45,8 @@ const Page = () => {
                             <IoCall className="text-xl" />
                             <div>
                                 <h3 className="font-semibold">Contact Number</h3>
-                                <a href="tel:+919011189549" className=" hover:underline">
-                                    +91 9011189549
+                                <a href="tel:+918128589335" className=" hover:underline">
+                                    +91 81285 89335
                                 </a>
                             </div>
                         </div>

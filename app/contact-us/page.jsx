@@ -5,7 +5,7 @@ import Script from 'next/script';
 export const metadata = {
   metadataBase: new URL('https://www.ekotexelectrificient.com'),
   title: 'Contact Us - Get Expert Water Descaler Support | Ekotex Electrificient',
-  description: 'Contact Ekotex Electrificient for water descaler inquiries, installation support, and hard water treatment solutions. Call +91-9011189549 or visit our Bangalore office.',
+  description: 'Contact Ekotex Electrificient for water descaler inquiries, installation support, and hard water treatment solutions. Call +91 81285 89335 or visit our Bangalore office.',
   keywords: [
     'contact Ekotex',
     'water descaler support',
@@ -52,7 +52,7 @@ export default function ContactUsPage() {
       "url": "https://www.ekotexelectrificient.com",
       "contactPoint": {
         "@type": "ContactPoint",
-        "telephone": "+91-9011189549",
+        "telephone": "+91-8128589335",
         "contactType": "Customer Service",
         "email": "ekotexelectrificient@gmail.com",
         "areaServed": "IN",

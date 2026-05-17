@@ -39,7 +39,7 @@ const Headear = () => {
         <div className="flex items-center gap-2">
           <span className='flex items-center justify-center gap-2'>
             <div>Customer Care</div>
-            <a href="tel:+919011189549" className=" hover:underline"> +91 9011189549 </a>
+            <a href="tel:+918128589335" className=" hover:underline"> +91 81285 89335 </a>
           </span>
      
          

@@ -8,7 +8,7 @@ import BuyNowButton from './BuyNowButton'
 import Product from '@/data/ProductData'
 
 const Products = () => {
-  const whatsappLink = "https://wa.me/919011189549"
+  const whatsappLink = "https://wa.me/918128589335"
 
   const title = ["ALL", "Residential", "Commercial", "Industrial", "Agriculture"]
   const [activeIndex, setActiveIndex] = useState(0)

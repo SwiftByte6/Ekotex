@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
 
 const whatsapp = () => {
-  const whatsappLink = "https://wa.me/919011189549"; // Replace with your WhatsApp number
+  const whatsappLink = "https://wa.me/918128589335"; // Replace with your WhatsApp number
 
   return (
     <div className="fixed bottom-10 right-10 flex flex-col items-center z-50">

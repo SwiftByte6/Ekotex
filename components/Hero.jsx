@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 
 const Hero = () => {
   const router = useRouter();
-  const whatsappLink = "https://wa.me/919011189549";
+  const whatsappLink = "https://wa.me/918128589335";
 
   return (
     <div className="min-h-[100svh] relative flex flex-col items-center justify-center overflow-hidden py-16">

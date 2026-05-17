@@ -93,7 +93,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             "description": "India's No.1 electronic water descaler manufacturer offering eco-friendly, salt-free water treatment solutions for residential, commercial, industrial, and agricultural applications.",
             "contactPoint": {
               "@type": "ContactPoint",
-              "telephone": "+91-9011189549",
+              "telephone": "+91-8128589335",
               "contactType": "Customer Service",
               "areaServed": "IN",
               "availableLanguage": ["English", "Hindi"]
@@ -123,7 +123,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             "image": "https://www.ekotexelectrificient.com/Hero.png",
             "@id": "https://www.ekotexelectrificient.com",
             "url": "https://www.ekotexelectrificient.com",
-            "telephone": "+91-9011189549",
+            "telephone": "+91-8128589335",
             "priceRange": "₹₹",
             "address": {
               "@type": "PostalAddress",

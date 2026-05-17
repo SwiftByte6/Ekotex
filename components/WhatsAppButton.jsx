@@ -3,7 +3,7 @@ import React from 'react';
 import { FaWhatsapp } from 'react-icons/fa';
 
 const WhatsAppButton = () => {
-    const whatsappNumber = "919011189549";
+    const whatsappNumber = "918128589335";
     const message = "Hello! I'm interested in Ekotex water descaling solutions. Can you help me?";
     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
