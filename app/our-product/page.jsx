@@ -73,7 +73,7 @@ const page = () => {
         {JSON.stringify(productSchema)}
       </Script>
       <div></div>
-      <div className='mb-25'><Products/></div>
+      <div className='mb-25'><Products /></div>
     </div>
   )
 }

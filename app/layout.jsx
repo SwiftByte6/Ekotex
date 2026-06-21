@@ -3,6 +3,7 @@ import "./globals.css";
 import ConditionalLayout from "@/components/ConditionalLayout";
 import Script from 'next/script';
 import WhatsAppButton from '@/components/WhatsAppButton';
+import LeadFormPopup from '@/components/LeadFormPopup';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -205,6 +206,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </Script>
         <WhatsAppButton />
         <ConditionalLayout>{children}</ConditionalLayout>
+        <LeadFormPopup />
       </body>
     </html>
   );
