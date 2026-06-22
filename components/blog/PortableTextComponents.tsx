@@ -1,18 +1,19 @@
 import Image from 'next/image'
 import { urlFor } from '@/sanity/lib/image'
+import type { PortableTextMarkComponentProps } from '@portabletext/react'
 
 // Helper to generate heading ID for ToC linking
-function toPlainText(blocks) {
+function toPlainText(blocks: any) {
   if (!blocks) return ''
   return blocks
-    .map((block) => {
+    .map((block: any) => {
       if (block._type !== 'block' || !block.children) return ''
-      return block.children.map((child) => child.text).join('')
+      return block.children.map((child: any) => child.text).join('')
     })
     .join('\n')
 }
 
-function generateId(text) {
+function generateId(text: string) {
   return text
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
@@ -21,7 +22,7 @@ function generateId(text) {
 
 const PortableTextComponents = {
   types: {
-    image: ({ value }) => {
+    image: ({ value }: any) => {
       if (!value?.asset) return null
       const imageUrl = urlFor(value).width(1200).quality(85).url()
       return (
@@ -46,8 +47,8 @@ const PortableTextComponents = {
     },
   },
   block: {
-    h2: ({ children, value }) => {
-      const text = value.children?.map((c) => c.text).join('') || ''
+    h2: ({ children, value }: any) => {
+      const text = value.children?.map((c: any) => c.text).join('') || ''
       const id = generateId(text)
       return (
         <h2
@@ -58,8 +59,8 @@ const PortableTextComponents = {
         </h2>
       )
     },
-    h3: ({ children, value }) => {
-      const text = value.children?.map((c) => c.text).join('') || ''
+    h3: ({ children, value }: any) => {
+      const text = value.children?.map((c: any) => c.text).join('') || ''
       const id = generateId(text)
       return (
         <h3
@@ -70,8 +71,8 @@ const PortableTextComponents = {
         </h3>
       )
     },
-    h4: ({ children, value }) => {
-      const text = value.children?.map((c) => c.text).join('') || ''
+    h4: ({ children, value }: any) => {
+      const text = value.children?.map((c: any) => c.text).join('') || ''
       const id = generateId(text)
       return (
         <h4
@@ -82,27 +83,27 @@ const PortableTextComponents = {
         </h4>
       )
     },
-    normal: ({ children }) => (
+    normal: ({ children }: any) => (
       <p className="text-gray-600 leading-relaxed mb-5 text-base sm:text-[17px]">
         {children}
       </p>
     ),
-    blockquote: ({ children }) => (
+    blockquote: ({ children }: any) => (
       <blockquote className="border-l-4 border-emerald-500 bg-emerald-50/50 pl-5 pr-4 py-4 my-6 rounded-r-lg italic text-gray-700">
         {children}
       </blockquote>
     ),
   },
   marks: {
-    strong: ({ children }) => <strong className="font-bold text-gray-900">{children}</strong>,
-    em: ({ children }) => <em className="italic">{children}</em>,
-    underline: ({ children }) => <span className="underline decoration-emerald-400 underline-offset-2">{children}</span>,
-    code: ({ children }) => (
+    strong: ({ children }: any) => <strong className="font-bold text-gray-900">{children}</strong>,
+    em: ({ children }: any) => <em className="italic">{children}</em>,
+    underline: ({ children }: any) => <span className="underline decoration-emerald-400 underline-offset-2">{children}</span>,
+    code: ({ children }: any) => (
       <code className="bg-gray-100 text-emerald-700 px-1.5 py-0.5 rounded text-sm font-mono">
         {children}
       </code>
     ),
-    link: ({ value, children }) => {
+    link: ({ value, children }: any) => {
       const href = value?.href || ''
       const isExternal = href.startsWith('http')
       return (
@@ -118,32 +119,32 @@ const PortableTextComponents = {
     },
   },
   list: {
-    bullet: ({ children }) => (
+    bullet: ({ children }: any) => (
       <ul className="list-disc list-outside pl-6 my-4 space-y-2 text-gray-600">{children}</ul>
     ),
-    number: ({ children }) => (
+    number: ({ children }: any) => (
       <ol className="list-decimal list-outside pl-6 my-4 space-y-2 text-gray-600">{children}</ol>
     ),
   },
   listItem: {
-    bullet: ({ children }) => <li className="leading-relaxed">{children}</li>,
-    number: ({ children }) => <li className="leading-relaxed">{children}</li>,
+    bullet: ({ children }: any) => <li className="leading-relaxed">{children}</li>,
+    number: ({ children }: any) => <li className="leading-relaxed">{children}</li>,
   },
 }
 
 export default PortableTextComponents
 
 // Extract headings from content for Table of Contents
-export function extractHeadings(content) {
+export function extractHeadings(content: any) {
   if (!content) return []
   return content
     .filter(
-      (block) =>
+      (block: any) =>
         block._type === 'block' &&
         ['h2', 'h3', 'h4'].includes(block.style)
     )
-    .map((block) => {
-      const text = block.children?.map((c) => c.text).join('') || ''
+    .map((block: any) => {
+      const text = block.children?.map((c: any) => c.text).join('') || ''
       return {
         text,
         level: block.style,
