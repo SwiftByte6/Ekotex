@@ -57,44 +57,16 @@ const AboutUsClient = ({ metadata }) => {
                 </div>
             </div>
 
-            <div>
-                <h1 className="text-center mt-10 text-4xl">About Owner & Vision</h1>
-                <div className="grid md:grid-cols-2 grid-cols-1 gap-8 px-6 md:px-20 py-12">
-                    <div className="bg-gray-50 rounded-2xl p-6 md:p-10 shadow-lg flex flex-col md:flex-row items-center gap-6">
-                        <div className="w-50 h-50 relative rounded-full overflow-hidden shadow-md flex-shrink-0">
-                            <Image
-                                src="/Owner1.jpg"
-                                alt="Amol Khairnar - Director of Ekotex"
-                                fill
-                                className="object-cover"
-                            />
-                        </div>
-                        <div className="text-gray-700 text-sm md:text-base relative">
-                            <p>
-                                <span className=" font-bold text-lg block mb-2">Director's Vision</span>
-                                At Ekotex, My vision is to create a future where sustainable water solutions are accessible, reliable, and built to last.
-                                <br />
-                                <span className="font-bold absolute right-3">~Amol Khairnar</span>
-                            </p>
-                        </div>
-                    </div>
-                    <div className="bg-gray-50 rounded-2xl p-6 md:p-10 shadow-lg flex flex-col md:flex-row items-center gap-6">
-                        <div className="w-50 h-50 relative rounded-full overflow-hidden shadow-md flex-shrink-0">
-                            <Image
-                                src="/Owner2.jpg"
-                                alt="Pravin Khairnar - Managing Director of Ekotex"
-                                fill
-                                className="object-cover"
-                            />
-                        </div>
-                        <div className="text-gray-700 text-sm md:text-base relative">
-                            <p>
-                                <span className=" font-bold text-lg block mb-2">Managing Director's Vision</span>
-                                At Ekotex, my vision is simple yet powerful to engineer water treatment technologies that redefine reliability, efficiency, and sustainability.
-                                <br />
-                                <span className="font-bold absolute right-3">~Pravin Khairnar</span>
-                            </p>
-                        </div>
+            <div className="py-24 px-6 md:px-10 flex flex-col items-center justify-center text-center bg-[#fbfdfb]">
+                <div className="max-w-[900px] mx-auto">
+                    <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-10 tracking-tight">Our Vision</h2>
+                    <div className="space-y-8 text-gray-600 text-lg md:text-xl font-medium mx-auto">
+                        <p className="leading-[1.85]">
+                            To become India's most trusted and preferred brand in Water Descaling and Sustainable Water Conditioning Solutions by delivering innovative, eco-friendly, and maintenance-free technologies that protect water systems, enhance operational efficiency, and improve the quality of life for every home, business, industry, and agricultural sector.
+                        </p>
+                        <p className="leading-[1.85]">
+                            We envision a future where every customer has access to smart, sustainable water treatment solutions that conserve natural resources, reduce environmental impact, and create lasting value for generations to come.
+                        </p>
                     </div>
                 </div>
             </div>

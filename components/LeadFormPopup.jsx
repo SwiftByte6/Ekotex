@@ -17,7 +17,18 @@ export default function LeadFormPopup() {
   const [name, setName]           = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [error, setError]         = useState("");
-  const [isOpen, setIsOpen]       = useState(true);
+  const [isOpen, setIsOpen]       = useState(false);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const isSubmitted = localStorage.getItem("ekotex_lead_submitted");
+      if (!isSubmitted) {
+        setIsOpen(true);
+      } else {
+        setSubmitted(true);
+      }
+    }
+  }, []);
 
   const reappearTimer = useRef(null);
   const line1Ref      = useRef(null);
