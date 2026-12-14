@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useRef, useCallback } from "react";
+import { usePathname } from "next/navigation";
 import { gsap } from "gsap";
 
 const PAIN_POINTS = [
@@ -9,28 +10,55 @@ const PAIN_POINTS = [
   { line1: "Paying High",     highlight: "Energy Bills?",   sub: "Scale-coated heaters consume up to 30% more energy" },
 ];
 
-const REAPPEAR_DELAY = 39000;
+const LEAD_SUBMITTED_KEY = "ekotex_lead_submitted";
+const LEAD_DISMISSED_KEY = "ekotex_lead_dismissed";
+const ONE_YEAR_SECONDS   = 60 * 60 * 24 * 365;
+const ONE_DAY_SECONDS    = 60 * 60 * 24;
+const INITIAL_SHOW_DELAY = 3000;
+
+function getCookie(name) {
+  if (typeof document === "undefined") return null;
+  const prefix = `${name}=`;
+  const match = document.cookie.split("; ").find((row) => row.startsWith(prefix));
+  return match ? decodeURIComponent(match.slice(prefix.length)) : null;
+}
+
+function setCookie(name, value, maxAgeSeconds) {
+  if (typeof document === "undefined") return;
+  const maxAge = maxAgeSeconds ? `; max-age=${maxAgeSeconds}` : "";
+  document.cookie = `${name}=${encodeURIComponent(value)}; path=/${maxAge}; SameSite=Lax`;
+}
+
+function safeGetStorage(storage, key) {
+  try {
+    return typeof window !== "undefined" ? window[storage].getItem(key) : null;
+  } catch {
+    return null;
+  }
+}
+
+function safeSetStorage(storage, key, value) {
+  try {
+    if (typeof window !== "undefined") window[storage].setItem(key, value);
+  } catch {
+    // Ignore storage errors (e.g. private browsing restrictions)
+  }
+}
 
 export default function LeadFormPopup() {
-  const [email, setEmail]         = useState("");
-  const [phone, setPhone]         = useState("");
-  const [name, setName]           = useState("");
-  const [submitted, setSubmitted] = useState(false);
-  const [error, setError]         = useState("");
-  const [isOpen, setIsOpen]       = useState(false);
+  const pathname = usePathname();
+  const isExcludedRoute = pathname?.startsWith("/admin") || pathname?.startsWith("/studio");
 
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const isSubmitted = localStorage.getItem("ekotex_lead_submitted");
-      if (!isSubmitted) {
-        setIsOpen(true);
-      } else {
-        setSubmitted(true);
-      }
-    }
-  }, []);
+  const [email, setEmail]           = useState("");
+  const [phone, setPhone]           = useState("");
+  const [name, setName]             = useState("");
+  const [submitted, setSubmitted]   = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError]           = useState("");
+  const [isOpen, setIsOpen]         = useState(false);
 
-  const reappearTimer = useRef(null);
+  const openTimer     = useRef(null);
+  const closeTimer    = useRef(null);
   const line1Ref      = useRef(null);
   const highlightRef  = useRef(null);
   const subRef        = useRef(null);
@@ -38,21 +66,76 @@ export default function LeadFormPopup() {
   const tlRef         = useRef(null);
   const cycleTimeout  = useRef(null);
 
-  /* ── Close → reappear after 39s ───────────────────────────── */
+  useEffect(() => {
+    if (isExcludedRoute) {
+      setIsOpen(false);
+      return;
+    }
+
+    const submittedInCookie  = getCookie(LEAD_SUBMITTED_KEY) === "true";
+    const submittedInStorage = safeGetStorage("localStorage", LEAD_SUBMITTED_KEY) === "true";
+
+    if (submittedInCookie || submittedInStorage) {
+      if (!submittedInCookie) {
+        setCookie(LEAD_SUBMITTED_KEY, "true", ONE_YEAR_SECONDS);
+      }
+      setSubmitted(true);
+      setIsOpen(false);
+      return;
+    }
+
+    const dismissedInCookie  = getCookie(LEAD_DISMISSED_KEY) === "true";
+    const dismissedInStorage = safeGetStorage("sessionStorage", LEAD_DISMISSED_KEY) === "true";
+
+    if (dismissedInCookie || dismissedInStorage) {
+      setIsOpen(false);
+      return;
+    }
+
+    openTimer.current = setTimeout(() => {
+      // Re-verify before opening in case state changed while waiting
+      if (
+        getCookie(LEAD_SUBMITTED_KEY) !== "true" &&
+        getCookie(LEAD_DISMISSED_KEY) !== "true"
+      ) {
+        setIsOpen(true);
+      }
+    }, INITIAL_SHOW_DELAY);
+
+    return () => {
+      if (openTimer.current) clearTimeout(openTimer.current);
+    };
+  }, [isExcludedRoute]);
+
+  /* ── Close and remember dismissal in cookie/session ────────── */
   const handleClose = useCallback(() => {
-    if (submitted) return;
+    if (openTimer.current)  clearTimeout(openTimer.current);
+    if (closeTimer.current) clearTimeout(closeTimer.current);
     setIsOpen(false);
-    if (reappearTimer.current) clearTimeout(reappearTimer.current);
-    reappearTimer.current = setTimeout(() => setIsOpen(true), REAPPEAR_DELAY);
+
+    if (!submitted) {
+      setCookie(LEAD_DISMISSED_KEY, "true", ONE_DAY_SECONDS);
+      safeSetStorage("sessionStorage", LEAD_DISMISSED_KEY, "true");
+    }
   }, [submitted]);
 
   useEffect(() => {
     return () => {
-      if (reappearTimer.current) clearTimeout(reappearTimer.current);
-      if (cycleTimeout.current)  clearTimeout(cycleTimeout.current);
-      if (tlRef.current)         tlRef.current.kill();
+      if (openTimer.current)    clearTimeout(openTimer.current);
+      if (closeTimer.current)   clearTimeout(closeTimer.current);
+      if (cycleTimeout.current) clearTimeout(cycleTimeout.current);
+      if (tlRef.current)        tlRef.current.kill();
     };
   }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") handleClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, handleClose]);
 
   /* ── GSAP cycling ──────────────────────────────────────────── */
   useEffect(() => {
@@ -110,14 +193,22 @@ export default function LeadFormPopup() {
   }, [isOpen]);
 
   /* ── Submit ────────────────────────────────────────────────── */
-  const handleSubmit = async () => {
-    if (!phone) { setError("Phone number is required"); return; }
+  const handleSubmit = async (e) => {
+    if (e) e.preventDefault();
+    const trimmedPhone = phone.trim();
+    if (!trimmedPhone) { setError("Phone number is required"); return; }
+    if (submitting) return;
     setError("");
+    setSubmitting(true);
     try {
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email || null, phone, name: name || null }),
+        body: JSON.stringify({
+          email: email.trim() || null,
+          phone: trimmedPhone,
+          name: name.trim() || null,
+        }),
       });
       if (!res.ok) {
         const err = await res.json();
@@ -125,11 +216,15 @@ export default function LeadFormPopup() {
         return;
       }
       setSubmitted(true);
-      localStorage.setItem("ekotex_lead_submitted", "true");
-      if (reappearTimer.current) clearTimeout(reappearTimer.current);
-      setTimeout(() => setIsOpen(false), 2500);
-    } catch (e) {
-      setError(e.message || "Network error");
+      setCookie(LEAD_SUBMITTED_KEY, "true", ONE_YEAR_SECONDS);
+      safeSetStorage("localStorage", LEAD_SUBMITTED_KEY, "true");
+      if (openTimer.current)  clearTimeout(openTimer.current);
+      if (closeTimer.current) clearTimeout(closeTimer.current);
+      closeTimer.current = setTimeout(() => setIsOpen(false), 2500);
+    } catch (err) {
+      setError(err.message || "Network error");
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -255,7 +350,7 @@ export default function LeadFormPopup() {
                   </p>
                 </div>
 
-                <div style={{ display: "flex", flexDirection: "column", gap: "11px" }}>
+                <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "11px" }}>
                 
 
                   <input id="lead-phone" type="tel" placeholder="Phone Number *"
@@ -270,19 +365,20 @@ export default function LeadFormPopup() {
                     <p style={{ color: "#dc2626", fontSize: "13px", margin: 0 }}>{error}</p>
                   )}
 
-                  <button id="lead-submit" onClick={handleSubmit} style={{
+                  <button id="lead-submit" type="submit" disabled={submitting} style={{
                     width: "100%", padding: "13px", borderRadius: "12px", border: "none",
                     background: "linear-gradient(135deg,#1d4ed8 0%,#2563eb 50%,#0ea5e9 100%)",
-                    color: "#fff", fontWeight: 700, fontSize: "15px", cursor: "pointer",
+                    color: "#fff", fontWeight: 700, fontSize: "15px", cursor: submitting ? "not-allowed" : "pointer",
+                    opacity: submitting ? 0.75 : 1,
                     marginTop: "2px", boxShadow: "0 6px 20px rgba(37,99,235,0.38)",
                     transition: "transform 0.15s, box-shadow 0.15s", letterSpacing: "0.02em",
                   }}
-                    onMouseEnter={(e) => { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = "0 10px 28px rgba(37,99,235,0.5)"; }}
+                    onMouseEnter={(e) => { if (!submitting) { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = "0 10px 28px rgba(37,99,235,0.5)"; } }}
                     onMouseLeave={(e) => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "0 6px 20px rgba(37,99,235,0.38)"; }}
                   >
-                    Get My Free Quote
+                    {submitting ? "Submitting..." : "Get My Free Quote"}
                   </button>
-                </div>
+                </form>
 
                 <div style={{ display: "flex", gap: "14px", marginTop: "16px", flexWrap: "wrap" }}>
                   {["100% Private", "Quick Reply", "No Spam"].map((b) => (

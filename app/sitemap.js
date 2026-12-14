@@ -13,7 +13,7 @@ export function generateSitemapEntries() {
     { url: `${baseUrl}/faq`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/how-it-works`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/installation-guide`, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${baseUrl}/branches`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${baseUrl}/branches`, changeFrequency: 'weekly', priority: 0.85 },
     { url: `${baseUrl}/certificate`, changeFrequency: 'yearly', priority: 0.5 },
     { url: `${baseUrl}/blog`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/PrivacyPolicy`, changeFrequency: 'yearly', priority: 0.3 },
